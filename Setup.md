@@ -8,9 +8,8 @@
 * _Note: Java 17 and above is required_
 
 # 📦 Installation Steps (Plugin Configuring):
-1. Check out config.yml, you can setup lot of things! Most importantly, do not touch last-x and last-z, these variables are
+1. Check out `config.yml`, you can setup lot of things! Most importantly, **do not touch** `last-x` and `last-z`, these variables are
 used by the plugin itself to properly calculate locations of pasting the schematic!
-2. schematic-settings in config.yml are configured properly for the default schematic provided with this download. If you want to configure your specific schematic,
-it is advised to paste it and keep spawn at 0;100;0 so the first one is centered and based on that you can setup region / mine positions x,y,z (these are offsets)
-5. You can translate all messages and configure gui items if you want (config.yml + guis.yml)
+2. **schematic-settings** in `config.yml` are configured properly for the **default schematic** provided with this download. If you want to configure your specific schematic, it is advised to paste it and keep spawn at `0;100;0` so the first one is centered and based on that you can setup region / mine positions x,y,z (these are offsets)
+5. You can translate all messages and configure gui items if you want (`config.yml` + `guis.yml`)
 
