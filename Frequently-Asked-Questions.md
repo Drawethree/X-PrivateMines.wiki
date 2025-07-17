@@ -1,0 +1,1 @@
+Please join our [DISCORD](https://discord.com/invite/ZeSkmEC6mG) for Support.
