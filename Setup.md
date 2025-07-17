@@ -2,7 +2,7 @@
 
 1. Upload the plugin .jar file into the `/plugins` folder of your server.
 2. Place the sample schematic file `pmine.schem` into `/plugins/XPrivateMines/schematics/`.
-3. Make sure you have all required dependencies - helper, WorldGuard, Vault and FastAsyncWorldEdit compatible with your server version
+3. Make sure you have all required dependencies - `helper`, `WorldGuard`, `Vault` and `FastAsyncWorldEdit` compatible with your server version
 4. Start your server — the plugin will generate all necessary files and folders automatically.
 
 * _Note: Java 17 and above is required_
