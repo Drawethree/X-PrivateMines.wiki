@@ -14,4 +14,5 @@
 * **%xprivatemines_tax%** - Returns tax percentage of mine
 * **%xprivatemines_expand_level%** - Returns current expand level of mine
 * **%xprivatemines_expand_cost%** - Returns cost to expand a mine
+* **%xprivatemines_expand_cost_formatted% -  Returns cost to expand a mine formatted as K,M,B,T,Q...
 * **%xprivatemines_open%** - `✔ Open` or `✖ Closed` 
