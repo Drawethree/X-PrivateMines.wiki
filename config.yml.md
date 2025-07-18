@@ -116,7 +116,56 @@ messages:
 
   reset-percentage-set: '&a♻ [&6XPrivateMines&a] Reset percentage set to &e%reset% %'
   # Sent when reset percentage was updated successfully
-
+titles:
+ reset-percentage:
+   enabled: true
+   title: "&e&lReset Percentage"
+   subtitle: "&7&oType percentage (e.g. 50). Type 'cancel' to abort."
+   fade-in: 10
+   stay: 60
+   fade-out: 15
+ entry-fee:
+   enabled: true
+   title: "&e&lEntry Fee"
+   subtitle: "&7&oType amount in chat. Type 'cancel' to abort."
+   fade-in: 10
+   stay: 60
+   fade-out: 15
+ tax-percentage:
+   enabled: true
+   title: "&e&lTax Percentage"
+   subtitle: "&7&oType amount in chat. Type 'cancel' to abort."
+   fade-in: 10
+   stay: 60
+   fade-out: 15
+ ban-player:
+   enabled: true
+   title: "&c&lBan Player"
+   subtitle: "&7&oType player name in chat. Type 'cancel' to abort."
+   fade-in: 10
+   stay: 60
+   fade-out: 15
+ mine-created:
+   enabled: true
+   title: "&e&lMine Created"
+   subtitle: "&fPlease use /pmine"
+   fade-in: 10
+   stay: 60
+   fade-out: 15
+ mine-expanded:
+   enabled: true
+   title: "&e&lMine Expanded"
+   subtitle: "&fYou have expanded your mine to %xprivatemines_size%"
+   fade-in: 10
+   stay: 60
+   fade-out: 15
+ mine-upgraded:
+   enabled: true
+   title: "&e&lMine Upgraded"
+   subtitle: "&f%xprivatemines_tier%"
+   fade-in: 10
+   stay: 60
+   fade-out: 15
 enable-debug: false
 enable-metrics: false
 
