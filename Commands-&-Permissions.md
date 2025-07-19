@@ -20,7 +20,10 @@ _{} - Optional argument_
 * **/pmine list** - Opens a Private Mines GUI for visiting open mines
 
 ## Admin Commands
-* **/pmine delete [player]** - Deletes a private mine owned by player
+* **/pmine forcedelete [player]** - Deletes a player's private mine
+* **/pmine forcecreate [player]** - Creates a private mine for player
+* **/pmine forceupgrade [player] {tier}** - Upgrades a player's mine by 1 tier, or sets it to tier, if specified
+* **/pmine forceexpand [player] {expand_level}** - Expands a player's mine by 1, or sets the expand level, if specified
 * **/pmine reload** - Reloads the plugin 
 
 
