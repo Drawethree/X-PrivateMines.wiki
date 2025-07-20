@@ -45,7 +45,7 @@ messages:
   teleport-admin: '&b🧭 [&6XPrivateMines&b] Teleporting you to &e%player%''s&b private mine.'
   # Sent to admins when teleporting to another player’s mine.
 
-  delete-admin: '&c🗑 [&6XPrivateMines&c] Deleted &e%player%''s&c private mine.'
+  delete-admin: '&c🗑 [&6XPrivateMines&c] Deleted &e%player%''s&c private mine. Mine was reset to default state and its ready for new user.'
   # Sent to admins after deleting a mine.
 
   mine-block-changed: '&a♻ [&6XPrivateMines&a] You have changed your mine blocks to &f%block%&a.'
@@ -117,55 +117,55 @@ messages:
   reset-percentage-set: '&a♻ [&6XPrivateMines&a] Reset percentage set to &e%reset% %'
   # Sent when reset percentage was updated successfully
 titles:
- reset-percentage:
-   enabled: true
-   title: "&e&lReset Percentage"
-   subtitle: "&7&oType percentage (e.g. 50). Type 'cancel' to abort."
-   fade-in: 10
-   stay: 60
-   fade-out: 15
- entry-fee:
-   enabled: true
-   title: "&e&lEntry Fee"
-   subtitle: "&7&oType amount in chat. Type 'cancel' to abort."
-   fade-in: 10
-   stay: 60
-   fade-out: 15
- tax-percentage:
-   enabled: true
-   title: "&e&lTax Percentage"
-   subtitle: "&7&oType amount in chat. Type 'cancel' to abort."
-   fade-in: 10
-   stay: 60
-   fade-out: 15
- ban-player:
-   enabled: true
-   title: "&c&lBan Player"
-   subtitle: "&7&oType player name in chat. Type 'cancel' to abort."
-   fade-in: 10
-   stay: 60
-   fade-out: 15
- mine-created:
-   enabled: true
-   title: "&e&lMine Created"
-   subtitle: "&fPlease use /pmine"
-   fade-in: 10
-   stay: 60
-   fade-out: 15
- mine-expanded:
-   enabled: true
-   title: "&e&lMine Expanded"
-   subtitle: "&fYou have expanded your mine to %xprivatemines_size%"
-   fade-in: 10
-   stay: 60
-   fade-out: 15
- mine-upgraded:
-   enabled: true
-   title: "&e&lMine Upgraded"
-   subtitle: "&f%xprivatemines_tier%"
-   fade-in: 10
-   stay: 60
-   fade-out: 15
+  reset-percentage:
+    enabled: true
+    title: "&e&lReset Percentage"
+    subtitle: "&7&oType percentage (e.g. 50). Type 'cancel' to abort."
+    fade-in: 10
+    stay: 60
+    fade-out: 15
+  entry-fee:
+    enabled: true
+    title: "&e&lEntry Fee"
+    subtitle: "&7&oType amount in chat. Type 'cancel' to abort."
+    fade-in: 10
+    stay: 60
+    fade-out: 15
+  tax-percentage:
+    enabled: true
+    title: "&e&lTax Percentage"
+    subtitle: "&7&oType amount in chat. Type 'cancel' to abort."
+    fade-in: 10
+    stay: 60
+    fade-out: 15
+  ban-player:
+    enabled: true
+    title: "&c&lBan Player"
+    subtitle: "&7&oType player name in chat. Type 'cancel' to abort."
+    fade-in: 10
+    stay: 60
+    fade-out: 15
+  mine-created:
+    enabled: true
+    title: "&e&lMine Created"
+    subtitle: "&fPlease use /pmine"
+    fade-in: 10
+    stay: 60
+    fade-out: 15
+  mine-expanded:
+    enabled: true
+    title: "&e&lMine Expanded"
+    subtitle: "&fYou have expanded your mine to %xprivatemines_size%"
+    fade-in: 10
+    stay: 60
+    fade-out: 15
+  mine-upgraded:
+    enabled: true
+    title: "&e&lMine Upgraded"
+    subtitle: "&f%xprivatemines_tier%"
+    fade-in: 10
+    stay: 60
+    fade-out: 15
 enable-debug: false
 enable-metrics: false
 
@@ -190,7 +190,7 @@ max-tax: 30.0
 default-tax: 10
 # Default tax applied to player transactions or income
 
-space-between-mines: 1000
+space-between-mines: 250
 # Minimum block distance between generated private mines.
 # Prevents overlap and ensures players have isolated areas.
 
@@ -205,6 +205,9 @@ max-reset-percentage: 90
 
 reset-check-interval-seconds: 2
 # How often (in seconds) the plugin checks all mines to see if they should reset based on the mined percentage.
+
+auto-save-interval-seconds: 90
+# How often (in seconds) the plugin saves all modified private mines
 
 
 gui:
@@ -251,26 +254,26 @@ sounds:
 
 schematic-settings:
   pmine:
-    mine-size: 18
+    mine-size: 11
     # Default size of mine
-    max-expand: 16
+    max-expand: 10
     # Maximum expand possible
     expand-cost: 1000000.0
     # Cost to expand mine
     spawn: 0;100;0
     # Spawn location where players will land in their mine
-    reset-teleport: 0;101;29
+    reset-teleport: -27;102;25
     # Location where players will be teleported during mine reset
     mine:
-      pos1: 9;89;20
-      pos2: -8;99;37
+      pos1: -20;82;19
+      pos2: -30;101;29
       wg-flags:
         block-break: ALLOW
         upc-enchants: ALLOW
       # Coordinates that define the mine block area (where blocks are generated/reset)
     region:
-      pos1: 90;0;-92
-      pos2: -95;255;128
+      pos1: 46;70;73
+      pos2: -75;144;-32
       wg-flags:
         build: DENY
         block-break: DENY
