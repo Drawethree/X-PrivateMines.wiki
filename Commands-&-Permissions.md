@@ -20,6 +20,9 @@ _{} - Optional argument_
 * **/pmine list** - Opens a Private Mines GUI for visiting open mines
 
 ## Admin Commands
+* **/pmine pregen [amount]** - Pre-generates x private mines.
+* **/pmine pregenstop** - Stops on-going pre-generation
+* **/pmine status** - Shows status (number of owned and unowned) private mines
 * **/pmine forcedelete [player]** - Deletes a player's private mine
 * **/pmine forcecreate [player]** - Creates a private mine for player
 * **/pmine forceupgrade [player] {tier}** - Upgrades a player's mine by 1 tier, or sets it to tier, if specified
