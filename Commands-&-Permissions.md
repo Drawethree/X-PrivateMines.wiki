@@ -5,7 +5,7 @@ _[] - Required argument_
 _{} - Optional argument_
 
 ## Player Commands
-* **/pmine create ** - Creates a new private mine
+* **/pmine create [schematic_name]** - Creates a new private mine for given schematic
 * **/pmine upgrade** - Attempt to upgrade your private mine to next tier
 * **/pmine expand** - Attempt to expand your private mine by 1x1
 * **/pmine reset** - Manually reset your private mine
@@ -20,11 +20,11 @@ _{} - Optional argument_
 * **/pmine list** - Opens a Private Mines GUI for visiting open mines
 
 ## Admin Commands
-* **/pmine pregen [amount]** - Pre-generates x private mines.
+* **/pmine pregen [schematic] [amount]** - Pre-generates private mines.
 * **/pmine pregenstop** - Stops on-going pre-generation
 * **/pmine status** - Shows status (number of owned and unowned) private mines
 * **/pmine forcedelete [player]** - Deletes a player's private mine
-* **/pmine forcecreate [player]** - Creates a private mine for player
+* **/pmine forcecreate [schematic] [player]** - Creates a private mine for player
 * **/pmine forceupgrade [player] {tier}** - Upgrades a player's mine by 1 tier, or sets it to tier, if specified
 * **/pmine forceexpand [player] {expand_level}** - Expands a player's mine by 1, or sets the expand level, if specified
 * **/pmine reload** - Reloads the plugin 
