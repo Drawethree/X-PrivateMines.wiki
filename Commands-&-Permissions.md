@@ -20,6 +20,7 @@ _{} - Optional argument_
 * **/pmine list** - Opens a Private Mines GUI for visiting open mines
 
 ## Admin Commands
+* **/pmine adminlist** - Opens GUI to manage players private mines
 * **/pmine pregen [schematic] [amount]** - Pre-generates private mines.
 * **/pmine pregenstop** - Stops on-going pre-generation
 * **/pmine status** - Shows status (number of owned and unowned) private mines
