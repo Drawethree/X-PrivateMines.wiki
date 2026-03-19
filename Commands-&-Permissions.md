@@ -28,6 +28,8 @@ _{} - Optional argument_
 * **/pmine forcecreate [schematic] [player]** - Creates a private mine for player
 * **/pmine forceupgrade [player] {tier}** - Upgrades a player's mine by 1 tier, or sets it to tier, if specified
 * **/pmine forceexpand [player] {expand_level}** - Expands a player's mine by 1, or sets the expand level, if specified
+* **/pmine forcesetblock [player] [MATERIAL] - Sets player's mine block in private mine to given material
+
 * **/pmine reload** - Reloads the plugin 
 
 
