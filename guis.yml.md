@@ -1,179 +1,207 @@
 ```yaml
 private-mine-gui:
-  title: "&8» &6&lYour Private Mine &8«"
+  title: <dark_gray>» <gradient:#FFD700:#FFA500><bold>Your Private Mine</bold></gradient>
+    <dark_gray>«
   rows: 3
   items:
     teleport:
+      enabled: true
       slot: 10
       material: ENDER_PEARL
-      name: "&a✦ Teleport to Mine"
+      name: <gradient:#00FF7F:#32CD32>✦ <bold>Teleport to Mine</bold></gradient>
       lore:
-        - ""
-        - "&7Instantly warp to your"
-        - "&7personal mining zone."
-        - ""
-        - "&eClick to teleport."
+        - ''
+        - <gray>Instantly warp to your</gray>
+        - <gray>personal mining zone.</gray>
+        - ''
+        - <yellow><italic>Click to teleport.</italic></yellow>
 
     change-block:
+      enabled: true
       slot: 11
       material: DIAMOND_ORE
-      name: "&b⛏ Change Mine Block"
+      name: <gradient:#00E5FF:#00BFFF>⛏ <bold>Change Mine Block</bold></gradient>
       lore:
-        - ""
-        - "&7Select what block"
-        - "&7your mine regenerates with."
-        - ""
-        - "&eClick to change."
+        - ''
+        - <gray>Select what block</gray>
+        - <gray>your mine regenerates with.</gray>
+        - ''
+        - <yellow><italic>Click to change.</italic></yellow>
 
     claim-tax:
+      enabled: true
       slot: 12
       material: GOLD_INGOT
-      name: "&6💰 Claim Tax Rewards"
+      name: <gradient:#FFD700:#FFA500>💰 <bold>Claim Tax Rewards</bold></gradient>
       lore:
-        - ""
-        - "&7Collect earnings from"
-        - "&7others mining in your plot."
-        - ""
-        - "&eClick to claim money."
+        - ''
+        - <gray>Collect earnings from</gray>
+        - <gray>others mining in your plot.</gray>
+        - ''
+        - <yellow><italic>Click to claim money.</italic></yellow>
 
     settings:
+      enabled: true
       slot: 13
       material: COMPARATOR
-      name: "&9⚙ Settings"
+      name: <gradient:#1E90FF:#4169E1>⚙ <bold>Settings</bold></gradient>
       lore:
-        - ""
-        - "&7Adjust access, tax, and visibility"
-        - "&7for your private mine."
-        - ""
-        - "&eClick to open settings."
+        - ''
+        - <gray>Adjust access, tax, and visibility</gray>
+        - <gray>for your private mine.</gray>
+        - ''
+        - <yellow><italic>Click to open settings.</italic></yellow>
 
-    expand:
+    upgrade:
+      enabled: true
       slot: 14
       material: NETHER_STAR
-      name: "&d⬛ Expand Mine"
+      name: <gradient:#FF77FF:#DA70D6>⬛ <bold>Upgrade Mine</bold></gradient>
       lore:
-        - ""
-        - "&7Increase the size of your mine"
-        - "&7for more mining space."
-        - ""
-        - "&fCurrent Level: &a%expand_level%"
-        - "&fNext Upgrade Cost: &6$%expand_cost%"
-        - ""
-        - "&eClick to upgrade."
+        - ''
+        - <gray>Upgrade your mine to the next tier.</gray>
+        - ''
+        - <white>Current Tier:</white> <green>%upgrade_level%</green>
+        - <white>Next Tier Cost:</white> <gold>%upgrade_cost%</gold>
+        - ''
+        - <yellow><italic>Click to upgrade.</italic></yellow>
+
+    expand:
+      enabled: true
+      slot: 15
+      material: NETHER_STAR
+      name: <gradient:#FF77FF:#DA70D6>⬛ <bold>Expand Mine</bold></gradient>
+      lore:
+        - ''
+        - <gray>Increase the size of your mine</gray>
+        - <gray>for more mining space.</gray>
+        - ''
+        - <white>Current Level:</white> <green>%expand_level%</green>
+        - <white>Next Upgrade Cost:</white> <gold>%expand_cost%</gold>
+        - ''
+        - <yellow><italic>Click to expand.</italic></yellow>
 
     reset:
+      enabled: true
       slot: 16
       material: BARRIER
-      name: "&c♻ Reset Mine"
+      name: <gradient:#FF5555:#FF0000>♻ <bold>Reset Mine</bold></gradient>
       lore:
-        - ""
-        - "&7Regenerate your mine"
-        - "&7with your current block settings."
-        - ""
-        - "&eClick to reset."
+        - ''
+        - <gray>Regenerate your mine</gray>
+        - <gray>with your current block settings.</gray>
+        - ''
+        - <yellow><italic>Click to reset.</italic></yellow>
+
 private-mine-settings-gui:
-  title: "&8» &6&lMine Settings &8«"
+  title: <dark_gray>» <gradient:#FFD700:#FFA500><bold>Mine Settings</bold></gradient>
+    <dark_gray>«
   rows: 3
   items:
     toggle-open:
+      enabled: true
       slot: 10
       material: IRON_DOOR
-      name: "&e🚪 Mine Status: &a%status%"
+      name: <gradient:#FFD700:#FFA500>🚪 <bold>Mine Status:</bold> <green>%status%</green></gradient>
       lore:
-        - ""
-        - "&7Toggle your mine between:"
-        - "&f- &aOpen to Public"
-        - "&f- &cPrivate"
-        - ""
-        - "&eClick to toggle."
+        - ''
+        - <gray>Toggle your mine between:</gray>
+        - <white>- <green>Open to Public</green></white>
+        - <white>- <red>Private</red></white>
+        - ''
+        - <yellow><italic>Click to toggle.</italic></yellow>
 
     manage-bans:
+      enabled: true
       slot: 11
       material: PLAYER_HEAD
-      name: "&c🚫 Manage Banned Players"
+      name: <gradient:#FF5555:#B22222>🚫 <bold>Manage Banned Players</bold></gradient>
       lore:
-        - ""
-        - "&7View or unban players"
-        - "&7from your private mine."
-        - ""
-        - "&eClick to manage bans."
+        - ''
+        - <gray>View or unban players</gray>
+        - <gray>from your private mine.</gray>
+        - ''
+        - <yellow><italic>Click to manage bans.</italic></yellow>
 
     set-tax:
+      enabled: true
       slot: 15
       material: GOLD_INGOT
-      name: "&6📊 Set Tax Rate"
+      name: <gradient:#FFD700:#FFA500>📊 <bold>Set Tax Rate</bold></gradient>
       lore:
-        - ""
-        - "&7Current Rate: &f%tax%%"
-        - ""
-        - "&7Control how much you earn"
-        - "&7from other players mining."
-        - ""
-        - "&eClick to change."
+        - ''
+        - <gray>Current Rate:</gray> <white>%tax%%</white>
+        - ''
+        - <gray>Control how much you earn</gray>
+        - <gray>from other players mining.</gray>
+        - ''
+        - <yellow><italic>Click to change.</italic></yellow>
 
     set-entry-fee:
+      enabled: true
       slot: 16
       material: EMERALD
-      name: "&a💵 Set Entry Fee"
+      name: <gradient:#00FF7F:#32CD32>💵 <bold>Set Entry Fee</bold></gradient>
       lore:
-        - ""
-        - "&7Current Fee: &f$%fee%"
-        - ""
-        - "&7Charge visitors to access"
-        - "&7your mine."
-        - ""
-        - "&eClick to set fee."
+        - ''
+        - <gray>Current Fee:</gray> <white>%fee%</white>
+        - ''
+        - <gray>Charge visitors to access</gray>
+        - <gray>your mine.</gray>
+        - ''
+        - <yellow><italic>Click to set fee.</italic></yellow>
 
     set-reset-percentage:
+      enabled: true
       slot: 13
       material: CLOCK
-      name: "&b♻ Set Reset Percentage"
+      name: <gradient:#00E5FF:#00BFFF>♻ <bold>Set Reset Percentage</bold></gradient>
       lore:
-        - ""
-        - "&7Current Value: &f%reset%%"
-        - ""
-        - "&7Controls how much must be"
-        - "&7mined before auto-reset."
-        - ""
-        - "&eClick to change."
+        - ''
+        - <gray>Current Value:</gray> <white>%reset%%</white>
+        - ''
+        - <gray>Controls how much must be</gray>
+        - <gray>mined before auto-reset.</gray>
+        - ''
+        - <yellow><italic>Click to change.</italic></yellow>
+
 block-change-gui:
-  title: "&8» &e&lBlock Selection &7| &fPrivate Mine &8«"
+  title: <dark_gray>» <gradient:#FFD700:#FFA500><bold>Block Selection</bold></gradient>
+    <gray>|</gray> <white>Private Mine</white> <dark_gray>«
   rows: 5
   selected-lore:
-    - ""
-    - "✅ &a&lCURRENTLY SELECTED"
-
+    - ''
+    - <gradient:#00FF7F:#32CD32>✅ <bold>CURRENTLY SELECTED</bold></gradient>
   unlocked-lore:
-    - ""
-    - "&7Set your mine block to:"
-    - "&f%block%"
-    - ""
-    - "&eClick to change."
-
+    - ''
+    - <gray>Set your mine block to:</gray>
+    - <white>%block%</white>
+    - ''
+    - <yellow><italic>Click to change.</italic></yellow>
   locked-lore:
-    - ""
-    - "⛔ &cLocked Block"
-    - "&8Requires permission:"
-    - "&7xprivatemines.block.%perm%"
+    - ''
+    - <gradient:#FF5555:#B22222>⛔ Locked Block</gradient>
+    - <dark_gray>Requires permission:</dark_gray>
+    - <gray>xprivatemines.block.%perm%</gray>
+
 private-mine-banned-players-gui:
-  title: "&8» &4&lBanned Players &8«"
+  title: <dark_gray>» <gradient:#FF5555:#B22222><bold>Banned Players</bold></gradient>
+    <dark_gray>«
   rows: 5
-
   ban-button:
+    enabled: true
     material: ANVIL
-    name: "&e✋ Ban a Player"
+    name: <gradient:#FFD700:#FFA500>✋ <bold>Ban a Player</bold></gradient>
     lore:
-      - ""
-      - "&7Manually enter a player name"
-      - "&7to ban from your mine."
-      - ""
-      - "&eClick to type a name."
+      - ''
+      - <gray>Manually enter a player name</gray>
+      - <gray>to ban from your mine.</gray>
+      - ''
+      - <yellow><italic>Click to type a name.</italic></yellow>
     slot: 44
-
   banned-player:
-    name: "&c%player%"
+    name: <gradient:#FF5555:#B22222>%player%</gradient>
     lore:
-      - "&7Click to unban this player."
-
+      - <gray>Click to unban this player.</gray>
 
 ```
