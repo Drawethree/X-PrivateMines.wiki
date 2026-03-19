@@ -8,7 +8,9 @@
 
 ### Default Files
 * [_config.yml_](https://github.com/Drawethree/X-PrivateMines/wiki/config.yml)
+* [_messages.yml_](https://github.com/Drawethree/X-PrivateMines/wiki/messages.yml)
 * [_mine-tiers.yml_](https://github.com/Drawethree/X-PrivateMines/wiki/mine-tiers.yml)
+* [_schematic-settings.yml_](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml)
 * [_guis.yml_](https://github.com/Drawethree/X-PrivateMines/wiki/guis.yml)
 
 ### Support
