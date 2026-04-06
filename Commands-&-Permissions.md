@@ -29,6 +29,7 @@ _{} - Optional argument_
 * **/pmine forceupgrade [player] {tier}** - Upgrades a player's mine by 1 tier, or sets it to tier, if specified
 * **/pmine forceexpand [player] {expand_level}** - Expands a player's mine by 1, or sets the expand level, if specified
 * **/pmine forcesetblock [player] [MATERIAL] - Sets player's mine block in private mine to given material
+* **/pmine migrate confirm** - Migrates existing private mines from /mines folder into mines.yml (Not relevant if you did not have version 2026.2.1.0 previously on server)
 
 * **/pmine reload** - Reloads the plugin 
 
