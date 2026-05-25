@@ -1,62 +1,79 @@
+# config.yml
+
+Main configuration file for X-PrivateMines. Located at `/plugins/XPrivateMines/config.yml`.
+
+After editing, run `/pmine reload` to apply changes.
+
+---
+
+## Full Default File
+
 ```yaml
 use-minimessage: true
-# Enables using of minimessage in titles / texts / messages
+# Enables MiniMessage formatting in titles, messages, and GUI text.
+# Set to false to use legacy & color codes instead (not recommended).
 
 enable-debug: false
-# Enables extra debug logging (useful for developers)
+# Enables extra debug logging in the console. Useful when troubleshooting issues.
 
 enable-metrics: false
-# Enables bStats plugin metrics (anonymous usage data)
+# Enables anonymous bStats plugin metrics.
 
 private-mines-world: private_mines
 # Name of the world where private mines are placed.
+# This world is auto-created on first startup if it does not exist.
 
 last-x: 0
 last-z: 0
-# Internal use only. Tracks placement coordinates for the next mine. Do not modify manually!
+# INTERNAL USE ONLY — tracks the paste coordinates for the next mine.
+# ⚠️ Do NOT modify these values manually!
 
 default-entry-fee: 500000.0
-# Default entry fee players must pay to enter another player’s mine.
+# Default entry fee a player must pay to enter another player's mine.
 
 min-entry-fee: 0.0
 max-entry-fee: 1000000.0
-# Allowed range for entry fee values.
+# Allowed range for entry fees players can set.
 
 min-tax: 0.0
 max-tax: 30.0
-# Allowed tax percentage range players can set for their mines.
+# Allowed range (in percent) for mine tax players can set.
 
 default-tax: 10
-# Default tax rate applied to mine earnings.
+# Default tax percentage when a mine is created.
 
 space-between-mines: 250
-# Distance in blocks between mines to avoid overlaps.
+# Distance in blocks between each mine's paste location.
+# Do not change after mines have already been created.
 
 default-reset-percentage: 50
-# Default percentage of blocks mined before auto-reset.
+# Default percentage of blocks that must be mined before auto-reset triggers.
 
 min-reset-percentage: 30
 max-reset-percentage: 90
-# Allowed range for configurable reset percentage.
+# Allowed range for the reset percentage players can configure.
 
 reset-check-interval-seconds: 2
-# How frequently (in seconds) to check for auto-reset conditions.
+# How often (in seconds) the plugin checks whether mines need to auto-reset.
 
 auto-save-interval-seconds: 90
-# How often (in seconds) plugin saves all mine data.
+# How often (in seconds) the plugin saves all mine data to mines.yml.
 
 economy:
-  type: Vault # [Available: Vault, X-Prison, CoinsEngine, PlayerPoints]
-  currency: tokens # currency name, only used for X-Prison and CoinsEngine
+  type: Vault
+  # Economy provider. Options: Vault, X-Prison, ExcellentEconomy, PlayerPoints
+  currency: tokens
+  # Currency name — only used when type is X-Prison or ExcellentEconomy.
 
 player-cooldowns:
-  mine-reset: 10 # in seconds
+  mine-reset: 10
+  # Cooldown in seconds between manual mine resets per player.
 
 main-command:
   - pmine
   - mine
   - privatemine
-# Main command aliases
+# Command aliases for the main plugin command (requires restart to change).
 
 gui:
   blocks:
@@ -87,7 +104,8 @@ gui:
     - DIAMOND_BLOCK
     - ANCIENT_DEBRIS
     - NETHERITE_BLOCK
-# List of blocks players can choose from in the GUI to set their mine content.
+  # Blocks available in the block-change GUI. Use Bukkit material names.
+  # Restrict specific blocks with: xprivatemines.block.[MATERIAL]
 
 sounds:
   click: UI_BUTTON_CLICK
@@ -98,7 +116,8 @@ sounds:
   open: BLOCK_WOODEN_DOOR_OPEN
   close: BLOCK_WOODEN_DOOR_CLOSE
   upgrade: UI_TOAST_CHALLENGE_COMPLETE
-# Sound effects used by various plugin features for feedback.
+# Sound effects for various plugin actions.
+# Use Bukkit Sound enum names. Set to "" to disable a sound.
 
 placeholders:
   xprivatemines_is_open:
@@ -107,5 +126,25 @@ placeholders:
   xprivatemines_has:
     true: "true"
     false: "false"
-# PAPI translations for placeholders
+# Display strings for %xprivatemines_open% and %xprivatemines_has%.
+# Supports MiniMessage formatting.
 ```
+
+---
+
+## Economy Types
+
+| Value | Plugin Required | Notes |
+|---|---|---|
+| `Vault` | Any Vault-compatible plugin | Most common option |
+| `X-Prison` | X-Prison | Uses the `currency` field for token type |
+| `ExcellentEconomy` | CoinsEngine | Uses the `currency` field for coin type |
+| `PlayerPoints` | PlayerPoints | Uses points as currency |
+
+## Block Permissions
+
+Each block in `gui.blocks` can be locked behind a permission. Add `xprivatemines.block.[MATERIAL]` to a rank to allow only that rank to select that block. Players without the permission see the block as **locked** in the GUI.
+
+## Sounds
+
+Use any [Bukkit Sound](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html) enum name. Set a value to `""` to disable that specific sound.

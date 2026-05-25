@@ -1,40 +1,117 @@
-***
-# Commands
+# Commands & Permissions
 
-_[] - Required argument_
-_{} - Optional argument_
+`[]` = Required argument &nbsp;&nbsp; `{}` = Optional argument
+
+Main command aliases: `/pmine`, `/mine`, `/privatemine` (configurable in `config.yml`)
+
+---
 
 ## Player Commands
-* **/pmine create [schematic_name]** - Creates a new private mine for given schematic
-* **/pmine upgrade** - Attempt to upgrade your private mine to next tier
-* **/pmine expand** - Attempt to expand your private mine by 1x1
-* **/pmine reset** - Manually reset your private mine
-* **/pmine open** - Opens your mine to public
-* **/pmine close** - Closes your mine from public
-* **/pmine entryfee [amount]** - Sets the entry fee of your mine
-* **/pmine tax [amount]** - Sets tax percentage for your private mine
-* **/pmine claim** - Claims earned money from mine (taxes)
-* **/pmine kick [player]** - Kicks player from your private mine
-* **/pmine ban [player]** - Bans a player for your private mine
-* **/pmine unban [player]** - Unbans a player
-* **/pmine list** - Opens a Private Mines GUI for visiting open mines
+
+| Command | Description | Permission |
+|---|---|---|
+| `/pmine` or `/pmine help` | Opens the mine GUI (or shows command help) | `xprivatemines.command.help` |
+| `/pmine create [schematic_name]` | Creates a new private mine | `xprivatemines.command.create` |
+| `/pmine tp` | Teleports you to your mine | `xprivatemines.command.tp` |
+| `/pmine reset` | Manually resets your mine | `xprivatemines.command.reset` |
+| `/pmine upgrade` | Upgrades your mine to the next tier | `xprivatemines.command.upgrade` |
+| `/pmine expand` | Expands your mine by one level | `xprivatemines.command.expand` |
+| `/pmine open` | Opens your mine to the public | `xprivatemines.command.open` |
+| `/pmine close` | Closes your mine from the public | `xprivatemines.command.close` |
+| `/pmine entryfee [amount]` | Sets the entry fee visitors must pay | `xprivatemines.command.entryfee` |
+| `/pmine tax [amount]` | Sets your mine's tax percentage | `xprivatemines.command.tax` |
+| `/pmine claim` | Claims accumulated tax earnings | `xprivatemines.command.claim` |
+| `/pmine kick [player]` | Kicks a player from your mine | `xprivatemines.command.kick` |
+| `/pmine ban [player]` | Bans a player from your mine | `xprivatemines.command.ban` |
+| `/pmine unban [player]` | Unbans a player from your mine | `xprivatemines.command.unban` |
+| `/pmine list` | Opens GUI showing all public mines | `xprivatemines.command.list` |
+
+> **Aliases for `/pmine tp`:** `/pmine teleport`, `/pmine go`
+> **Aliases for `/pmine adminlist`:** `/pmine alist`
+> **Aliases for `/pmine help`:** `/pmine ?`
+
+---
 
 ## Admin Commands
-* **/pmine adminlist** - Opens GUI to manage players private mines
-* **/pmine pregen [schematic] [amount]** - Pre-generates private mines.
-* **/pmine pregenstop** - Stops on-going pre-generation
-* **/pmine status** - Shows status (number of owned and unowned) private mines
-* **/pmine forcedelete [player]** - Deletes a player's private mine
-* **/pmine forcecreate [schematic] [player]** - Creates a private mine for player
-* **/pmine forceupgrade [player] {tier}** - Upgrades a player's mine by 1 tier, or sets it to tier, if specified
-* **/pmine forceexpand [player] {expand_level}** - Expands a player's mine by 1, or sets the expand level, if specified
-* **/pmine forcesetblock [player] [MATERIAL]** - Sets player's mine block in private mine to given material
-* **/pmine migrate confirm** - Migrates existing private mines from /mines folder into mines.yml (Not relevant if you did not have version 2026.2.1.0 previously on server)
 
-* **/pmine reload** - Reloads the plugin 
+| Command | Description | Permission |
+|---|---|---|
+| `/pmine adminlist` | Opens GUI showing all players' mines | `xprivatemines.admin` |
+| `/pmine status` | Shows total mine count (owned + unowned) | `xprivatemines.command.status` |
+| `/pmine reload` | Reloads all plugin config files | `xprivatemines.command.reload` |
+| `/pmine pregen [schematic] [amount]` | Pre-generates a number of mines | `xprivatemines.command.pregen` |
+| `/pmine pregenstop` | Stops an ongoing pre-generation | `xprivatemines.command.pregenstop` |
+| `/pmine forcecreate [player] [schematic]` | Creates a mine for a specific player | `xprivatemines.command.forcecreate` |
+| `/pmine forcedelete [player]` | Deletes a player's private mine | `xprivatemines.command.forcedelete` |
+| `/pmine forceupgrade [player] {tier}` | Upgrades mine by 1 tier, or to specified tier | `xprivatemines.command.forceupgrade` |
+| `/pmine forceexpand [player] {level}` | Expands mine by 1, or to a specific level | `xprivatemines.command.forceexpand` |
+| `/pmine forcesetblock [player] [MATERIAL]` | Sets the block type of a player's mine | `xprivatemines.admin` |
+| `/pmine migrate confirm` | Migrates old per-file mine data to `mines.yml` | `xprivatemines.admin` |
+| `/pmine addons` | Opens the addon manager GUI | `xprivatemines.admin` |
 
+---
 
-# Permissions
-* xprivatemines.admin - Admin permission
-* xprivatemines.command.[COMMAND]- Permission to execute a command
-* xprivatemines.block.[MATERIAL] - Permission to change mine blocks to respective MATERIAL in private mine
+## Permissions Reference
+
+### Admin
+
+| Permission | Description | Default |
+|---|---|---|
+| `xprivatemines.admin` | Full administrative access | OP |
+
+### Player Commands
+
+| Permission | Command | Default |
+|---|---|---|
+| `xprivatemines.command.create` | `/pmine create` | true |
+| `xprivatemines.command.tp` | `/pmine tp` | true |
+| `xprivatemines.command.reset` | `/pmine reset` | true |
+| `xprivatemines.command.upgrade` | `/pmine upgrade` | true |
+| `xprivatemines.command.expand` | `/pmine expand` | true |
+| `xprivatemines.command.open` | `/pmine open` | true |
+| `xprivatemines.command.close` | `/pmine close` | true |
+| `xprivatemines.command.entryfee` | `/pmine entryfee` | true |
+| `xprivatemines.command.tax` | `/pmine tax` | true |
+| `xprivatemines.command.claim` | `/pmine claim` | true |
+| `xprivatemines.command.kick` | `/pmine kick` | true |
+| `xprivatemines.command.ban` | `/pmine ban` | true |
+| `xprivatemines.command.unban` | `/pmine unban` | true |
+| `xprivatemines.command.list` | `/pmine list` | true |
+| `xprivatemines.command.help` | `/pmine help` | true |
+
+### Admin Commands
+
+| Permission | Command | Default |
+|---|---|---|
+| `xprivatemines.command.reload` | `/pmine reload` | OP |
+| `xprivatemines.command.status` | `/pmine status` | OP |
+| `xprivatemines.command.pregen` | `/pmine pregen` | OP |
+| `xprivatemines.command.pregenstop` | `/pmine pregenstop` | OP |
+| `xprivatemines.command.forcecreate` | `/pmine forcecreate` | OP |
+| `xprivatemines.command.forcedelete` | `/pmine forcedelete` | OP |
+| `xprivatemines.command.forceupgrade` | `/pmine forceupgrade` | OP |
+| `xprivatemines.command.forceexpand` | `/pmine forceexpand` | OP |
+
+### Block Permissions
+
+Control which blocks are available in the block-change GUI per player/rank:
+
+```
+xprivatemines.block.[MATERIAL]
+```
+
+**Examples:**
+- `xprivatemines.block.DIAMOND_ORE` — allows selecting Diamond Ore
+- `xprivatemines.block.NETHERITE_BLOCK` — allows selecting Netherite Block
+
+Blocks without a corresponding permission are accessible to all players. Blocks with a permission show as **locked** in the GUI for players who don't have it.
+
+### Schematic Permissions
+
+Control which schematics players can use with `/pmine create`:
+
+```
+xprivatemines.schematic.[schematic_name]
+```
+
+**Example:** `xprivatemines.schematic.default` is required for the default `pmine` schematic.
