@@ -34,7 +34,7 @@
 
 | Dependency | Type | Notes |
 |---|---|---|
-| [Paper](https://papermc.io) 1.13+ | **Required** | Spigot may work but is not officially supported |
+| [Paper](https://papermc.io) / [Spigot](https://www.spigotmc.org) 1.13+ | **Required** | Paper recommended, Spigot supported |
 | Java 17+ | **Required** | Must be installed on the server JVM |
 | [Vault](https://www.spigotmc.org/resources/vault.34315/) | **Required** | Economy bridge |
 | [FastAsyncWorldEdit (FAWE)](https://www.spigotmc.org/resources/fastasyncworldedit.13932/) | **Required** | Schematic pasting and block fills |
