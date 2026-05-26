@@ -4,7 +4,17 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
-## [2026.2.2.2-BETA] — 2026-05-26
+## [2026.2.2.2] — 2026-05-26
+
+### New Features
+
+- **Addon system** — Extensible API allowing custom functionality to be added without modifying the core plugin.
+- **Block change cooldown is now enforced.** Players can only change their mine block once per day by default. The limit is controlled by `player-cooldowns.block-change` in `config.yml` (seconds). The `cant-change-block` message was previously defined in `messages.yml` but was never actually sent — it is now.
+- **Back button in Block Selection GUI.** A Barrier button at the bottom-right of the block picker lets players return to the main mine GUI without closing the inventory.
+- **Three new PlaceholderAPI placeholders:**
+  - `%xprivatemines_entry_fee%` — Entry fee, formatted by the active economy provider
+  - `%xprivatemines_unclaimed_money%` — Unclaimed tax earnings, formatted by the active economy provider
+  - `%xprivatemines_reset_progress%` — Current mine fill percentage (e.g. `75.00%`)
 
 ### Bug Fixes
 
@@ -12,15 +22,6 @@ All notable changes to X-PrivateMines are listed here, newest first.
 - **Fixed `/pmine claim` depositing $0.** Claiming tax earnings when nothing has been earned now shows a "no earnings" message instead of silently depositing $0.
 - **Fixed `/pmine open` and `/pmine close` ignoring current state.** Both commands now correctly inform the player if the mine is already in the requested state.
 - **Fixed back-navigation after banning a player.** After banning someone via the Manage Bans GUI, closing the ban list now correctly returns to the Mine Settings GUI.
-
-### New Features
-
-- **Block change cooldown is now enforced.** Players can only change their mine block once per day by default. The limit is controlled by `player-cooldowns.block-change` in `config.yml` (seconds). The `cant-change-block` message was previously defined in `messages.yml` but was never actually sent — it is now.
-- **Back button in Block Selection GUI.** A Barrier button at the bottom-right of the block picker lets players return to the main mine GUI without closing the inventory.
-- **Three new PlaceholderAPI placeholders:**
-  - `%xprivatemines_entry_fee%` — Entry fee, formatted by the active economy provider
-  - `%xprivatemines_unclaimed_money%` — Unclaimed tax earnings, formatted by the active economy provider
-  - `%xprivatemines_reset_progress%` — Current mine fill percentage (e.g. `75.00%`)
 
 ### Configuration Changes
 
@@ -37,12 +38,6 @@ no-unclaimed-money: ...   # Shown when /pmine claim is run with no earnings
 mine-already-open: ...    # Shown when /pmine open is run on an already-open mine
 mine-already-closed: ...  # Shown when /pmine close is run on an already-closed mine
 ```
-
----
-
-## [2026.2.2.2] — 2026-05-xx
-
-- Implemented the addon system — an extensible API allowing custom functionality to be added to X-PrivateMines without modifying the core plugin.
 
 ---
 
