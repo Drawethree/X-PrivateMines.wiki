@@ -43,6 +43,9 @@ All text supports **MiniMessage** formatting (enabled by default). After editing
 | `player-not-in-mine` | Target not in your mine | — |
 | `player-kicked` | Player kicked | `%player%` |
 | `cant-change-block` | Block change on cooldown (once/day) | — |
+| `no-unclaimed-money` | No tax earnings to claim | — |
+| `mine-already-open` | `/pmine open` used on an already-open mine | — |
+| `mine-already-closed` | `/pmine close` used on an already-closed mine | — |
 | `your-tax` | Displays current tax | `%tax%` |
 | `tax-set` | Tax changed | `%tax%` |
 | `invalid-tax` | Tax value out of range | — |
@@ -126,6 +129,9 @@ messages:
   reset-percentage-set: "<green>♻ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Reset percentage set to <yellow>%reset%</yellow>."
   mine-invalid-schematic: "<red>⚠ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Invalid schematic name '<yellow>%name%</yellow>'."
   mine-reset-cooldown: "<red>⚠ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <red>Please wait <white>%time%</white> seconds before resetting your mine."
+  no-unclaimed-money: "<yellow>⚠ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You have no earnings to claim."
+  mine-already-open: "<yellow>⚠ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Your mine is already open!"
+  mine-already-closed: "<yellow>⚠ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Your mine is already closed!"
 
 titles:
   reset-percentage:

@@ -29,6 +29,9 @@ All placeholders use the identifier `xprivatemines_`.
 | `%xprivatemines_rankup_cost_formatted%` | e.g. `500K`, `2M` | Next tier cost in K/M/B/T/Q shorthand |
 | `%xprivatemines_rankup_progress%` | Progress bar | Visual bar: balance vs. next tier cost |
 | `%xprivatemines_rankup_progress_percentage%` | e.g. `75.42%` | Percentage of the way to next tier cost |
+| `%xprivatemines_entry_fee%` | Formatted currency | Current entry fee (economy provider format) |
+| `%xprivatemines_unclaimed_money%` | Formatted currency | Unclaimed tax earnings available to claim |
+| `%xprivatemines_reset_progress%` | e.g. `75.00%` | Percentage of mine blocks still remaining |
 
 ---
 

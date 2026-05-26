@@ -68,6 +68,8 @@ economy:
 player-cooldowns:
   mine-reset: 10
   # Cooldown in seconds between manual mine resets per player.
+  block-change: 86400
+  # Cooldown in seconds between mine block changes per player. Default is 86400 (1 day).
 
 main-command:
   - pmine

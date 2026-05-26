@@ -65,6 +65,7 @@
 
 ### Support
 * [FAQ](https://github.com/Drawethree/X-PrivateMines/wiki/Frequently-Asked-Questions) — Frequently asked questions
+* [Changelog](https://github.com/Drawethree/X-PrivateMines/wiki/Changelog) — Release notes
 
 ### For Developers
 * [Developer API](https://github.com/Drawethree/X-PrivateMinesAPI) — X-PrivateMinesAPI repository
