@@ -6,24 +6,23 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ## [2026.2.2.2] — 2026-05-26
 
-### New Features
-
-- **Addon system** — Extensible API allowing custom functionality to be added without modifying the core plugin.
-- **Block change cooldown is now enforced.** Players can only change their mine block once per day by default. The limit is controlled by `player-cooldowns.block-change` in `config.yml` (seconds). The `cant-change-block` message was previously defined in `messages.yml` but was never actually sent — it is now.
-- **Back button in Block Selection GUI.** A Barrier button at the bottom-right of the block picker lets players return to the main mine GUI without closing the inventory.
-- **Three new PlaceholderAPI placeholders:**
-  - `%xprivatemines_entry_fee%` — Entry fee, formatted by the active economy provider
-  - `%xprivatemines_unclaimed_money%` — Unclaimed tax earnings, formatted by the active economy provider
-  - `%xprivatemines_reset_progress%` — Current mine fill percentage (e.g. `75.00%`)
-
 ### Bug Fixes
 
 - **Fixed server error when force-upgrading an offline player's mine.** Running `/pmine forceupgrade` on a player who is not currently online no longer causes a console error.
-- **Fixed `/pmine claim` depositing $0.** Claiming tax earnings when nothing has been earned now shows a "no earnings" message instead of silently depositing $0.
-- **Fixed `/pmine open` and `/pmine close` ignoring current state.** Both commands now correctly inform the player if the mine is already in the requested state.
-- **Fixed back-navigation after banning a player.** After banning someone via the Manage Bans GUI, closing the ban list now correctly returns to the Mine Settings GUI.
+- **Fixed `/pmine claim` depositing $0.** Claiming tax earnings when nothing has been earned now shows a proper "no earnings" message instead of claiming $0.
+- **Fixed `/pmine open` and `/pmine close` not checking current state.** Both commands now inform the player if their mine is already in the requested state, instead of silently repeating the action.
+- **Fixed back-navigation breaking after banning a player.** After banning someone via the Manage Bans menu, closing the ban list now correctly returns to the Mine Settings GUI as expected.
 
-### Configuration Changes
+### New Features
+
+- **Block change cooldown is now enforced.** Players can only change their mine block once per day (default 86400 seconds, configurable via `player-cooldowns.block-change` in `config.yml`). The `cant-change-block` message in `messages.yml` was previously defined but never actually sent — it is now.
+- **Back button in Block Selection GUI.** A Barrier button at the bottom-right of the block picker now returns players to the main mine GUI without having to close the inventory.
+- **Three new PlaceholderAPI placeholders:**
+  - `%xprivatemines_entry_fee%` — Entry fee (formatted by economy provider)
+  - `%xprivatemines_unclaimed_money%` — Unclaimed tax earnings (formatted by economy provider)
+  - `%xprivatemines_reset_progress%` — Current mine fill percentage (e.g. `75.00%`)
+
+### Configuration
 
 `config.yml` — new key under `player-cooldowns`:
 ```yaml
