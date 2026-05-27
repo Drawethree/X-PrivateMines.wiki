@@ -4,6 +4,28 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.2.2.3] — 2026-05-27
+
+### Performance
+
+- **Servers with many mines start up noticeably faster.** Mines are now loaded in parallel at startup instead of one by one, cutting load times significantly on large servers.
+- **Removed a hidden per-mine block scan on startup.** Previously, the plugin scanned every block inside each mine region when the server started — on large mines this could add seconds of startup time per mine. This scan has been replaced with a lightweight counter that stays accurate in real time.
+
+### Bug Fixes
+
+- **Mines with a missing WorldGuard region no longer cause issues on startup.** If a mine's region was manually deleted from WorldGuard, the plugin would silently fail to load that mine correctly. It now detects the missing region, skips the affected mine, and logs a clear warning instead.
+- **Kicking a player from their mine now always works.** If your server does not have a `/spawn` command, kicked players are now sent to the mine's reset location as a fallback rather than staying put.
+
+### For Addon Developers
+
+- **Addons can now manage other addons via the API.** `XPrivateMinesAPI` has four new methods for listing, enabling, disabling, and loading addons at runtime.
+- **New `MineBlockBreakEvent`.** Fired every time a player breaks a block inside a mine. Addons and other plugins can now listen to or cancel these events.
+- **Economy operations are now accessible via the API** through the `MineEconomyProvider` interface.
+- **New API methods on `PrivateMinesManager`:** look up mines by UUID or owner, list all schematics, reassign a mine to another player, and read pregen progress counters.
+- **Addons can now safely use the API in their `onEnable`.** The API is initialised before any addons are loaded, and addons are reloaded automatically when `/pmine reload` is run.
+
+---
+
 ## [2026.2.2.2] — 2026-05-26
 
 ### Bug Fixes
