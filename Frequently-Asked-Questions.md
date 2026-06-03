@@ -14,7 +14,7 @@ You need **all four** of these installed before X-PrivateMines will load:
 - [WorldGuard](https://dev.bukkit.org/projects/worldguard)
 - [helper](https://github.com/lucko/helper)
 
-If any are missing the plugin will refuse to start.
+If any are missing the plugin will refuse to start and print an error in the console.
 
 ---
 
@@ -33,11 +33,17 @@ No. The plugin creates this world automatically on first startup.
 
 ---
 
+**Q: The plugin doesn't start and the console shows an error about a missing dependency.**
+
+Double-check that all four required plugins are installed (Vault, FAWE, WorldGuard, helper). Make sure they are all enabled and not showing errors themselves before X-PrivateMines loads.
+
+---
+
 ## Configuration
 
-**Q: I changed config.yml but nothing changed in-game.**
+**Q: I changed a config file but nothing changed in-game.**
 
-Run `/pmine reload` to apply changes without restarting.
+Run `/pmine reload` to apply changes without restarting. Note that `main-command` aliases in `config.yml` require a full server restart to take effect.
 
 ---
 
@@ -64,18 +70,59 @@ Then run `/pmine reload`.
 
 **Q: How do I add more mine tiers?**
 
-Add consecutive numbered entries in `mine-tiers.yml`. See [mine-tiers.yml](https://github.com/Drawethree/X-PrivateMines/wiki/mine-tiers.yml) for a full example.
+Add consecutive numbered entries in `mine-tiers.yml`. Tiers are loaded in file order — the last entry is the maximum tier. See [mine-tiers.yml](https://github.com/Drawethree/X-PrivateMines/wiki/mine-tiers.yml) for a full example.
 
 ---
 
-**Q: How do I add a custom schematic?**
+**Q: Can I use different schematics for different player ranks?**
 
-1. Save it: `/schematic save myname`
-2. Copy to `/plugins/XPrivateMines/schematics/`
-3. Add an entry in `schematic-settings.yml`
-4. Run `/pmine reload`
+Yes. Add a separate entry in `schematic-settings.yml` for each schematic, each with its own `permission` node. Grant `xprivatemines.schematic.<name>` only to the ranks that should have access to that mine type.
 
-See [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml) for the complete configuration guide.
+---
+
+## Schematics
+
+**Q: How do I add a custom mine schematic?**
+
+See the full guide: **[Custom Schematic Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Custom-Schematic-Setup)**
+
+The short version:
+1. Build your mine structure in-game
+2. Save with FAWE: `/schematic save myname`
+3. Copy `myname.schem` to `/plugins/XPrivateMines/schematics/`
+4. Add an entry in `schematic-settings.yml`
+5. Run `/pmine reload`
+
+---
+
+**Q: What do the coordinates in schematic-settings.yml mean?**
+
+X and Z values are **offsets** from where the schematic is pasted. Each mine is pasted at a different X/Z location in the world, and these offsets are applied to calculate the actual world coordinates.
+
+Y values are **absolute world Y coordinates** — they do not shift. The plugin always pastes schematics at Y=100, so your mine region and spawn point should sit at the Y heights you want them at in the world.
+
+See [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml) for the full coordinate explanation, or [Custom Schematic Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Custom-Schematic-Setup) for a hands-on measuring guide.
+
+---
+
+**Q: Players get "Invalid schematic name" when creating a mine.**
+
+The name passed to `/pmine create [name]` must exactly match a key in `schematic-settings.yml`. The default key is `pmine`. Check that:
+1. Your key in `schematic-settings.yml` is spelled correctly
+2. The `.schem` file is in `/plugins/XPrivateMines/schematics/`
+3. You ran `/pmine reload` after adding the entry
+
+---
+
+**Q: What does `mine-size` do and how do I set it correctly?**
+
+`mine-size` defines the starting width and length (NxN) of the mineable inner region in blocks. It must match the actual dimensions between `mine.pos1` and `mine.pos2`. If it doesn't match, expansion calculations will be off.
+
+---
+
+**Q: What does `bedrock-walls: true` do?**
+
+It places a 1-block-thick bedrock floor and four side walls around the mine's inner region on every reset. This prevents players from digging through the mine boundaries. There is no top cover — the top stays open so players can enter. The bedrock shell is always rebuilt from scratch on each reset, so it adjusts correctly after expansions.
 
 ---
 
@@ -97,21 +144,21 @@ Then run `/pmine reload` or restart the server.
 
 **Q: How does the tax system work?**
 
-When a visitor breaks a block in an open mine, a percentage of that block's economy value is collected as tax for the mine owner. The owner claims the accumulated total via `/pmine claim` or the Claim Tax button in the main GUI.
+When a visitor breaks a block in an open mine, a percentage of that block's economy value is collected as tax for the mine owner. The tax accumulates as "unclaimed money." The owner claims all accumulated earnings via `/pmine claim` or the Claim Tax button in the main GUI.
+
+---
+
+**Q: A player claims tax but receives $0. Why?**
+
+This happened in versions before `2026.2.2.2`. It was fixed in that release. Update to `2026.2.2.2` or later and the message will correctly say "no earnings to claim" when there is nothing to collect.
 
 ---
 
 ## Mines
 
-**Q: Players get "Invalid schematic name" when creating a mine.**
-
-The name passed to `/pmine create [name]` must exactly match a key in `schematic-settings.yml`. The default key is `pmine`.
-
----
-
 **Q: How does mine expansion work?**
 
-Each expansion increases the mine's NxN dimensions by one level. Cost and the maximum number of expansions are set per schematic in `schematic-settings.yml` (`expand-cost`, `max-expand`).
+Each expansion increases the mine's NxN dimensions by one level. The cost and maximum number of expansions are set per schematic in `schematic-settings.yml` (`expand-cost`, `max-expand`). Players expand with `/pmine expand` or the Expand button in the GUI.
 
 ---
 
@@ -123,7 +170,13 @@ Yes:
 /pmine pregen <schematic_name> <amount>
 ```
 
-Pre-generated mines are assigned instantly when a player creates one. Stop an active pregen with `/pmine pregenstop`.
+Pre-generated mines are assigned instantly to the next player who runs `/pmine create`. Stop an active pregen with `/pmine pregenstop`. Check progress with `/pmine status`.
+
+---
+
+**Q: Can players change what block fills their mine?**
+
+Yes. Players click the Change Mine Block button in the `/pmine` GUI. The available blocks are configured in `config.yml` under `gui.blocks`. You can restrict specific blocks using `xprivatemines.block.[MATERIAL]` permissions. By default, players can only change their block once per day (configurable via `player-cooldowns.block-change` in `config.yml`).
 
 ---
 
@@ -133,7 +186,7 @@ Pre-generated mines are assigned instantly when a player creates one. Stop an ac
 /pmine migrate confirm
 ```
 
-> ⚠️ **Make a backup first.** This converts old `/mines/*.yml` files into the new `mines.yml`. After successful migration you can delete the old `/mines/` folder.
+> ⚠️ **Make a backup first.** This converts old `/mines/*.yml` files into the unified `mines.yml` format. After a successful migration you can delete the old `/mines/` folder.
 
 ---
 
@@ -141,13 +194,25 @@ Pre-generated mines are assigned instantly when a player creates one. Stop an ac
 
 **Q: How do I restrict which blocks players can use in their mine?**
 
-Give `xprivatemines.block.[MATERIAL]` only to the ranks that should have access. Players without it see that block as **locked** in the block-change GUI.
+Give `xprivatemines.block.[MATERIAL]` only to the ranks that should have access. Players without the permission see that block as **locked** in the block-change GUI. Blocks with no permission requirement are accessible to everyone.
+
+**Example:**
+- `xprivatemines.block.DIAMOND_ORE` — unlocks Diamond Ore for players with this perm
+- `xprivatemines.block.NETHERITE_BLOCK` — unlocks Netherite Block
 
 ---
 
 **Q: How do I restrict a schematic to VIP players only?**
 
-Give `xprivatemines.schematic.<name>` only to the target rank. Players can only run `/pmine create` with schematics they have permission for.
+In `schematic-settings.yml`, set a permission for that schematic:
+
+```yaml
+vip-mine:
+  permission: xprivatemines.schematic.vip
+  ...
+```
+
+Then grant `xprivatemines.schematic.vip` only to VIP ranks. Players without it cannot use `/pmine create vip-mine`.
 
 ---
 
@@ -157,7 +222,14 @@ Give `xprivatemines.schematic.<name>` only to the target rank. Players can only 
 
 1. Ensure PlaceholderAPI is installed.
 2. No `/papi ecloud download` is needed — X-PrivateMines registers placeholders internally.
-3. Verify the spelling: e.g. `%xprivatemines_tier%`.
+3. Verify the exact spelling: e.g. `%xprivatemines_tier%` (note the underscores, not hyphens).
+4. Make sure the player has a mine — most placeholders return an empty string for players without one.
+
+---
+
+**Q: How many placeholders does X-PrivateMines provide?**
+
+Exactly **20 placeholders**. See [Placeholders](https://github.com/Drawethree/X-PrivateMines/wiki/Placeholders) for the full list.
 
 ---
 
@@ -165,5 +237,5 @@ Give `xprivatemines.schematic.<name>` only to the target rank. Players can only 
 
 Join the [Discord server](https://discord.com/invite/ZeSkmEC6mG) and post with:
 - Server version (Paper/Spigot + MC version)
-- Plugin version
-- Relevant console errors
+- Plugin version (`/pmine status` shows it)
+- Relevant console errors or stack traces

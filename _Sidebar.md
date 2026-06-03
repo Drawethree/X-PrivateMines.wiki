@@ -1,6 +1,7 @@
 ### General
 * [Home](https://github.com/Drawethree/X-PrivateMines/wiki)
 * [Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Setup)
+* [Custom Schematic Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Custom-Schematic-Setup)
 * [Commands & Permissions](https://github.com/Drawethree/X-PrivateMines/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-PrivateMines/wiki/Placeholders)
 

@@ -43,7 +43,7 @@ After the first start, you will find these files in `/plugins/XPrivateMines/`:
     └── pmine.schem          ← Default mine schematic
 ```
 
-> ⚠️ **Do NOT modify** `last-x` and `last-z` in `config.yml`. These are managed internally to calculate where the next mine schematic is pasted.
+> ⚠️ **Do NOT modify** `last-x` and `last-z` in `config.yml`. These are managed internally to track where the next mine schematic is pasted. Changing them will cause mines to overlap or appear in the wrong location.
 
 ---
 
@@ -57,21 +57,19 @@ economy:
   currency: tokens     # Only used for X-Prison and ExcellentEconomy
 ```
 
+See [config.yml](https://github.com/Drawethree/X-PrivateMines/wiki/config.yml) for all available settings.
+
 ---
 
 ## Step 5 — Configure Schematic Settings
 
-The `schematic-settings.yml` file maps schematic names to region offsets and settings. The default `pmine` entry is pre-configured for the included `pmine.schem`.
+The `schematic-settings.yml` file maps schematic names to region offsets and settings. The default `pmine` entry is pre-configured for the included `pmine.schem` and works out of the box.
 
-**If you want to use a custom schematic:**
+If you want to use a **custom schematic**, see the dedicated guide:
 
-1. Build your mine structure in-game and save it with FAWE: `/schematic save myschematic`
-2. Copy `myschematic.schem` to `/plugins/XPrivateMines/schematics/`
-3. Add an entry in `schematic-settings.yml`
+➡ **[Custom Schematic Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Custom-Schematic-Setup)**
 
-> **Tip:** Keep the paste origin at `0;100;0` when measuring your offset coordinates. All `pos1`, `pos2`, `spawn`, and `reset-teleport` values are **offsets from where the schematic is pasted**, not absolute world coordinates.
-
-See [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml) for full field documentation.
+That guide covers building the mine structure, measuring the correct offset coordinates, adding the config entry, and testing.
 
 ---
 
@@ -79,7 +77,7 @@ See [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/s
 
 Edit `mine-tiers.yml` to define the block compositions for each tier. Players upgrade through tiers using `/pmine upgrade`.
 
-See [mine-tiers.yml](https://github.com/Drawethree/X-PrivateMines/wiki/mine-tiers.yml) for examples with 4 tiers.
+See [mine-tiers.yml](https://github.com/Drawethree/X-PrivateMines/wiki/mine-tiers.yml) for full documentation and multi-tier examples.
 
 ---
 
@@ -97,7 +95,7 @@ For a full permission list, see [Commands & Permissions](https://github.com/Draw
 
 ## Step 8 — (Optional) Pre-Generate Mines
 
-Pre-generating mines means players receive an already-pasted mine instantly:
+Pre-generating mines means players receive an already-pasted mine instantly when they run `/pmine create`:
 
 ```
 /pmine pregen <schematic_name> <amount>
@@ -105,7 +103,7 @@ Pre-generating mines means players receive an already-pasted mine instantly:
 
 **Example:** `/pmine pregen pmine 100` generates 100 ready-to-use mines.
 
-Stop an ongoing pregen: `/pmine pregenstop`
+Stop an ongoing pregen at any time: `/pmine pregenstop`
 
 ---
 
@@ -121,10 +119,10 @@ After editing any configuration file:
 
 ## Migrating from v2026.2.0.x or Earlier
 
-If upgrading from before `2026.2.1.0`, run once to migrate mine data:
+If upgrading from before `2026.2.1.0`, run once to migrate mine data from the old per-file format to the new `mines.yml`:
 
 ```
 /pmine migrate confirm
 ```
 
-> ⚠️ **Make a backup first.** After migration, you can safely delete the old `/plugins/XPrivateMines/mines/` folder.
+> ⚠️ **Make a backup first.** After successful migration, you can safely delete the old `/plugins/XPrivateMines/mines/` folder.

@@ -22,11 +22,11 @@ tiers:
 
 ## How Tiers Work
 
-- Players start on **Tier 1** when their mine is created.
-- `/pmine upgrade` (or the Upgrade button in the GUI) moves them to the next tier if they have enough money.
+- Players start on **the first tier** when their mine is created.
+- `/pmine upgrade` (or the Upgrade button in the GUI) moves the player to the next tier if they have enough money.
 - The mine automatically **resets with the new tier's block composition** after upgrading.
-- Tiers are numbered starting at `1` and must be consecutive integers.
-- The highest-numbered tier is the **max tier** — players cannot upgrade further.
+- Tiers are loaded in the order they appear in the file. The **last tier in the file** is the maximum — players cannot upgrade further.
+- Admins can skip costs with `/pmine forceupgrade [player] {tier}`.
 
 ---
 
@@ -70,13 +70,17 @@ tiers:
 
 ---
 
-## Block Percentages
+## Block Weights
 
-Values in `blocks:` are **relative weights**, not strict percentages. The plugin normalizes them automatically.
+The values under `blocks:` are **relative weights**, not strict percentages. The plugin converts them to a random pattern automatically.
 
-- Any valid Bukkit material name can be used.
-- Values must be positive numbers.
-- The total does not need to equal 100.
+- Any valid [Bukkit Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) name can be used.
+- Values must be positive integers.
+- The total does not need to equal 100, but it makes the math easier to reason about.
+
+**Example:** `STONE: 80` and `COBBLESTONE: 20` means 80% stone and 20% cobblestone.
+
+**Example with non-100 total:** `DIAMOND_ORE: 3` and `STONE: 97` gives the same 3% / 97% result.
 
 ---
 
@@ -84,15 +88,16 @@ Values in `blocks:` are **relative weights**, not strict percentages. The plugin
 
 | Field | Type | Description |
 |---|---|---|
-| `name` | String | Display name shown in GUIs and placeholders |
-| `upgrade-cost` | Number | Cost to upgrade **to** this tier (`0` for Tier 1) |
+| `name` | String | Display name shown in GUIs, messages, and PAPI placeholders |
+| `upgrade-cost` | Number | Cost to upgrade **to** this tier. Set to `0` for the starting tier. |
 | `blocks` | Map | Block material to weight mapping |
 
 ---
 
 ## Notes
 
-- Tier 1's `upgrade-cost` should always be `0` — it is the starting tier and cannot be "upgraded to."
-- Admins can bypass costs with `/pmine forceupgrade [player] {tier}`.
+- The first tier's `upgrade-cost` should always be `0` — it is the starting tier and is never "purchased."
+- Tier keys (the numbers `1`, `2`, `3`, etc.) can be any string, but using consecutive integers is the convention and makes the file easy to read. The **order in the file** determines the upgrade sequence — not the key values.
 - `%xprivatemines_tier%` returns the current tier's `name` value.
-- `%xprivatemines_rankup_cost%` returns the cost of the **next** tier.
+- `%xprivatemines_rankup_cost%` returns the cost of the next tier.
+- `%xprivatemines_is_max_tier%` returns `true` when the player is on the last tier.

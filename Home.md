@@ -21,7 +21,7 @@
 | **Block Customization** | Choose what block fills your mine from a configurable list |
 | **Auto-Reset** | Mine auto-resets when a configurable percentage of blocks are mined |
 | **Player Ban/Kick** | Ban or kick players from your mine |
-| **PlaceholderAPI** | Full PAPI support with 18+ placeholders |
+| **PlaceholderAPI** | Full PAPI support with 20 placeholders |
 | **Multiple Economies** | Vault, X-Prison, ExcellentEconomy, PlayerPoints |
 | **Schematic Support** | FAWE-based schematic templates for mine layout |
 | **Pregen System** | Pre-generate mines in bulk for instant player delivery |
@@ -53,6 +53,7 @@
 ### General
 * [Home](https://github.com/Drawethree/X-PrivateMines/wiki) — You are here
 * [Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Setup) — Installation & first-time configuration
+* [Custom Schematic Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Custom-Schematic-Setup) — Step-by-step guide to adding a custom mine schematic
 * [Commands & Permissions](https://github.com/Drawethree/X-PrivateMines/wiki/Commands-&-Permissions) — Full command and permission reference
 * [Placeholders](https://github.com/Drawethree/X-PrivateMines/wiki/Placeholders) — PlaceholderAPI variables
 
