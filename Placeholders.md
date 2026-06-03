@@ -32,6 +32,34 @@ All placeholders use the identifier `xprivatemines_`.
 | `%xprivatemines_rankup_progress_percentage%` | e.g. `75.42%` | Percentage of the way to next tier cost (capped at 100%) |
 | `%xprivatemines_entry_fee%` | Formatted currency | Current mine entry fee (formatted by economy provider) |
 | `%xprivatemines_unclaimed_money%` | Formatted currency | Unclaimed tax earnings available to claim via `/pmine claim` |
+| `%xprivatemines_name%` | e.g. `Jan's Mine` | Mine display name — custom name if set, otherwise "OwnerName's Mine" |
+| `%xprivatemines_motd%` | Any text | Mine MOTD (empty string if none is set) |
+
+---
+
+## Leaderboard Placeholders
+
+These placeholders let you embed live leaderboard data in scoreboards, holograms, or chat formats. The cache refreshes every **30 seconds**.
+
+Pattern: `%xprivatemines_top_<category>_<rank>_<field>%`
+
+- **category** — one of: `tier`, `size`, `tax`, `fee`
+- **rank** — position (1 = top, 2 = second, etc.)
+- **field** — one of:
+  - `name` — mine display name
+  - `owner` — owner's player name
+  - `value` — the sort-field value as a string (tier name, size, tax %, or formatted fee)
+
+**Examples:**
+
+| Placeholder | Returns |
+|---|---|
+| `%xprivatemines_top_tier_1_name%` | Display name of the mine with the highest tier |
+| `%xprivatemines_top_tier_1_owner%` | Owner of the #1 tier mine |
+| `%xprivatemines_top_size_3_name%` | Name of the 3rd largest mine |
+| `%xprivatemines_top_fee_1_value%` | Entry fee of the mine with the highest fee |
+
+Returns an empty string if rank is out of range or the category is unknown.
 
 ---
 

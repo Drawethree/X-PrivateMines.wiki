@@ -25,6 +25,9 @@ Main command aliases: `/pmine`, `/mine`, `/privatemine` (configurable in `config
 | `/pmine ban [player]` | Bans a player from your mine | `xprivatemines.command.ban` |
 | `/pmine unban [player]` | Unbans a player from your mine | `xprivatemines.command.unban` |
 | `/pmine list` | Opens GUI showing all public mines | `xprivatemines.command.list` |
+| `/pmine setname [name\|clear]` | Sets (or clears) a custom display name for your mine | `xprivatemines.command.setname` |
+| `/pmine setmotd [message\|clear]` | Sets (or clears) the MOTD shown to players entering your mine | `xprivatemines.command.setmotd` |
+| `/pmine top [category]` | Opens the leaderboard GUI (`tier`, `size`, `tax`, `fee`) | `xprivatemines.command.top` |
 
 > **Aliases for `/pmine tp`:** `/pmine teleport`, `/pmine go`
 > **Aliases for `/pmine adminlist`:** `/pmine alist`
@@ -77,6 +80,9 @@ Main command aliases: `/pmine`, `/mine`, `/privatemine` (configurable in `config
 | `xprivatemines.command.ban` | `/pmine ban` | true |
 | `xprivatemines.command.unban` | `/pmine unban` | true |
 | `xprivatemines.command.list` | `/pmine list` | true |
+| `xprivatemines.command.setname` | `/pmine setname` | true |
+| `xprivatemines.command.setmotd` | `/pmine setmotd` | true |
+| `xprivatemines.command.top` | `/pmine top` | true |
 | `xprivatemines.command.help` | `/pmine help` | true |
 
 ### Admin Commands

@@ -4,6 +4,42 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.2.2.4] — 2026-06-03
+
+### New Features
+
+- **Custom mine names.** Mine owners can give their mine a personal display name with `/pmine setname <name>`. The name appears in the public mines list and in the `%xprivatemines_name%` placeholder. Run `/pmine setname clear` to revert to the default ("OwnerName's Mine").
+
+- **Mine MOTD.** Owners can set a welcome message shown to every player who enters their mine with `/pmine setmotd <message>`. Run `/pmine setmotd clear` to remove it. Whether the owner themselves sees the MOTD is controlled by `mine-motd.show-to-owner` in `config.yml`.
+
+- **Leaderboards.** `/pmine top [category]` opens a paginated GUI ranking all mines. Four built-in categories: `tier`, `size`, `tax`, and `fee`. Players can click any entry to visit that mine (entry fee and ban rules still apply). Everything shown in the GUI — title, item name, and lore — is configurable per category in `config.yml`.
+
+### For Developers & Dashboard
+
+- `PrivateMine` interface now exposes `getMineName()`, `setMineName()`, `getMineMotd()`, `setMineMotd()`, and `getDisplayName()`.
+- Dashboard mine endpoints now include `mineName`, `displayName`, and `mineMotd` fields.
+- New dashboard endpoints: `PUT /api/mines/{uuid}/name`, `PUT /api/mines/{uuid}/motd`.
+- Three new leaderboard endpoints: `/api/leaderboards/largest-mines`, `/highest-fee`, `/highest-tax`.
+
+### New PlaceholderAPI Placeholders
+
+| Placeholder | Description |
+|---|---|
+| `%xprivatemines_name%` | Mine display name (custom name if set, otherwise "OwnerName's Mine") |
+| `%xprivatemines_motd%` | Mine MOTD (empty string if not set) |
+| `%xprivatemines_top_<category>_<rank>_name%` | Display name of the mine at leaderboard rank N |
+| `%xprivatemines_top_<category>_<rank>_owner%` | Owner name of the mine at leaderboard rank N |
+| `%xprivatemines_top_<category>_<rank>_value%` | Sort-field value for the mine at rank N |
+
+### Configuration Changes
+
+- `config.yml` — New `mine-name` section (`max-length: 32`).
+- `config.yml` — New `mine-motd` section (`max-length: 128`, `show-to-owner: false`).
+- `config.yml` — New `leaderboard.categories` section with four configurable categories (`tier`, `size`, `tax`, `fee`). Each category accepts `enabled`, `display-name`, `gui-title`, `item-name`, and `item-lore`.
+- `messages.yml` — Nine new keys: `mine-name-set`, `mine-name-cleared`, `mine-name-too-long`, `your-mine-name`, `mine-motd-set`, `mine-motd-cleared`, `mine-motd-too-long`, `your-mine-motd`, `mine-motd-header`, `leaderboard-invalid-category`.
+
+---
+
 ## [2026.2.2.3] — 2026-05-27
 
 ### Performance

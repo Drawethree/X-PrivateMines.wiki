@@ -130,6 +130,66 @@ placeholders:
     false: "false"
 # Display strings for %xprivatemines_open% and %xprivatemines_has%.
 # Supports MiniMessage formatting.
+
+mine-name:
+  max-length: 32
+# Maximum character length of a custom mine name set with /pmine setname.
+
+mine-motd:
+  max-length: 128
+  show-to-owner: false
+# max-length: Maximum character length of the mine MOTD set with /pmine setmotd.
+# show-to-owner: If true, the mine owner also sees their own MOTD when entering their mine.
+
+leaderboard:
+  categories:
+    tier:
+      enabled: true
+      display-name: "Top Tiers"
+      gui-title: "<gradient:#FFD700:#FFA500><bold>Leaderboard</bold></gradient> <gray>- Top Tiers"
+      item-name: "<yellow><bold>#%rank%</bold> <white>%mine_name%"
+      item-lore:
+        - " "
+        - "<gray>Owner: <yellow>%owner%"
+        - "<gray>Tier: <green>%tier%"
+        - "<gray>Size: <aqua>%size%x%size%"
+        - " "
+        - "<yellow>➤ Click to visit"
+    size:
+      enabled: true
+      display-name: "Biggest Mines"
+      gui-title: "<gradient:#FFD700:#FFA500><bold>Leaderboard</bold></gradient> <gray>- Biggest Mines"
+      item-name: "<yellow><bold>#%rank%</bold> <white>%mine_name%"
+      item-lore:
+        - " "
+        - "<gray>Owner: <yellow>%owner%"
+        - "<gray>Size: <aqua>%size%x%size%"
+        - " "
+        - "<yellow>➤ Click to visit"
+    tax:
+      enabled: true
+      display-name: "Highest Tax"
+      gui-title: "<gradient:#FFD700:#FFA500><bold>Leaderboard</bold></gradient> <gray>- Highest Tax"
+      item-name: "<yellow><bold>#%rank%</bold> <white>%mine_name%"
+      item-lore:
+        - " "
+        - "<gray>Owner: <yellow>%owner%"
+        - "<gray>Tax: <red>%tax%%"
+        - " "
+        - "<yellow>➤ Click to visit"
+    fee:
+      enabled: true
+      display-name: "Highest Entry Fee"
+      gui-title: "<gradient:#FFD700:#FFA500><bold>Leaderboard</bold></gradient> <gray>- Highest Entry Fee"
+      item-name: "<yellow><bold>#%rank%</bold> <white>%mine_name%"
+      item-lore:
+        - " "
+        - "<gray>Owner: <yellow>%owner%"
+        - "<gray>Entry Fee: <gold>%fee%"
+        - " "
+        - "<yellow>➤ Click to visit"
+# Leaderboard categories for /pmine top. Each category is independently configurable.
+# item-lore placeholders: %rank%, %mine_name%, %owner%, %tier%, %size%, %tax%, %fee%
 ```
 
 ---

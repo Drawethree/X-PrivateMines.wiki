@@ -46,6 +46,16 @@ All text supports **MiniMessage** formatting (enabled by default). After editing
 | `no-unclaimed-money` | No tax earnings to claim | — |
 | `mine-already-open` | `/pmine open` used on an already-open mine | — |
 | `mine-already-closed` | `/pmine close` used on an already-closed mine | — |
+| `mine-name-set` | Custom mine name saved | `%name%` |
+| `mine-name-cleared` | Custom mine name removed | — |
+| `mine-name-too-long` | Name exceeds max length | `%max%` |
+| `your-mine-name` | Displays current mine name | `%name%` |
+| `mine-motd-set` | MOTD saved | — |
+| `mine-motd-cleared` | MOTD removed | — |
+| `mine-motd-too-long` | MOTD exceeds max length | `%max%` |
+| `your-mine-motd` | Displays current MOTD | `%motd%` |
+| `mine-motd-header` | Prefix prepended to the MOTD message on entry | — |
+| `leaderboard-invalid-category` | Unknown leaderboard category entered | `%categories%` |
 | `your-tax` | Displays current tax | `%tax%` |
 | `tax-set` | Tax changed | `%tax%` |
 | `invalid-tax` | Tax value out of range | — |
