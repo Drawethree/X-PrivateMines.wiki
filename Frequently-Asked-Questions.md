@@ -180,6 +180,29 @@ Yes. Players click the Change Mine Block button in the `/pmine` GUI. The availab
 
 ---
 
+**Q: Can I use ItemsAdder custom blocks in mines?**
+
+Yes. With [ItemsAdder](https://www.spigotmc.org/resources/73355/) installed, you can use custom block ids (e.g. `itemsadder:ruby_block`) in three places:
+
+- **Mine tiers** — as block weights in `mine-tiers.yml`, e.g. `itemsadder:ruby_block: 20`.
+- **Block selection** — in the `gui.blocks` list in `config.yml` so players can pick them in the Block Change GUI.
+- **GUI icons** — in the `material:` field of any menu in `guis.yml`.
+
+Only ItemsAdder **"real" blocks** are supported. These fill and reset at full speed (no per-block lag) and drop their configured items correctly when mined. Per-block permissions use the id with the namespace separator replaced by a dot, e.g. `xprivatemines.block.itemsadder.ruby_block`.
+
+ItemsAdder is optional — if it is not installed, custom-block entries simply fall back to stone and your vanilla configuration is unaffected. Custom blocks resolve automatically once ItemsAdder finishes loading on startup and are re-checked after `/iareload`.
+
+---
+
+**Q: I added an ItemsAdder block but the mine fills with stone. Why?**
+
+- Make sure ItemsAdder is installed and finished loading (look for its startup messages), then `/pmine reload`.
+- Double-check the id matches exactly what ItemsAdder reports (namespace and name).
+- Confirm the block is an ItemsAdder **"real" block** (entity/furniture-based custom blocks are not supported for mine fills).
+- Check the console — X-PrivateMines logs a warning for unknown ids.
+
+---
+
 **Q: How do I migrate from the old per-file format (before v2026.2.1.0)?**
 
 ```

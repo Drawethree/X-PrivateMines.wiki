@@ -4,6 +4,20 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.2.3.0] — 2026-06-26
+
+### New Features
+
+- **Full ItemsAdder support.** ItemsAdder custom blocks can now be used everywhere vanilla blocks are used:
+  - **Mine tiers** — add custom block ids to any tier in `mine-tiers.yml` (e.g. `itemsadder:ruby_block: 20`).
+  - **Block selection** — list custom block ids under `gui.blocks` in `config.yml` so players can pick them from the Block Change GUI. Each is gated by `xprivatemines.block.<namespace>.<id>`.
+  - **GUI icons** — use a custom item id in the `material:` field of any menu in `guis.yml`.
+  - `/pmine forcesetblock <player> <id>` accepts ItemsAdder ids too.
+
+  ItemsAdder is an optional (soft) dependency — nothing changes if it is not installed, and existing vanilla configs keep working unchanged. Supported type: ItemsAdder **"real" blocks**, which fill/reset at full speed and drop correctly when mined. Custom blocks resolve automatically once ItemsAdder finishes loading and are re-checked after `/iareload`.
+
+---
+
 ## [2026.2.2.4] — 2026-06-03
 
 ### New Features

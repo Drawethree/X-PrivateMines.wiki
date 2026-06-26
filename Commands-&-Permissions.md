@@ -48,7 +48,7 @@ Main command aliases: `/pmine`, `/mine`, `/privatemine` (configurable in `config
 | `/pmine forcedelete [player]` | Deletes a player's private mine | `xprivatemines.command.forcedelete` |
 | `/pmine forceupgrade [player] {tier}` | Upgrades mine by 1 tier, or to specified tier | `xprivatemines.command.forceupgrade` |
 | `/pmine forceexpand [player] {level}` | Expands mine by 1, or to a specific level | `xprivatemines.command.forceexpand` |
-| `/pmine forcesetblock [player] [MATERIAL]` | Sets the block type of a player's mine | `xprivatemines.admin` |
+| `/pmine forcesetblock [player] [MATERIAL]` | Sets the block type of a player's mine (vanilla material or ItemsAdder id; omit to revert to tier composition) | `xprivatemines.admin` |
 | `/pmine migrate confirm` | Migrates old per-file mine data to `mines.yml` | `xprivatemines.admin` |
 | `/pmine addons` | Opens the addon manager GUI | `xprivatemines.admin` |
 
@@ -109,6 +109,9 @@ xprivatemines.block.[MATERIAL]
 **Examples:**
 - `xprivatemines.block.DIAMOND_ORE` — allows selecting Diamond Ore
 - `xprivatemines.block.NETHERITE_BLOCK` — allows selecting Netherite Block
+
+For ItemsAdder blocks, replace the namespace separator (`:`) with a dot:
+- `xprivatemines.block.itemsadder.ruby_block` — allows selecting the `itemsadder:ruby_block` custom block
 
 Blocks without a corresponding permission are accessible to all players. Blocks with a permission show as **locked** in the GUI for players who don't have it.
 

@@ -19,6 +19,7 @@
 | **Tax System** | Earn a percentage of blocks broken by visitors |
 | **Open / Close** | Toggle whether your mine is publicly accessible |
 | **Block Customization** | Choose what block fills your mine from a configurable list |
+| **ItemsAdder Support** | Use ItemsAdder custom blocks in tiers, block selection, and GUI icons |
 | **Auto-Reset** | Mine auto-resets when a configurable percentage of blocks are mined |
 | **Player Ban/Kick** | Ban or kick players from your mine |
 | **PlaceholderAPI** | Full PAPI support with 20 placeholders |
@@ -45,6 +46,7 @@
 | [ExcellentEconomy / CoinsEngine](https://www.spigotmc.org/resources/) | Optional | CoinsEngine currency support |
 | [PlayerPoints](https://www.spigotmc.org/resources/playerpoints.80745/) | Optional | PlayerPoints support |
 | [Multiverse-Core](https://www.spigotmc.org/resources/multiverse-core.390/) | Optional | Recommended for world management |
+| [ItemsAdder](https://www.spigotmc.org/resources/73355/) | Optional | Use custom blocks in mine tiers, block selection, and GUI icons |
 
 ---
 

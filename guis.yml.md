@@ -275,6 +275,6 @@ private-mine-banned-players-gui:
 
 - **Slot numbers** are 0-indexed. For a 3-row GUI (27 slots): slot 0 = top-left, slot 26 = bottom-right.
 - Set `enabled: false` on any item to hide it.
-- Any valid [Bukkit Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) name works for `material`.
+- Any valid [Bukkit Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) name works for `material`. With [ItemsAdder](https://www.spigotmc.org/resources/73355/) installed you can also use a custom item id here, e.g. `material: itemsadder:ruby`.
 - Empty lore lines use `''` (two single quotes).
 - All text supports full MiniMessage: gradients, colors, bold, italic, etc.

@@ -106,8 +106,10 @@ gui:
     - DIAMOND_BLOCK
     - ANCIENT_DEBRIS
     - NETHERITE_BLOCK
-  # Blocks available in the block-change GUI. Use Bukkit material names.
+  # Blocks available in the block-change GUI. Use Bukkit material names,
+  # or ItemsAdder "real" block ids (e.g. itemsadder:ruby_block) if ItemsAdder is installed.
   # Restrict specific blocks with: xprivatemines.block.[MATERIAL]
+  # (for ItemsAdder blocks: xprivatemines.block.[namespace].[id])
 
 sounds:
   click: UI_BUTTON_CLICK
@@ -206,6 +208,18 @@ leaderboard:
 ## Block Permissions
 
 Each block in `gui.blocks` can be locked behind a permission. Add `xprivatemines.block.[MATERIAL]` to a rank to allow only that rank to select that block. Players without the permission see the block as **locked** in the GUI.
+
+For ItemsAdder blocks the permission uses the id with the namespace separator replaced by a dot — e.g. `itemsadder:ruby_block` → `xprivatemines.block.itemsadder.ruby_block`.
+
+## ItemsAdder Support
+
+X-PrivateMines integrates with [ItemsAdder](https://www.spigotmc.org/resources/73355/) as an optional dependency. When installed, you can use ItemsAdder **"real" block** ids anywhere vanilla materials are accepted:
+
+- `gui.blocks` in this file (block-change GUI),
+- block weights in [mine-tiers.yml](mine-tiers.yml),
+- the `material:` field of any menu item in [guis.yml](guis.yml).
+
+Real blocks fill and reset at full speed and drop correctly when mined. If ItemsAdder is not installed, custom ids fall back to stone and vanilla entries are unaffected. See [Frequently Asked Questions](Frequently-Asked-Questions) for details.
 
 ## Sounds
 

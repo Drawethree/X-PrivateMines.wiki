@@ -84,6 +84,28 @@ The values under `blocks:` are **relative weights**, not strict percentages. The
 
 ---
 
+## ItemsAdder Blocks
+
+If you have [ItemsAdder](https://www.spigotmc.org/resources/73355/) installed, you can mix custom blocks into any tier by using their namespaced id as the key:
+
+```yaml
+tiers:
+  5:
+    name: Tier 5
+    upgrade-cost: 5000000
+    blocks:
+      itemsadder:ruby_block: 60
+      itemsadder:sapphire_block: 30
+      DIAMOND_BLOCK: 10
+```
+
+- Use the full id exactly as configured in ItemsAdder, e.g. `itemsadder:ruby_block`.
+- Only ItemsAdder **"real" blocks** are supported. These fill and reset at full speed (just like vanilla blocks) and drop their configured items correctly when mined.
+- ItemsAdder is optional. If it is not installed, any custom-block entries are skipped and fall back to stone — vanilla entries are unaffected.
+- Custom blocks are resolved automatically once ItemsAdder has finished loading on startup, and re-checked after `/iareload`. A warning is logged for unknown ids.
+
+---
+
 ## Tier Fields
 
 | Field | Type | Description |
