@@ -1,28 +1,40 @@
 # Custom Schematic Setup
 
-This guide walks you through creating a custom mine schematic from scratch and registering it in X-PrivateMines. When finished, players can run `/pmine create <yourname>` to receive a mine using your custom layout.
+This guide walks you through creating a custom mine schematic and registering it in X-PrivateMines. When finished, players can run `/pmine create <yourname>` to receive a mine using your custom layout.
+
+There are two ways to do this:
+
+- **[In-game creator](#the-in-game-creator-recommended) (recommended)** — a selection wand and a guided GUI do everything for you: saving the `.schem`, working out all the coordinates, and writing `schematic-settings.yml`. No FAWE commands, no F3 measuring, no hand-editing config.
+- **[Manual setup](#appendix-manual-setup) (advanced)** — the original workflow using FastAsyncWorldEdit and hand-edited config, kept for reference and fine-tuning.
 
 ---
 
 ## What Is a Schematic?
 
-A schematic (`.schem` file) is a saved snapshot of a region of blocks, created and managed by FastAsyncWorldEdit (FAWE). When a player creates a private mine, X-PrivateMines pastes the schematic into the dedicated `private_mines` world, then sets up WorldGuard regions around it based on the offsets you configure.
+A schematic (`.schem` file) is a saved snapshot of a region of blocks. When a player creates a private mine, X-PrivateMines pastes the schematic into the dedicated `private_mines` world, then sets up WorldGuard regions around it.
 
 The schematic defines the **visual shell** of the mine — walls, ceiling, entrance, decoration. The plugin fills the inner hollow region with ore blocks automatically, using the compositions defined in `mine-tiers.yml`.
 
+Each schematic has three key volumes:
+
+| Volume | What it is |
+|---|---|
+| **Build** | The whole structure that gets saved into the `.schem` and pasted for each mine. |
+| **Mine** | The hollow inner area that is filled with ore and reset. Leave it empty when building. |
+| **Protection** | The outer zone WorldGuard protects from griefing. Should enclose the entire build. |
+
+Plus two points: a **spawn** (where `/pmine tp` sends players) and a **reset-teleport** (where players are moved during a reset).
+
 ---
 
-## Prerequisites
+## The In-Game Creator (Recommended)
 
-Before starting, make sure you have:
+### Prerequisites
 
-- Operator or creative access on a server with FAWE installed
-- WorldEdit/FAWE commands available (`//copy`, `//paste`, `/schematic save`)
-- A flat creative world to build and test in
+- Operator access, or the `xprivatemines.command.schematic` permission.
+- A creative world to build in (any world works — the creator reads wherever you are).
 
----
-
-## Step 1 — Plan and Build Your Mine Structure
+### Step 1 — Build your mine structure
 
 Build the mine shell in-game. It should include:
 
@@ -30,236 +42,118 @@ Build the mine shell in-game. It should include:
 |---|---|
 | **Inner hollow region** | The empty void that the plugin fills with ore blocks on reset. Do not place blocks here. |
 | **Outer shell** | Walls, floor, ceiling, and any decorative build surrounding the mine. |
-| **Spawn platform** | Where players land after using `/pmine tp`. Needs at least 2 blocks of headroom. |
-| **Reset-safe spot** | Where players are moved during a mine reset. Can be the same as spawn. |
+| **Spawn platform** | Where players land after `/pmine tp`. Needs at least 2 blocks of headroom. |
 
 **Build tips:**
 
-- The plugin always pastes schematics at **Y=100** in the `private_mines` world. Build your mine so the spawn platform and most of the structure sit around Y=100.
 - Leave the inner mine region completely **empty** — the plugin fills it automatically.
-- Make the outer protected region (walls, floor, ceiling) at least 3–5 blocks thick to prevent griefing.
-- Leave extra space around the outer shell — the region config needs to fully enclose everything.
+- Make the outer shell at least 3–5 blocks thick to prevent griefing.
+- The creator handles all the coordinate math for you — you don't need to build at any specific location or height.
+
+### Step 2 — Open the creator
+
+```
+/pmine schematic
+```
+
+This opens the **setup board**. Every step shows a live status — green ✔ when captured, red ✘ when still needed — and the **Create** button stays locked until everything required is done. You can reopen this menu at any time to check progress, or run `/pmine schematic status` in chat.
+
+### Step 3 — Get the wand and select corners
+
+Click **Get Selection Wand** in the menu (or run `/pmine schematic wand`). Then, with the wand in hand:
+
+- **Left-click** a block → **corner 1**
+- **Right-click** a block → **corner 2**
+
+The wand works just like a WorldEdit selection and never actually breaks blocks. You'll get a chat confirmation with the exact coordinates each time.
+
+> **Tip:** You can't click blocks while the menu is open. Close it, click your two corners, then reopen `/pmine schematic` to save them.
+
+### Step 4 — Capture the three regions
+
+Select two opposite corners with the wand, then click the matching slot in the menu to save that selection:
+
+1. **Build** — select the outer bounds of your **entire structure**, then click **Build region**.
+2. **Mine** — select the **hollow inner area** (only the empty void that should fill with ore), then click **Mine region**.
+3. **Protection** — select the **full protected zone** enclosing everything, then click **Protection region**.
+
+Each captured slot turns green and shows its size. Re-selecting and clicking again overwrites it.
+
+> Corner order never matters — the plugin normalises the two corners automatically.
+
+### Step 5 — Set spawn (and reset)
+
+Stand exactly where you want players to appear, facing the direction they should look, then click **Spawn point** (or `/pmine schematic spawn`). Your position **and facing** are captured.
+
+Optionally set a **Reset point** the same way — where players are moved during a reset. If you skip it, the spawn point is used.
+
+### Step 6 — Region flags (optional)
+
+Click **Region Flags** to open the flag editor. It's pre-filled from your **default schematic**, so your server's conventions carry over automatically. Click any flag to cycle it:
+
+**ALLOW → DENY → NONE** (NONE = leave it at WorldGuard's default)
+
+The left column is the **mine** region (e.g. `block-break: ALLOW` so players can mine), the right column is the **protection** region (e.g. `build: DENY`, `block-break: DENY`).
+
+### Step 7 — Create
+
+When every required step is green, click **Create Schematic** and type a name in chat (letters, numbers and hyphens only — e.g. `mymine`). Or run `/pmine schematic create mymine` directly.
+
+The plugin then:
+
+- Saves `plugins/XPrivateMines/schematics/mymine.schem`
+- Writes the full `schematic-settings.mymine` entry (including the mine size, worked out from your mine region)
+- Reloads the schematic so it's usable immediately
+
+A permission `xprivatemines.schematic.mymine` is assigned automatically.
+
+### Step 8 — Assign permissions and test
+
+Grant `xprivatemines.schematic.mymine` to anyone who should be able to use it (or to your `default` group for everyone), then:
+
+```
+/pmine create mymine
+/pmine tp
+```
+
+Verify the spawn point, mine some blocks until the auto-reset triggers, and confirm only the inner region refills. Test `/pmine expand` too.
+
+> **Spacing note:** the creator reports your build's size after creating. Make sure `space-between-mines` in `config.yml` is at least the largest horizontal dimension of your build, so mines never overlap on the grid.
 
 ---
 
-## Step 2 — Copy the Structure with FAWE
+## Creator Command Reference
 
-Stand at the point you want to use as the **reference point** for all your coordinate measurements. This position becomes the **clipboard origin**.
+Every button has a command equivalent (alias: `/pmine sch`):
 
-> **Recommended:** Stand at world coordinates **(X=0, Z=0)** somewhere inside or above your mine structure, at a convenient height. This makes offset math trivial — the X and Z values you read in-game will be your config values directly.
-
-Run:
-
-```
-//copy
-```
-
-> The position where you stand when running `//copy` becomes the clipboard origin. All X and Z values in `schematic-settings.yml` are measured relative to this origin. **Y values are always absolute world Y coordinates** — they do not shift.
-
----
-
-## Step 3 — Save the Schematic
-
-```
-/schematic save mymine
-```
-
-Replace `mymine` with the name you want for this schematic (letters, numbers, and hyphens only — no spaces). The file is saved to FAWE's schematic directory.
-
----
-
-## Step 4 — Paste at a Reference Location and Measure Coordinates
-
-You need to measure the coordinates for five things:
-
-| Value | What it defines |
+| Command | Action |
 |---|---|
-| `spawn` | Where players teleport with `/pmine tp` |
-| `reset-teleport` | Where players are moved during a mine reset |
-| `mine.pos1` / `mine.pos2` | Diagonal corners of the hollow inner region (blocks get filled here) |
-| `region.pos1` / `region.pos2` | Diagonal corners of the full protected outer zone |
+| `/pmine schematic` | Open the setup GUI |
+| `/pmine schematic wand` | Get the selection wand |
+| `/pmine schematic build` | Save the current selection as the **build** region |
+| `/pmine schematic mine` | Save the current selection as the **mine** region |
+| `/pmine schematic region` | Save the current selection as the **protection** region |
+| `/pmine schematic spawn` | Capture your position as the spawn point |
+| `/pmine schematic reset` | Capture your position as the reset point |
+| `/pmine schematic flags` | Open the region flags editor |
+| `/pmine schematic status` | Show a chat checklist of what's captured / missing |
+| `/pmine schematic create <name>` | Save the schematic and register it |
+| `/pmine schematic cancel` | Discard the current setup |
 
-### How to measure
+---
 
-1. Go to an empty area in your test world and teleport to **(0, 100, 0)**:
-   ```
-   /tp 0 100 0
-   ```
+## Fine-Tuning After Creation
 
-2. Paste your schematic:
-   ```
-   //paste
-   ```
-   Your clipboard origin (where you stood when doing `//copy`) now lands at **(0, 100, 0)** in world space.
+The creator writes sensible defaults you can adjust in `schematic-settings.yml`, then apply with `/pmine reload`:
 
-3. Walk to each location you need to measure. Press **F3** to see your coordinates.
-
-4. Convert in-game coordinates to config values:
-   - **X offset** = your current X coordinate (subtract 0 = same value)
-   - **Y value** = your current Y coordinate — used **as-is** (absolute world Y)
-   - **Z offset** = your current Z coordinate (subtract 0 = same value)
-
-### Example measurement
-
-You paste at (0, 100, 0) and walk around to note:
-
-| Location | In-game coords | Config value |
+| Field | Default | Meaning |
 |---|---|---|
-| Spawn platform | X=0, Y=103, Z=0 | `0;103;0;0.0;0.0` |
-| Reset safe spot | X=0, Y=103, Z=0 | `0;103;0;0.0;0.0` |
-| Mine inner corner 1 | X=-5, Y=85, Z=-5 | `-5;85;-5` |
-| Mine inner corner 2 | X=5, Y=96, Z=5 | `5;96;5` |
-| Outer region corner 1 | X=-20, Y=70, Z=-20 | `-20;70;-20` |
-| Outer region corner 2 | X=20, Y=120, Z=20 | `20;120;20` |
+| `max-expand` | `10` | How many times a mine can be expanded |
+| `expand-cost` | `1000000.0` | Cost per expansion level |
+| `bedrock-walls` | `false` | Wrap the mine with a bedrock floor/walls on reset |
+| `permission` | `xprivatemines.schematic.<name>` | Permission required to use `/pmine create <name>` |
 
-> **Tip:** For `pos1`/`pos2` pairs, just pick any two opposite diagonal corners — the order does not matter. The plugin normalizes them automatically.
-
----
-
-## Step 5 — Configure schematic-settings.yml
-
-Open `/plugins/XPrivateMines/schematic-settings.yml` and add a new entry under `schematic-settings:`, using your measurements from Step 4:
-
-```yaml
-schematic-settings:
-  pmine:          # existing default entry — do not remove
-    ...
-
-  mymine:         # your new schematic key — must match the .schem file name
-    permission: xprivatemines.schematic.mymine
-    # Permission players need to use /pmine create mymine
-
-    mine-size: 11
-    # Starting width/length (NxN) of the hollow inner region in blocks.
-    # Must match the actual dimensions defined by mine.pos1 and mine.pos2.
-
-    bedrock-walls: false
-    # Set to true to place bedrock walls and floor around the mine region on every reset.
-
-    max-expand: 5
-    # How many times players can expand this mine.
-
-    expand-cost: 500000
-    # Cost per expansion level.
-
-    spawn: 0;103;0;0.0;0.0
-    # Player teleport destination for /pmine tp.
-    # Format: x;y;z;yaw;pitch — x and z are offsets, y is absolute world Y.
-
-    reset-teleport: 0;103;0;0.0;0.0
-    # Where players are moved during a mine reset.
-    # Format: x;y;z;yaw;pitch — x and z are offsets, y is absolute world Y.
-
-    mine:
-      pos1: -5;85;-5
-      pos2: 5;96;5
-      # Diagonal corners of the hollow inner region (blocks are filled here on reset).
-      # Format: x;y;z — x and z are offsets, y is absolute world Y.
-      priority: 2
-      wg-flags:
-        block-break: ALLOW
-        # Players must be allowed to break blocks inside the mine region.
-
-    region:
-      pos1: -20;70;-20
-      pos2: 20;120;20
-      # Diagonal corners of the full protected outer zone.
-      # Must fully enclose the entire mine build.
-      priority: 1
-      wg-flags:
-        build: DENY
-        block-break: DENY
-        # The outer region prevents building and breaking by default.
-```
-
-See [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml) for the complete field reference.
-
----
-
-## Step 6 — Copy the Schematic File
-
-1. Find the saved schematic:
-   ```
-   plugins/FastAsyncWorldEdit/schematics/mymine.schem
-   ```
-
-2. Copy it to the X-PrivateMines schematics folder:
-   ```
-   plugins/XPrivateMines/schematics/mymine.schem
-   ```
-
-> The file name (without `.schem`) must **exactly** match the key you used in `schematic-settings.yml` (`mymine` in this example).
-
----
-
-## Step 7 — Assign Permissions
-
-Give the permission `xprivatemines.schematic.mymine` to any group or player who should be able to create mines using this schematic:
-
-```
-xprivatemines.schematic.mymine
-```
-
-Players without this permission get an error if they run `/pmine create mymine`.
-
-To allow all players to use this schematic, grant the permission to your server's `default` group.
-
----
-
-## Step 8 — Reload and Test
-
-1. Apply your changes:
-   ```
-   /pmine reload
-   ```
-
-2. Create a test mine:
-   ```
-   /pmine create mymine
-   ```
-
-3. Teleport to it and verify the spawn point:
-   ```
-   /pmine tp
-   ```
-
-4. Mine some blocks until the auto-reset triggers. Verify the inner region fills correctly.
-
-5. Test expansion:
-   ```
-   /pmine expand
-   ```
-
----
-
-## Understanding the Coordinate System
-
-The plugin always pastes schematics at **Y=100** in the `private_mines` world. Each mine gets a unique X and Z position based on `last-x`, `last-z`, and `space-between-mines` in `config.yml`.
-
-When you specify coordinates in `schematic-settings.yml`:
-
-- **X and Z values** are offsets added to the mine's paste X and Z position
-- **Y values** are absolute world Y coordinates — they do not change from mine to mine
-
-This means the same config works for every mine paste location. Mine #1 at world (0, 100, 0) and mine #50 at world (12500, 100, 0) use the same offsets applied to their own X/Z origins.
-
-### Coordinate formula
-
-```
-World X = paste_X + config_X
-World Y = config_Y                  (absolute — not offset)
-World Z = paste_Z + config_Z
-```
-
-**Example:** If spawn config is `5;103;-3;90.0;0.0` and the mine was pasted at (2500, 100, 750):
-- World spawn X = 2500 + 5 = 2505
-- World spawn Y = 103 (always exactly 103, absolute)
-- World spawn Z = 750 + (-3) = 747
-- Player faces yaw=90° (east)
-
-### Why build around Y=100?
-
-Since the plugin always pastes at Y=100, and the Y values in your config are absolute, you want your mine's key points (spawn, mine region, region bounds) to sit at the actual Y heights you put in the config. Building around Y=100 and standing at Y=0 when copying means your block Y coordinates map directly to your paste location.
+See [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml) for the complete field reference and WorldGuard flag list.
 
 ---
 
@@ -267,40 +161,89 @@ Since the plugin always pastes at Y=100, and the Y values in your config are abs
 
 | Mistake | Symptom | Fix |
 |---|---|---|
-| `mine-size` doesn't match actual inner region | Mine reset fills too many or too few blocks | Set `mine-size` to the actual width/length in blocks between your pos1 and pos2 corners |
-| `mine` pos1/pos2 includes walls or floor | Walls get replaced with ore on reset | Shrink `mine` pos1/pos2 to only cover the hollow inner void |
-| `region` pos1/pos2 too small | Players can build/break outside the mine | Expand `region` pos1/pos2 to fully cover the entire build |
-| `//copy` from wrong reference point | All offsets are shifted | Re-copy while standing at X=0, Z=0 and re-measure |
-| File not copied to XPrivateMines schematics folder | "Invalid schematic name" error | Copy `.schem` from FAWE's folder to `plugins/XPrivateMines/schematics/` |
-| File name doesn't match config key | Plugin can't find the schematic | Rename file or config key so they match exactly |
-| Forgot to run `/pmine reload` | New schematic not recognized | Run `/pmine reload` after every config change |
+| `mine` region includes walls or floor | Walls get replaced with ore on reset | Re-select only the hollow inner void for the **Mine** region |
+| `protection` region too small | Players can build/break outside the mine | Re-select the **Protection** region to fully cover the build |
+| Points captured in different worlds | Create is refused | Build and capture everything in a single world |
+| `space-between-mines` smaller than the build | Mines overlap each other | Raise `space-between-mines` in `config.yml` to at least the build's largest horizontal size |
 
 ---
 
-## Troubleshooting
+## Appendix: Manual Setup
 
-**"Invalid schematic name" when running `/pmine create mymine`**
-The key in `schematic-settings.yml` doesn't match the `.schem` file name, or the file is missing from `plugins/XPrivateMines/schematics/`. Check both and run `/pmine reload`.
+The original workflow, for advanced users who prefer to manage `.schem` files and config by hand. The [in-game creator](#the-in-game-creator-recommended) automates all of this.
 
-**Mine fills the wrong area on reset**
-Your `mine.pos1`/`mine.pos2` offsets are incorrect. Re-paste the schematic at (0, 100, 0) and re-measure the corners of the hollow inner region.
+### Coordinate system
 
-**Players spawn inside a wall or fall into the void**
-Adjust the `spawn` Y value upward so it lands on solid ground, and ensure there are at least 2 blocks of air above the spawn point.
+The plugin always pastes schematics at **Y=100** in the `private_mines` world. Each mine gets a unique X/Z based on `last-x`, `last-z`, and `space-between-mines` in `config.yml`. In `schematic-settings.yml`:
 
-**Players are not teleported during reset / end up in the wrong place**
-Check the `reset-teleport` value. Make sure the Y coordinate corresponds to a safe platform.
+- **X and Z values** are offsets added to the mine's paste X/Z.
+- **Y values** are absolute world Y coordinates.
 
-**Region protection doesn't work — players can build outside the mine**
-Your `region.pos1`/`region.pos2` doesn't fully cover the build. Expand the corners outward until the entire structure is enclosed.
+```
+World X = paste_X + config_X
+World Y = config_Y            (absolute — not offset)
+World Z = paste_Z + config_Z
+```
 
-**Expansion breaks the mine (blocks appear outside the intended area)**
-If `mine-size` doesn't match the actual pos1/pos2 dimensions, each expansion level will miscalculate the new bounds. Ensure `mine-size` equals the actual inner region width.
+### Steps
+
+1. **Build** your mine shell in a creative world, leaving the inner region hollow.
+2. Stand at your chosen reference point (recommended: **X=0, Z=0**) and run `//copy`. The position you stand at becomes the clipboard origin — all X/Z offsets are measured from it.
+3. `/schematic save mymine` (letters, numbers, hyphens only).
+4. `/tp 0 100 0`, then `//paste`. Your clipboard origin now lands at `(0, 100, 0)`.
+5. Walk to each point and press **F3** to read coordinates for:
+
+   | Value | What it defines |
+   |---|---|
+   | `spawn` | `/pmine tp` destination (`x;y;z;yaw;pitch`) |
+   | `reset-teleport` | Reset destination (`x;y;z;yaw;pitch`) |
+   | `mine.pos1` / `mine.pos2` | Diagonal corners of the hollow inner region (`x;y;z`) |
+   | `region.pos1` / `region.pos2` | Diagonal corners of the protected zone (`x;y;z`) |
+
+   With the paste at `(0, 100, 0)`, the X and Z you read are your config offsets directly, and the Y is used as-is.
+6. Copy `plugins/FastAsyncWorldEdit/schematics/mymine.schem` to `plugins/XPrivateMines/schematics/mymine.schem` — the file name (minus `.schem`) must match your config key.
+7. Add an entry under `schematic-settings:` in `schematic-settings.yml`:
+
+   ```yaml
+   schematic-settings:
+     mymine:
+       permission: xprivatemines.schematic.mymine
+       mine-size: 11          # actual NxN width of the hollow inner region
+       bedrock-walls: false
+       max-expand: 5
+       expand-cost: 500000
+       spawn: 0;103;0;0.0;0.0
+       reset-teleport: 0;103;0;0.0;0.0
+       mine:
+         pos1: -5;85;-5
+         pos2: 5;96;5
+         priority: 2
+         wg-flags:
+           block-break: ALLOW
+       region:
+         pos1: -20;70;-20
+         pos2: 20;120;20
+         priority: 1
+         wg-flags:
+           build: DENY
+           block-break: DENY
+   ```
+
+8. `/pmine reload`, then `/pmine create mymine` to test.
+
+### Manual "common mistakes"
+
+| Mistake | Symptom | Fix |
+|---|---|---|
+| `mine-size` doesn't match actual inner region | Reset fills too many/few blocks | Set `mine-size` to the real width between your `mine` corners |
+| `//copy` from wrong reference point | All offsets are shifted | Re-copy while standing at X=0, Z=0 and re-measure |
+| File not copied / name mismatch | "Invalid schematic name" error | Copy the `.schem` into `plugins/XPrivateMines/schematics/` and match the config key exactly |
+| Forgot `/pmine reload` | New schematic not recognised | Run `/pmine reload` after every config change |
 
 ---
 
 ## See Also
 
 - [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml) — Full field reference and WorldGuard flag list
-- [Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Setup) — Server setup guide
 - [Commands & Permissions](https://github.com/Drawethree/X-PrivateMines/wiki/Commands-&-Permissions) — Permission reference
+- [Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Setup) — Server setup guide
