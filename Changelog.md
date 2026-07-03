@@ -4,6 +4,30 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.2.4.0] — 2026-07-03
+
+### New Features
+
+- **In-game schematic creator (selection wand + setup GUI).** Build a brand-new mine schematic entirely in-game — no FastAsyncWorldEdit `//copy`, no copying `.schem` files by hand, no measuring coordinates with F3, and no hand-editing `schematic-settings.yml`.
+
+  Run `/pmine schematic` to open a guided setup board that always shows what's captured and what's still missing:
+  - **Selection wand** — left-click a block for corner 1, right-click for corner 2 (WorldEdit-style). The wand never actually breaks blocks.
+  - **Capture slots** — click **Build** (the whole structure that becomes the `.schem`), **Mine** (the hollow inner area that fills with ore), and **Protection** (the guarded outer zone) to save your selection into each. Stand where players should land and click **Spawn** (and optionally **Reset**).
+  - **Region flags** — a built-in editor toggles common WorldGuard flags (`block-break`, `build`, `pvp`, `mob-spawning`, `tnt`, and more) for the mine and protection regions, cycling **ALLOW → DENY → NONE**. New schematics start from your default schematic's flags automatically.
+  - **Create** — once everything required is captured, click **Create** and type a name. The plugin saves the `.schem`, writes the full `schematic-settings.yml` entry (working out the mine size for you), and reloads the schematic so players can immediately use `/pmine create <name>`.
+
+  Every step also has a command equivalent: `/pmine schematic wand | build | mine | region | spawn | reset | flags | status | create <name> | cancel` (alias `/pmine sch`). Gated by the new `xprivatemines.command.schematic` permission (OP by default). See [Custom Schematic Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Custom-Schematic-Setup) for the full guide.
+
+### Improvements
+
+- **`/pmine reload` now reloads schematics.** Edits to `schematic-settings.yml` and newly added `.schem` files are picked up on reload instead of only after a full server restart.
+
+### Permissions
+
+- New: `xprivatemines.command.schematic` — access to the in-game schematic creator (default OP).
+
+---
+
 ## [2026.2.3.0] — 2026-06-26
 
 ### New Features
