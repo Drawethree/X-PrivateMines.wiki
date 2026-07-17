@@ -4,7 +4,7 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
-## Unreleased — Packet-Based Mines ⚡
+## [2026.3.0.0] — 2026-07-17 — Packet-Based Mines ⚡
 
 - **Packet-based (virtual) mines.** Set `packet-mines: true` in `config.yml` and the ore inside every mining region becomes fully virtual — blocks exist only on players' clients and in an in-memory store, never in the server world:
   - **Instant, lag-free resets** — an in-memory refill plus a packet update to nearby players. No FastAsyncWorldEdit job, no chunk writes, no TPS impact, even with hundreds of mines resetting at once.
