@@ -14,6 +14,8 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
   Supported on **Spigot or Paper 1.20+** (including the 26.x builds); older versions automatically fall back to the classic reset. **Requires `allow-flight=true`** in `server.properties` (players stand on client-side blocks). Mined-out progress is memory-only — mines render full again after a restart. PacketEvents is bundled inside the jar, so there is nothing extra to install. See the **[Packet Mines](Packet-Mines)** page for full setup, requirements and limitations.
 
+- **Instant break option.** New `packet-mines-settings.instant-break` — set it to `true` for one-click mining of every block regardless of pickaxe tier or hardness (the OP-prison feel). Defaults to `false` (vanilla break speed: tool tier, Efficiency, Haste).
+- **No more break flicker.** Fixed the broken block briefly flashing back before disappearing on the miner's own screen (a block-change acknowledgement ordering issue on 1.19+ clients).
 - **Performance.** "Which mine is at this location" now resolves through a chunk index (O(1)) instead of scanning every mine on each block break — a large win for servers with many mines and players (both packet and classic mode benefit).
 
 ---

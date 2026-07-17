@@ -66,10 +66,21 @@ packet-mines: true
 packet-mines-settings:
   break-effects: true              # break particles + sound for other players in the mine
   vanilla-drops-to-inventory: true # only used when X-Prison is NOT installed
+  instant-break: false             # true = one-click break for every block (OP-prison feel)
   dig-leniency: 0.85               # fraction of the vanilla break time accepted (anti-cheat timing skew)
   teleport-on-reset: false         # packet resets are instant; true restores the legacy teleport
   store-eviction-minutes: 0        # free memory of unviewed mines every N minutes (0 = off)
 ```
+
+### Instant break
+
+`instant-break: true` makes **every** block in a packet mine break on the first click, regardless of
+pickaxe tier or block hardness — the classic OP-prison feel. Hold left-click and sweep the crosshair
+and blocks pop continuously. Players still need permission to mine (ban / open / owner checks apply),
+and `dig-leniency` is ignored while it's on.
+
+When `false` (the default), blocks obey the **vanilla break speed** — tool tier, Efficiency and Haste
+all count, computed server-side so a modified client can't mine faster than it should.
 
 Restart the server after toggling. **Switching is safe in both directions**: on the first boot in
 packet mode the plugin clears the real ore blocks left behind by the classic reset (staggered,
