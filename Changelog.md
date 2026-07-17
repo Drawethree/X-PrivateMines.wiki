@@ -4,6 +4,18 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## Unreleased — Packet-Based Mines ⚡
+
+- **Packet-based (virtual) mines.** Set `packet-mines: true` in `config.yml` and the ore inside every mining region becomes fully virtual — blocks exist only on players' clients and in an in-memory store, never in the server world:
+  - **Instant, lag-free resets** — an in-memory refill plus a packet update to nearby players. No FastAsyncWorldEdit job, no chunk writes, no TPS impact, even with hundreds of mines resetting at once.
+  - **Exact block counts** — remaining-block placeholders and the auto-reset threshold are exact instead of estimated.
+  - **Full X-Prison support** (X-Prison 2026.3.0.0+) — autosell with visitor tax, pickaxe exp and block counters, all area enchants (Explosive, Layer, Nuke, Laser Beam), bombs, quests and lucky blocks all work on virtual blocks exactly like real ones.
+  - **Safe to toggle** — the classic real-block reset stays the default (`packet-mines: false`); switching either direction self-heals on the next restart.
+
+  Supported on **Spigot or Paper 1.20+** (including the 26.x builds); older versions automatically fall back to the classic reset. **Requires `allow-flight=true`** in `server.properties` (players stand on client-side blocks). Mined-out progress is memory-only — mines render full again after a restart. PacketEvents is bundled inside the jar, so there is nothing extra to install. See the **[Packet Mines](Packet-Mines)** page for full setup, requirements and limitations.
+
+---
+
 ## [2026.2.4.0] — 2026-07-03
 
 ### New Features
