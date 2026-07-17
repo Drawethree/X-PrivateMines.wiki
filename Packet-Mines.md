@@ -1,8 +1,41 @@
 # Packet Mines (Virtual Mining Regions)
 
-Packet mines make X-PrivateMines behave like modern OP-prison cores: the ore blocks inside every
-mining region exist **only on players' clients and in an in-memory store** — never in the server
-world. That means:
+Packet mines make X-PrivateMines behave like modern OP-prison cores: the ore inside every mining
+region is rendered to players entirely through network **packets** instead of being stored as real
+blocks in the world.
+
+## What is packet mining?
+
+To understand packet mining, it helps to see how *normal* mining works first.
+
+**Traditional (real-block) mining.** Every block in a mine is a real block the server stores in the
+world on disk. When a player breaks one, the server updates that chunk, runs block physics and
+lighting, and tells nearby clients. When a mine resets, the server has to **rewrite every block in
+the region** — thousands or millions of block writes, chunk saves and lighting updates. On a busy
+OP-prison server with big mines resetting constantly, that block I/O is the number-one source of
+lag, and it's why classic mines lean on FastAsyncWorldEdit to soften the hit.
+
+**Packet mining.** The server world where the mine sits is left **empty (air)**. The ore a player
+sees isn't really there — the plugin keeps a tiny in-memory description of the mine and **sends the
+blocks straight to each player's client as packets** (the same messages the server normally uses to
+tell a client "this chunk looks like this"). The client draws the ore and lets the player mine it;
+the plugin watches the player's dig packets, decides what broke, and simply **sends back a packet
+that turns that block to air**. A reset is nothing more than refreshing that in-memory description
+and sending each nearby player a "here's the mine again" packet.
+
+Because the blocks never exist on the server:
+
+- there is **no chunk to write, no physics, no lighting, no disk save** — mining and resets are
+  almost free for the server;
+- **resets are instant**, even for hundreds of mines at once;
+- thousands of mines can share the same empty world with **zero block-lag**.
+
+The trade-off is that the ore isn't "real", so anything that normally reacts to real blocks (an
+economy, enchants, sell systems) has to be *taught* to understand virtual blocks. That's exactly
+what the X-Prison integration below does — so autosell, enchants, bombs and the rest behave as if
+the blocks were real, while the server enjoys the packet-only performance.
+
+## What this looks like in X-PrivateMines
 
 - **Instant resets.** A reset is an in-memory refill plus a packet resend to nearby players. No
   FAWE job, no chunk writes, no TPS impact — even for hundreds of mines resetting at once.

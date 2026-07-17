@@ -56,6 +56,29 @@ max-reset-percentage: 90
 reset-check-interval-seconds: 2
 # How often (in seconds) the plugin checks whether mines need to auto-reset.
 
+packet-mines: false
+# Packet-based (virtual) mines: ore blocks inside the mining region exist only on players'
+# clients and in an in-memory store — resets are instant with zero world lag, and remaining-block
+# counts are exact. The schematic shell and bedrock walls stay real blocks.
+# REQUIRES 'allow-flight=true' in server.properties (players stand on virtual blocks).
+# Supported on Spigot or Paper 1.20+ (incl. 26.x); older versions auto-fall back to the classic
+# real-block reset. X-Prison integration (autosell, enchants, bombs) requires X-Prison 2026.3.0.0+.
+# Mined progress is memory-only: mines render fully filled again after a server restart.
+# See the Packet Mines wiki page for full details.
+
+packet-mines-settings:
+  break-effects: true
+  # Broadcast block-break particles + sound to other players viewing the mine.
+  vanilla-drops-to-inventory: true
+  # Only used when X-Prison is NOT installed: put the mined block into the digger's inventory.
+  dig-leniency: 0.85
+  # Fraction of the vanilla-computed break time accepted at dig completion (tolerates timing skew).
+  teleport-on-reset: false
+  # Packet resets are instant; enable to restore the legacy teleport-to-reset-location behavior.
+  store-eviction-minutes: 0
+  # Free the in-memory block store of mines nobody is viewing every N minutes (0 = disabled).
+  # Note: evicting loses that mine's mined-out progress — it renders fully filled again.
+
 auto-save-interval-seconds: 90
 # How often (in seconds) the plugin saves all mine data to mines.yml.
 
@@ -195,6 +218,12 @@ leaderboard:
 ```
 
 ---
+
+## Packet-Based Mines
+
+`packet-mines` and the `packet-mines-settings` block enable **packet-based (virtual) mines** — the ore inside every mining region exists only on players' clients and in an in-memory store, giving instant, lag-free resets. It is off by default; the classic real-block reset runs when it is `false`.
+
+Requires `allow-flight=true` in `server.properties`, supports Spigot/Paper 1.20+ (older versions auto-fall back), and integrates with X-Prison 2026.3.0.0+. See the full **[Packet Mines](Packet-Mines)** page for how it works, requirements, limitations and the setting reference.
 
 ## Economy Types
 
