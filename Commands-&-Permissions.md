@@ -13,7 +13,7 @@ Main command aliases: `/pmine`, `/mine`, `/privatemine` (configurable in `config
 | `/pmine` or `/pmine help` | Opens the mine GUI (or shows command help) | `xprivatemines.command.help` |
 | `/pmine create [schematic_name]` | Creates a new private mine | `xprivatemines.command.create` |
 | `/pmine tp` | Teleports you to your mine | `xprivatemines.command.tp` |
-| `/pmine reset` | Manually resets your mine | `xprivatemines.command.reset` |
+| `/pmine reset` | Manually resets your mine (can also be bound to the drop key — see [Mine Reset Hotkey](config.yml#mine-reset-hotkey)) | `xprivatemines.command.reset` |
 | `/pmine upgrade` | Upgrades your mine to the next tier | `xprivatemines.command.upgrade` |
 | `/pmine expand` | Expands your mine by one level | `xprivatemines.command.expand` |
 | `/pmine open` | Opens your mine to the public | `xprivatemines.command.open` |

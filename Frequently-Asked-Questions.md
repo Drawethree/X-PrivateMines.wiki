@@ -225,6 +225,35 @@ All three providers are optional — if one is not installed, its entries simply
 
 ---
 
+**Q: Can players reset their mine without opening a menu?**
+
+Yes. Enable the reset hotkey in `config.yml` and players can reset by pressing **sneak + Q** (the drop key) while holding a pickaxe inside their own mine:
+
+```yaml
+mine-reset-hotkey:
+  enabled: true
+  require-sneak: true
+```
+
+It is off by default. Set `require-sneak: false` for plain Q, though sneak+Q is recommended — it prevents accidental resets and avoids clashing with other plugins that use the drop key. The hotkey uses the same `xprivatemines.command.reset` permission and the same `player-cooldowns.mine-reset` cooldown as the command and the menu button, so it cannot be used to reset more often than you allow. See [config.yml](config.yml#mine-reset-hotkey) for details.
+
+---
+
+**Q: I pressed Q on my pickaxe and nothing happened.**
+
+The hotkey is deliberately narrow — all of these must be true:
+
+- `mine-reset-hotkey.enabled` is `true` in `config.yml` (it is `false` by default), and you ran `/pmine reload` afterwards.
+- You are **standing inside your own mine**. It does not fire in someone else's mine or outside.
+- You are **holding a pickaxe** (any `*_PICKAXE` material).
+- You are **sneaking**, unless `require-sneak` is `false`.
+- You have the `xprivatemines.command.reset` permission.
+- The mine-reset cooldown is not still running — if it is, you get the cooldown message instead.
+
+If none of these explain it, another plugin may be cancelling the drop event before X-PrivateMines sees it.
+
+---
+
 ## Permissions
 
 **Q: How do I restrict which blocks players can use in their mine?**

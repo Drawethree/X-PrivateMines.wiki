@@ -91,8 +91,15 @@ economy:
 player-cooldowns:
   mine-reset: 10
   # Cooldown in seconds between manual mine resets per player.
+  # Shared by /pmine reset, the menu button and the reset hotkey below.
   block-change: 86400
   # Cooldown in seconds between mine block changes per player. Default is 86400 (1 day).
+
+mine-reset-hotkey:
+  enabled: false
+  # Reset your mine by pressing the drop key (Q) while holding a pickaxe, inside your own mine.
+  require-sneak: true
+  # true = sneak + Q (recommended), false = plain Q.
 
 main-command:
   - pmine
@@ -236,6 +243,31 @@ Requires `allow-flight=true` in `server.properties`, supports Spigot/Paper 1.20+
 | `X-Prison` | X-Prison | Uses the `currency` field for token type |
 | `ExcellentEconomy` | CoinsEngine | Uses the `currency` field for coin type |
 | `PlayerPoints` | PlayerPoints | Uses points as currency |
+
+## Mine Reset Hotkey
+
+Lets players reset their mine by pressing the **drop key (Q)** while holding a pickaxe, instead of running `/pmine reset` or opening the menu. **Disabled by default.**
+
+```yaml
+mine-reset-hotkey:
+  enabled: true
+  require-sneak: true
+```
+
+| Option | Default | Description |
+|---|---|---|
+| `enabled` | `false` | Turns the hotkey on. |
+| `require-sneak` | `true` | `true` = sneak + Q, `false` = plain Q. |
+
+The hotkey is intentionally narrow:
+
+- It only fires **inside the player's own mine**. Dropping a pickaxe anywhere else — including in someone else's mine — works normally.
+- It requires the existing `xprivatemines.command.reset` permission, so players who cannot use `/pmine reset` cannot use the hotkey either.
+- It shares the `player-cooldowns.mine-reset` cooldown with `/pmine reset` and the menu button, so the three cannot be alternated to reset faster than the cooldown allows. While the cooldown is active the keypress is consumed (the pickaxe stays in hand) and the player gets the usual cooldown message.
+
+**Keep `require-sneak: true` unless you have a reason not to.** Plain Q means every attempt to drop a pickaxe inside your own mine becomes a reset, which surprises players and can collide with other plugins that use the drop key.
+
+> ⚠️ With `packet-mines` disabled, every reset is a FastAsyncWorldEdit paste. A key players can hold down is far easier to spam than a menu button, so set a sensible `player-cooldowns.mine-reset` (30–60 seconds is reasonable) before enabling this on a busy server. With packet mines on, resets are in-memory and this matters much less.
 
 ## Block Permissions
 

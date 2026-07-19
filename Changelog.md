@@ -4,6 +4,22 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.3] — 2026-07-20 — Mine Reset Hotkey ⛏️
+
+- **Reset your mine with the drop key.** Press **Q** while holding a pickaxe to reset your mine without opening a menu — a user suggestion. Disabled by default; enable it under the new `mine-reset-hotkey` block in [config.yml](config.yml).
+
+  It is deliberately narrow so it cannot get in anyone's way:
+  - Only fires **inside your own mine** — dropping a pickaxe anywhere else behaves exactly as before.
+  - Defaults to **sneak + Q** (`require-sneak: true`), which avoids accidental resets and clashes with other plugins that use the drop key. Set it to `false` for plain Q.
+  - Uses the existing `xprivatemines.command.reset` permission — nothing new to set up.
+  - Shares the `player-cooldowns.mine-reset` cooldown with `/pmine reset` and the menu button, so the three triggers cannot be alternated to reset faster than the cooldown allows.
+
+  With `packet-mines` disabled every reset is a FastAsyncWorldEdit paste, so keep a sensible cooldown if you enable this on a busy server.
+
+- **Fixed: cooldown changes now apply on `/pmine reload`.** `player-cooldowns.mine-reset` and `player-cooldowns.block-change` were read only once at startup, so edited values silently kept their old timings until the server was restarted. Any cooldown already running is cleared on reload, since the duration it started with no longer applies.
+
+---
+
 ## [2026.3.0.2] — 2026-07-19 — Nexo & Oraxen Support 🧱
 
 - **Nexo and Oraxen custom blocks.** Custom blocks from [Nexo](https://nexomc.com) and [Oraxen](https://oraxen.com) can now be used everywhere vanilla blocks are accepted — tier compositions in [mine-tiers.yml](mine-tiers.yml), the selectable block list in [config.yml](config.yml), GUI icons in [guis.yml](guis.yml), and `/pmine forcesetblock`. This joins the existing ItemsAdder integration; all three can run side by side.
