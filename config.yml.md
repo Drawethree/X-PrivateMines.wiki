@@ -129,10 +129,13 @@ gui:
     - DIAMOND_BLOCK
     - ANCIENT_DEBRIS
     - NETHERITE_BLOCK
-  # Blocks available in the block-change GUI. Use Bukkit material names,
-  # or ItemsAdder "real" block ids (e.g. itemsadder:ruby_block) if ItemsAdder is installed.
+  # Blocks available in the block-change GUI. Use Bukkit material names, or custom-block
+  # ids from a supported provider (when that plugin is installed):
+  #   ItemsAdder: itemsadder:ruby_block   (real namespaced id)
+  #   Nexo:       nexo:ruby_ore           (nexo: prefix + bare id)
+  #   Oraxen:     oraxen:ruby_ore         (oraxen: prefix + bare id)
   # Restrict specific blocks with: xprivatemines.block.[MATERIAL]
-  # (for ItemsAdder blocks: xprivatemines.block.[namespace].[id])
+  # (for custom blocks: xprivatemines.block.[provider].[id])
 
 sounds:
   click: UI_BUTTON_CLICK
@@ -238,17 +241,27 @@ Requires `allow-flight=true` in `server.properties`, supports Spigot/Paper 1.20+
 
 Each block in `gui.blocks` can be locked behind a permission. Add `xprivatemines.block.[MATERIAL]` to a rank to allow only that rank to select that block. Players without the permission see the block as **locked** in the GUI.
 
-For ItemsAdder blocks the permission uses the id with the namespace separator replaced by a dot — e.g. `itemsadder:ruby_block` → `xprivatemines.block.itemsadder.ruby_block`.
+For custom blocks the permission uses the id with the separator replaced by a dot — e.g. `itemsadder:ruby_block` → `xprivatemines.block.itemsadder.ruby_block`, `nexo:ruby_ore` → `xprivatemines.block.nexo.ruby_ore`.
 
-## ItemsAdder Support
+## Custom Block Support (ItemsAdder / Nexo / Oraxen)
 
-X-PrivateMines integrates with [ItemsAdder](https://www.spigotmc.org/resources/73355/) as an optional dependency. When installed, you can use ItemsAdder **"real" block** ids anywhere vanilla materials are accepted:
+X-PrivateMines integrates with [ItemsAdder](https://www.spigotmc.org/resources/73355/), [Nexo](https://nexomc.com) and [Oraxen](https://oraxen.com) as optional dependencies. When one is installed, you can use its custom block ids anywhere vanilla materials are accepted:
 
 - `gui.blocks` in this file (block-change GUI),
 - block weights in [mine-tiers.yml](mine-tiers.yml),
-- the `material:` field of any menu item in [guis.yml](guis.yml).
+- the `material:` field of any menu item in [guis.yml](guis.yml),
+- the `/pmine forcesetblock` command.
 
-Real blocks fill and reset at full speed and drop correctly when mined. If ItemsAdder is not installed, custom ids fall back to stone and vanilla entries are unaffected. See [Frequently Asked Questions](Frequently-Asked-Questions) for details.
+Write ids like this — ItemsAdder uses its own real namespace, while Nexo and Oraxen ids need the provider prefix:
+
+```yaml
+blocks:
+  - itemsadder:ruby_block   # ItemsAdder
+  - nexo:ruby_ore           # Nexo
+  - oraxen:ruby_ore         # Oraxen
+```
+
+Custom blocks fill and reset at full speed and drop correctly when mined. All three providers may be installed at once. If a provider is not installed, its ids fall back to stone (with a console warning) and vanilla entries are unaffected. See [Frequently Asked Questions](Frequently-Asked-Questions) for details.
 
 ## Sounds
 

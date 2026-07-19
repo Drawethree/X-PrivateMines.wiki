@@ -4,6 +4,8 @@ Defines the tier progression system for private mines. Located at `/plugins/XPri
 
 Each tier sets what blocks fill the mine and how much it costs to upgrade to it. After editing, run `/pmine reload`.
 
+Block keys may be vanilla material names or custom-block ids from [ItemsAdder](https://www.spigotmc.org/resources/73355/) (`itemsadder:ruby_block`), [Nexo](https://nexomc.com) (`nexo:ruby_ore`) or [Oraxen](https://oraxen.com) (`oraxen:ruby_ore`) — see [Custom Block Support](config.yml#custom-block-support-itemsadder--nexo--oraxen).
+
 ---
 
 ## Default File

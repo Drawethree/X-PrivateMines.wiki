@@ -4,6 +4,27 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.2] — 2026-07-19 — Nexo & Oraxen Support 🧱
+
+- **Nexo and Oraxen custom blocks.** Custom blocks from [Nexo](https://nexomc.com) and [Oraxen](https://oraxen.com) can now be used everywhere vanilla blocks are accepted — tier compositions in [mine-tiers.yml](mine-tiers.yml), the selectable block list in [config.yml](config.yml), GUI icons in [guis.yml](guis.yml), and `/pmine forcesetblock`. This joins the existing ItemsAdder integration; all three can run side by side.
+
+  Nexo and Oraxen ids carry no namespace of their own, so write them with a provider prefix:
+
+  ```yaml
+  blocks:
+    - itemsadder:ruby_block   # ItemsAdder (real namespaced id)
+    - nexo:ruby_ore           # Nexo
+    - oraxen:ruby_ore         # Oraxen
+  ```
+
+  Per-block permissions follow the existing rule — separator becomes a dot, e.g. `xprivatemines.block.nexo.ruby_ore`.
+
+  All three are optional (soft) dependencies. If a provider is not installed its entries fall back to stone with a clear console warning, and the rest of your configuration is unaffected. Ids resolve automatically once the provider finishes loading and are re-checked when it reloads.
+
+- **Fixed a startup failure when a custom block was listed in `gui.blocks`.** That list is parsed before the custom-block providers were registered, so affected servers failed to enable. The provider registry is now built before any configuration is read.
+
+---
+
 ## [2026.3.0.1] — 2026-07-19 — Packet-Mine Hardening ⚙️
 
 - **Tick safety cap for block breaks.** Every packet-mine break now goes through a single ordered dig queue, and the new `max-digs-per-tick` option caps how many are processed per server tick. Under an extreme burst of simultaneous miners the excess simply rolls to the next tick instead of spiking tick time. Defaults to `0` (unlimited), so existing servers behave exactly as before.
