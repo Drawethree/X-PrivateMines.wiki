@@ -4,6 +4,15 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.1] — 2026-07-19 — Packet-Mine Hardening ⚙️
+
+- **Tick safety cap for block breaks.** Every packet-mine break now goes through a single ordered dig queue, and the new `max-digs-per-tick` option caps how many are processed per server tick. Under an extreme burst of simultaneous miners the excess simply rolls to the next tick instead of spiking tick time. Defaults to `0` (unlimited), so existing servers behave exactly as before.
+- **Requires X-Prison 2026.3.0.1** for the matching area-enchant work: Nuke and the other whole-region enchants now resolve a packet mine's contents in one bulk call from the mine's in-memory store, instead of walking the region block-by-block. On a large mine that removes well over a hundred thousand world lookups per activation.
+- **Parity with normal mines.** Area enchants, autosell, block counters and pickaxe exp produce identical results whether a mine is packet-based or a real world mine.
+- Store, break dispatcher, overlay listener and X-Prison bridge updated to match, with new queue and load tests covering burst and ordering behaviour.
+
+---
+
 ## [2026.3.0.0] — 2026-07-17 — Packet-Based Mines ⚡
 
 - **Packet-based (virtual) mines.** Set `packet-mines: true` in `config.yml` and the ore inside every mining region becomes fully virtual — blocks exist only on players' clients and in an in-memory store, never in the server world:
