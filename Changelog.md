@@ -4,6 +4,17 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.4] — 2026-07-21 — Packet-Mine Flood Protection 🛡️
+
+Two safety nets for packet-based mines so a modified client cannot spike tick time or memory by flooding dig packets. Both are sized far above any legitimate mining rate and are pure protection — they never reject or punish a real dig, and normal play never touches them. Configured under `packet-mines-settings` in [config.yml](config.yml).
+
+- **`max-digs-per-tick`** now defaults to `2000` (was unlimited). This only *spreads* an extreme burst across ticks; any excess rolls to the next tick, so nothing is lost. Only one dig is queued per block a player actually clicks — an area enchant that clears thousands of blocks is still a single dig here — so at ~20 blocks/sec per miner this comfortably covers well over a thousand players mining at once. Raise it for very large servers, or set `0` for unlimited.
+- **New `max-queued-digs`** (default `20000`): a hard cap on pending dig packets. Only reachable under a genuine packet flood, at which point the oldest pending digs are dropped so memory stays bounded — the affected client simply re-syncs. Set `0` for unbounded.
+
+See the **[Packet Mines](Packet-Mines)** page for the full setting reference.
+
+---
+
 ## [2026.3.0.3] — 2026-07-20 — Mine Reset Hotkey ⛏️
 
 - **Reset your mine with the drop key.** Press **Q** while holding a pickaxe to reset your mine without opening a menu — a user suggestion. Disabled by default; enable it under the new `mine-reset-hotkey` block in [config.yml](config.yml).
