@@ -86,19 +86,30 @@ Restart the server after toggling. **Switching is safe in both directions**: on 
 packet mode the plugin clears the real ore blocks left behind by the classic reset (staggered,
 async); switching back simply lets the classic FAWE reset refill the regions.
 
-### Tick safety cap
+### Flood safety nets
 
-`max-digs-per-tick` caps how many queued block-breaks are processed per server tick.
+Every dig in a packet mine goes through a single ordered queue on the main thread. Two settings keep
+that queue from letting a modified client (packet-flooding digs) spike tick time or memory. Both are
+sized far above any legitimate mining rate, and **neither ever rejects or punishes a real dig** —
+normal play never touches them.
 
 ```yaml
-max-digs-per-tick: 0
+max-digs-per-tick: 2000
+max-queued-digs: 20000
 ```
 
-Every break in a packet mine goes through a single ordered queue. `0` (the default) processes the
-whole queue each tick, which is what you want on virtually every server. Set a positive number only
-if an extreme burst of simultaneous miners is measurably spiking tick time — anything over the cap
-rolls into the next tick rather than being dropped, so no break is ever lost, it just lands a tick
-or two later.
+**`max-digs-per-tick`** — how many queued digs are processed per server tick (`0` = unlimited). Only
+one dig packet is queued per block a player actually clicks; an area enchant (Nuke, Layer, …) that
+clears thousands of blocks is still a *single* dig here — the extra removals run in the enchant
+pipeline, not this queue. A single miner tops out at ~20 blocks/sec (≈1 dig/tick), so the default of
+`2000` covers well over a thousand players mining at once. Anything over the cap rolls into the next
+tick rather than being dropped, so no legitimate break is ever lost — it just lands a tick or two
+later. Raise it for very large servers, or set `0` to process the whole queue each tick.
+
+**`max-queued-digs`** — the hard limit on pending digs (`0` = unbounded). Only reachable under a
+genuine packet flood, at which point the *oldest* pending digs are dropped so memory stays bounded;
+the affected client simply re-syncs on its next interaction. The default `20000` is roughly ten ticks
+of full-cap backlog, which legitimate load never approaches.
 
 ## X-Prison integration
 

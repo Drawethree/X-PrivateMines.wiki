@@ -78,6 +78,13 @@ packet-mines-settings:
   store-eviction-minutes: 0
   # Free the in-memory block store of mines nobody is viewing every N minutes (0 = disabled).
   # Note: evicting loses that mine's mined-out progress — it renders fully filled again.
+  max-digs-per-tick: 2000
+  # TPS safety net: how many queued digs are processed per tick (0 = unlimited). Sized far above any
+  # legitimate rate, so it only spreads a pathological packet flood across ticks; excess rolls to the
+  # next tick, nothing is lost. Raise it for very large servers.
+  max-queued-digs: 20000
+  # Memory safety net: hard cap on pending dig packets (0 = unbounded). Only reached under a genuine
+  # flood, at which point the oldest pending digs are dropped and the client re-syncs.
 
 auto-save-interval-seconds: 90
 # How often (in seconds) the plugin saves all mine data to mines.yml.
