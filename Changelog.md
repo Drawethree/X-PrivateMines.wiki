@@ -4,6 +4,12 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.6] — 2026-07-21 — Teleport on Mine Creation 🚀
+
+- **Players are now teleported into their mine the moment it is created.** Previously this only happened when a player was assigned a recycled mine; a brand-new mine left the player standing wherever they were. Both paths now behave the same. Controlled by the new `teleport-on-create` option in [config.yml](config.yml) (default `true`) — set it to `false` to keep the old "stay put" behavior.
+
+---
+
 ## [2026.3.0.5] — 2026-07-21 — Packet-Mine Custom Schematic Fix 🧱
 
 - **Fixed: custom schematics with solid mining areas now work in packet mode.** If a custom schematic had real blocks inside its mining area (for example a mine carved out of bedrock, or filled with a placeholder block), players in a packet mine could see the correct ore overlay but were unable to actually mine — the real block underneath showed through and the area behaved as if it were still solid. This was especially noticeable after expanding or upgrading such a mine.

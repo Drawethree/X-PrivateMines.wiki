@@ -46,6 +46,9 @@ space-between-mines: 250
 # Distance in blocks between each mine's paste location.
 # Do not change after mines have already been created.
 
+teleport-on-create: true
+# Teleport a player to their mine the moment it is created. Set false to leave them where they are.
+
 default-reset-percentage: 50
 # Default percentage of blocks that must be mined before auto-reset triggers.
 
