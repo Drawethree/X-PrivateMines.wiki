@@ -75,6 +75,12 @@ packet-mines-settings:
   # Fraction of the vanilla-computed break time accepted at dig completion (tolerates timing skew).
   teleport-on-reset: false
   # Packet resets are instant; enable to restore the legacy teleport-to-reset-location behavior.
+  clear-real-interior: true
+  # Packet mines render ore as a client-side overlay over server-side AIR. When a mine is created,
+  # expanded or upgraded, this wipes any REAL blocks left in the mining area to air, so a custom
+  # schematic whose mining area contains real blocks (e.g. bedrock) doesn't show through and leave
+  # the mine unmineable. Runs at most once per size/tier change, never per reset. Set false only if
+  # every packet-mine schematic is guaranteed to have an empty (air) mining area.
   store-eviction-minutes: 0
   # Free the in-memory block store of mines nobody is viewing every N minutes (0 = disabled).
   # Note: evicting loses that mine's mined-out progress — it renders fully filled again.

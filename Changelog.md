@@ -4,6 +4,18 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.5] — 2026-07-21 — Packet-Mine Custom Schematic Fix 🧱
+
+- **Fixed: custom schematics with solid mining areas now work in packet mode.** If a custom schematic had real blocks inside its mining area (for example a mine carved out of bedrock, or filled with a placeholder block), players in a packet mine could see the correct ore overlay but were unable to actually mine — the real block underneath showed through and the area behaved as if it were still solid. This was especially noticeable after expanding or upgrading such a mine.
+
+  Packet mines render their ore as a client-side overlay on top of empty (air) space, so any real block left in the mining area breaks that illusion. The mine's real interior is now automatically cleared to air whenever the mine is created, expanded, or upgraded, so the overlay and mining always line up. Bedrock walls (when enabled) are unaffected.
+
+  Already-affected mines heal the next time they change size or tier — run `/pmine forceexpand` or `/pmine forceupgrade` once on an affected mine to fix it immediately.
+
+- **New `packet-mines-settings.clear-real-interior`** in [config.yml](config.yml) (default `true`): controls the interior clearing above. Leave it on unless every one of your packet-mine schematics is guaranteed to have an empty (air) mining area, in which case you can set it to `false` to skip the clear. Only affects packet (virtual) mines.
+
+---
+
 ## [2026.3.0.4] — 2026-07-21 — Packet-Mine Flood Protection 🛡️
 
 Two safety nets for packet-based mines so a modified client cannot spike tick time or memory by flooding dig packets. Both are sized far above any legitimate mining rate and are pure protection — they never reject or punish a real dig, and normal play never touches them. Configured under `packet-mines-settings` in [config.yml](config.yml).
