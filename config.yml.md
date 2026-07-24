@@ -49,6 +49,9 @@ space-between-mines: 250
 teleport-on-create: true
 # Teleport a player to their mine the moment it is created. Set false to leave them where they are.
 
+teleport-existing-on-create: true
+# When a player who already owns a mine runs /pmine create, teleport them to their existing mine instead of only warning them. Set false to just show the "already have a mine" message.
+
 default-reset-percentage: 50
 # Default percentage of blocks that must be mined before auto-reset triggers.
 

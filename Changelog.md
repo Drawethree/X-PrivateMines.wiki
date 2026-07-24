@@ -4,6 +4,12 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.7] — 2026-07-24 — Teleport to Existing Mine on Create 🚀
+
+- **Running `/pmine create` when you already own a mine now teleports you to it.** Previously the command just told you "You already have a private mine!" and left you standing where you were. Now the same message shows and you are taken straight to your mine, so `/pmine create` doubles as a quick way back. Controlled by the new `teleport-existing-on-create` option in [config.yml](config.yml) (default `true`) — set it to `false` to keep the message-only behavior.
+
+---
+
 ## [2026.3.0.6] — 2026-07-21 — Teleport on Mine Creation 🚀
 
 - **Players are now teleported into their mine the moment it is created.** Previously this only happened when a player was assigned a recycled mine; a brand-new mine left the player standing wherever they were. Both paths now behave the same. Controlled by the new `teleport-on-create` option in [config.yml](config.yml) (default `true`) — set it to `false` to keep the old "stay put" behavior.
