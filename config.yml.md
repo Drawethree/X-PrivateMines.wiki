@@ -116,7 +116,7 @@ player-cooldowns:
 
 mine-reset-hotkey:
   enabled: false
-  # Reset your mine by pressing the drop key (Q) while holding a pickaxe, inside your own mine.
+  # Reset your mine by pressing the drop key (Q) while holding a pickaxe, anywhere in your own mine.
   require-sneak: true
   # true = sneak + Q (recommended), false = plain Q.
 
@@ -280,8 +280,9 @@ mine-reset-hotkey:
 
 The hotkey is intentionally narrow:
 
-- It only fires **inside the player's own mine**. Dropping a pickaxe anywhere else — including in someone else's mine — works normally.
-- It requires the existing `xprivatemines.command.reset` permission, so players who cannot use `/pmine reset` cannot use the hotkey either.
+- It only fires **inside the player's own mine** — anywhere in the mine's region, including standing on top of the mining area. Dropping a pickaxe anywhere else — including in someone else's mine — works normally.
+- It requires the existing `xprivatemines.command.reset` permission, so players who cannot use `/pmine reset` cannot use the hotkey either. A player who presses the key without it gets the no-permission message.
+- It works even where a pickaxe cannot normally be dropped: X-Prison's "you can't drop your pickaxe" protection and similar features cancel the drop, but the keypress is still read *(since 2026.3.0.9 — before that the hotkey silently did nothing for those players)*. X-Prison 2026.3.2.x or newer is needed for it to stop printing its message on a successful reset.
 - It shares the `player-cooldowns.mine-reset` cooldown with `/pmine reset` and the menu button, so the three cannot be alternated to reset faster than the cooldown allows. While the cooldown is active the keypress is consumed (the pickaxe stays in hand) and the player gets the usual cooldown message.
 
 **Keep `require-sneak: true` unless you have a reason not to.** Plain Q means every attempt to drop a pickaxe inside your own mine becomes a reset, which surprises players and can collide with other plugins that use the drop key.

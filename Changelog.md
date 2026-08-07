@@ -4,6 +4,32 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.9] — 2026-08-07 — Menu & Reset Hotkey Fixes 🧰
+
+- **Menu names and lore are no longer italic.** On servers with `use-minimessage: true` every item in every menu rendered in italics. Minecraft italicises item text unless explicitly told not to, and unlike the older `&`-code format, MiniMessage text does not imply it. Text in [guis.yml](guis.yml) now renders upright — write `<i>` (or `<italic>`) around anything you *do* want italic.
+- **No more blank menu after teleporting.** Using the teleport button in `/pmine` while already in the mines world left an empty menu open on screen. Menus are emptied when their player is teleported, but only a teleport that *crosses worlds* closed the window as well — which is why it looked fine from any other world. Any menu open when its player is teleported now closes properly.
+- **The Q reset hotkey now works from anywhere in your mine.** It only counted the mining area itself, so pressing Q while standing on top of the ore — where players mine down from — did nothing.
+- **The Q reset hotkey now works for players who cannot drop their pickaxe.** X-Prison's "you can't drop your pickaxe" protection (and any other plugin that blocks pickaxe drops) swallowed the keypress before this plugin saw it, so the hotkey appeared to work only for staff, who bypass that protection. The keypress is now read before any such protection runs. Clearing the leftover message on a successful reset also needs X-Prison 2026.3.2.x or newer.
+- **A missing permission is no longer silent.** Pressing Q in your own mine with a pickaxe while lacking `xprivatemines.command.reset` now sends the usual no-permission message instead of looking like a broken feature.
+- **New `%currency%` placeholder for messages.** Works in every message in [messages.yml](messages.yml) and is replaced with the display name of whichever currency the plugin charges in — X-Prison tokens or gems, an ExcellentEconomy currency, PlayerPoints, or Vault's currency name. The shipped `no-money` message now uses it, so a server charging in tokens no longer tells players they are short on "money". **Existing installs keep their current wording** — edit `messages.yml` and swap "money" for `%currency%` where you want it.
+
+---
+
+## [2026.3.0.8] — 2026-08-04 — X-Prison Compatibility Pass 🔗
+
+Brings the plugin fully in line with the current X-Prison Core (2026.3.2.x / API 1.9). Mines that use X-Prison's area enchants, bombs or custom blocks reset at exactly the right time again.
+
+- **Mines with area enchants (Explosive, Nuke, Layer, Laser Beam) reset on time again.** X-Prison's rewritten area-break pipeline no longer includes the block the player actually mined in the list it reports, so this plugin was one block short on every proc. Over thousands of procs a mine's remaining-block count drifted far enough that automatic resets happened late — or, on busy mines, effectively stopped. Breaks are now tracked per block position instead of by arithmetic, which is exact no matter which blocks X-Prison reports.
+- **Bombs no longer count twice.** X-Prison announces a bomb's blocks a second time after this plugin has already accounted for them, which made a bombed mine look far emptier than it was and triggered early resets. The second announcement is now recognised and ignored.
+- **Custom blocks (ItemsAdder, Nexo, Oraxen) broken in a mine now count toward its reset.** Those break through their own plugin's event rather than a normal block-break event, and were previously invisible to the mine's counter.
+- **Mine tax keeps full precision.** The owner's cut of a visitor's mining income is taken using X-Prison's exact (arbitrary-precision) payout amount instead of rounding the visitor's entire payout to a double first — noticeable where mining income runs into very large numbers.
+- **Whole-mine enchants can no longer miss a packet mine.** Enchants that clear an entire region (Nuke) resolved the mine from a single point in the middle of the WorldGuard region carrying X-Prison's enchants flag. If that flag sat on a region that does not line up with the mining area, the enchant silently did nothing; the mine is now matched by overlap.
+- **X-Prison running without its Blocks or Currency module no longer breaks the hook.** Both are now treated as optional, exactly as X-Prison's own code does.
+
+**Startup check:** X-Prison only announces an area enchant's break when the enchant has `"countBlocksBroken": true` (or uses per-block events), and its shipped `explosive.json`, `nuke.json`, `layer.json` and `laserbeam.json` all default to `false`. With that default nothing — this plugin included — can see those blocks disappear, so mines never reset from area mining. Affected enchants are now listed in the console on startup together with the fix: set `"countBlocksBroken": true` in `plugins/X-Prison/enchants/*.json`. Packet mines count blocks themselves and are unaffected.
+
+---
+
 ## [2026.3.0.7] — 2026-07-24 — Teleport to Existing Mine on Create 🚀
 
 - **Running `/pmine create` when you already own a mine now teleports you to it.** Previously the command just told you "You already have a private mine!" and left you standing where you were. Now the same message shows and you are taken straight to your mine, so `/pmine create` doubles as a quick way back. Controlled by the new `teleport-existing-on-create` option in [config.yml](config.yml) (default `true`) — set it to `false` to keep the message-only behavior.

@@ -4,6 +4,8 @@ Controls all inventory GUIs in the plugin. Located at `/plugins/XPrivateMines/gu
 
 All text supports MiniMessage formatting. After editing, run `/pmine reload`.
 
+> **Italics.** Minecraft renders item names and lore in italics unless a plugin explicitly turns that off. As of 2026.3.0.9 the plugin does, so your text renders upright — write `<i>text</i>` (or `<italic>`) around anything you *do* want italic. On earlier versions with `use-minimessage: true`, all menu text came out italic and there was no way to switch it off.
+
 ---
 
 ## GUIs Overview

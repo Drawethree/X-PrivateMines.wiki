@@ -8,13 +8,32 @@ All text supports **MiniMessage** formatting (enabled by default). After editing
 
 ---
 
+## Global placeholder: `%currency%`
+
+*Since 2026.3.0.9.* Usable in **any** message on this page, and replaced with the display name of whichever currency the plugin charges in, as configured under `economy` in [config.yml](config.yml):
+
+| `economy.type` | `%currency%` becomes |
+|---|---|
+| `X-Prison` | the currency's display name — e.g. `Tokens`, `Gems` |
+| `ExcellentEconomy` | the currency's name |
+| `PlayerPoints` | `points` |
+| `Vault` | the economy plugin's currency name (plural, else singular) |
+
+Falls back to `money` if the economy is not set up. Servers upgrading from an earlier version keep their existing wording — put `%currency%` into `messages.yml` yourself where you want it, most usefully in `no-money`:
+
+```yaml
+  no-money: "<red>💸 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You do not have enough %currency%!"
+```
+
+---
+
 ## Message Keys & Placeholders
 
 | Key | Description | Placeholders |
 |---|---|---|
 | `no-perm` | Shown when a player lacks permission | — |
 | `no-mine` | Player has no private mine | — |
-| `no-money` | Player cannot afford the action | — |
+| `no-money` | Player cannot afford the action | `%currency%` |
 | `mine-generation-started` | Mine paste has begun | — |
 | `mine-created` | Mine successfully created | — |
 | `mine-exists` | Player already has a mine | — |
@@ -100,7 +119,7 @@ Titles appear as fullscreen messages when players perform certain actions. Each 
 messages:
   no-perm: "<red>⛔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You don't have permission!"
   no-mine: "<yellow>⚠ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You are not a member of any private mine!"
-  no-money: "<red>💸 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You do not have enough money!"
+  no-money: "<red>💸 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You do not have enough %currency%!"
   mine-generation-started: "<gold>📦 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <gray>Generating Private Mine..."
   mine-created: "<gold>📦 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <green>Your private mine was created! Use <white>/pmine</white>"
   mine-exists: "<red>⛔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You already have a private mine!"
