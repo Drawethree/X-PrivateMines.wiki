@@ -4,6 +4,12 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.13] — 2026-09-01 — Mine Lighting Fix 💡
+
+- **Packet mines: no more pitch-black patches after a mine grows.** Carving a mine out of solid schematic terrain turns those blocks into air, but nothing recomputed the light for them — FAWE does not relight unless it is asked to — so the section kept the zero skylight it had while it was solid. Packet ore is a client-side overlay with no light of its own, so it was drawn black over that stale darkness; reloading the chunk fixed it by accident, which is why it came and went. The mining cuboid (plus its wall gap) is now relit right after the real-block clear, and after any expand/shrink clear in real-block mode too. `/pmine fixblocks` relights as well, so it repairs mines that are already dark.
+
+---
+
 ## [2026.3.0.12] — 2026-08-31 — Packet Mine Block Fixes 🧱
 
 - **Packet mines: no more real blocks under the ore overlay after an expand.** A schematic whose plot floor is real bedrock — or that carves its mining pit out of a solid block, which is the usual way to build one — left those blocks in place when the mining region grew over them. The client was shown the tier's ore, but server-side the block was still bedrock, so anything resolving blocks from the world (X-Prison's area enchants and autosell among them) treated it as a real bedrock break and paid out for it — which is how bedrock ends up in a player's inventory. The interior air-clear that removes those blocks already ran on every region change, but it is FAWE volume work on a throttled queue while the packet repaint was instant, so for the moments in between the mine was live over blocks that were still really there. A mine's virtual store now stays hidden until its real-world prep has actually finished: the region is not repainted, digs are not accepted, and other plugins asking whether a position is virtual are told no. Non-packet mines were never affected — their refill pastes the tier over the whole region. See [Packet Mines](Packet-Mines).
