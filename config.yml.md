@@ -284,7 +284,7 @@ Requires `allow-flight=true` in `server.properties`, supports Spigot/Paper 1.20+
 
 *Added in 2026.3.0.10.*
 
-Two per-mine settings that let a mine grow itself. When a mine owner switches one on from the **mine settings menu**, the mine buys its next expand level (or its next tier) every time it resets, as soon as the owner can afford it — at the normal expand/upgrade cost, exactly as if they had clicked the button themselves.
+Two per-mine settings that let a mine grow itself. When a mine owner switches one on from the **mine settings menu**, the mine buys its next expand levels (and tiers) as soon as the owner can afford them — at the normal expand/upgrade cost, exactly as if they had clicked the button themselves. A repeating task does the checking; see the interval below.
 
 ```yaml
 auto-expand:
@@ -294,6 +294,8 @@ auto-expand:
 auto-upgrade:
   enabled: true
   default-for-new-mines: false
+
+auto-progress-check-interval-seconds: 10
 ```
 
 | Option | Default | Description |
@@ -302,14 +304,17 @@ auto-upgrade:
 | `auto-expand.default-for-new-mines` | `false` | Whether a freshly created mine starts with Auto Expand already on. |
 | `auto-upgrade.enabled` | `true` | Same, for Auto Upgrade. |
 | `auto-upgrade.default-for-new-mines` | `false` | Whether a freshly created mine starts with Auto Upgrade already on. |
+| `auto-progress-check-interval-seconds` | `10` | How often (in seconds) every mine is checked for an Auto Expand / Auto Upgrade step. *Added in 2026.3.0.11.* |
 
 How it behaves:
 
-- **It fires on reset** — both the automatic reset that triggers at the mine's reset percentage and a manual reset (`/pmine reset`, the menu button, the Q hotkey).
-- **One step per reset.** At most one expand level *or* one tier is bought each time, so a wealthy player levels up gradually across resets instead of jumping straight to max in a single tick. Expand is tried first: `max-expand` is a small per-schematic cap, so it tops out quickly and Auto Upgrade takes over from there.
+- **A repeating task checks every mine**, on the interval set by `auto-progress-check-interval-seconds`. Progression is deliberately *not* tied to the reset: an owner who has the currency gets the step on the next check instead of waiting for their mine to hit the reset threshold. *(Before 2026.3.0.11 it ran once per mine reset.)*
+- **Each check buys everything the owner can afford** — every affordable expand level and every affordable tier, in one go. Expand is charged first and the upgrade is then priced against what is left, so an owner who can only pay for the expand still gets it. *(Before 2026.3.0.11 only one step was bought per reset.)* The mine is repainted once for the whole jump, not once per level.
 - **The owner must be online.** The purchase goes through the normal player economy path, and the owner gets the usual expand/upgrade title, sound and message when it happens.
 - **Nothing is free.** The mine is charged the same `expand-cost` from [schematic-settings.yml](schematic-settings.yml) and the same `upgrade-cost` from [mine-tiers.yml](mine-tiers.yml) a manual click would cost. When the owner cannot afford the next step, nothing happens — no error, no spam.
 - **The toggles are saved per mine** in `mines.yml`, so they survive restarts.
+
+> ⚠️ With both toggles on and a generous `max-expand`, a wealthy owner's mine can jump straight to its maximum size on the first check. That is intended — but do check that your schematic's mining area is sized for it, especially on packet mines: a mining region that grows into solid schematic terrain has to have those real blocks cleared out, and `packet-mines-settings.clear-real-interior` (on by default) is what does it. See [Packet Mines](Packet-Mines).
 
 Players toggle them with the two buttons in the mine settings menu (`toggle-auto-expand` and `toggle-auto-upgrade` in [guis.yml](guis.yml)), and the current state is readable through `%xprivatemines_auto_expand%` and `%xprivatemines_auto_upgrade%` — see [Placeholders](Placeholders).
 

@@ -70,7 +70,18 @@ packet-mines-settings:
   dig-leniency: 0.85               # fraction of the vanilla break time accepted (anti-cheat timing skew)
   teleport-on-reset: false         # packet resets are instant; true restores the legacy teleport
   store-eviction-minutes: 0        # free memory of unviewed mines every N minutes (0 = off)
+  clear-real-interior: true        # wipe REAL blocks out of the mining area on every region change
 ```
+
+### Real blocks inside the mining area
+
+Packet mines paint ore as a client-side overlay over server-side **air**. A position that still holds a real block is a problem: your client is shown ore, but anything that resolves blocks from the world — X-Prison's area enchants and autosell among them — sees the real block and pays out for *that*. A bedrock plot floor turns into bedrock in players' inventories.
+
+This matters most for schematics that carve the mining pit out of a solid block (a very common way to build one) combined with a large `max-expand`: every expand level swallows another ring of real blocks that were never meant to be mineable.
+
+`clear-real-interior` (on by default) handles it — on every region change the mining cuboid is cleared to air with FAWE before the mine is repainted. Since 2026.3.0.12 the mine stays *unmineable* until that clear has actually finished, so there is no window in which ore is shown over a block that is still really there. It runs once per region change, never per reset. Set it to `false` only if your packet schematics have a guaranteed-air mining area.
+
+If a mine already picked up real blocks under an older build, run **`/pmine fixblocks <player|all>`** once — it re-runs the clear for the region as it stands now and refills the mine.
 
 ### Instant break
 
@@ -177,4 +188,6 @@ Virtual breaks reach your code as a normal `BlockBreakEvent` whose block is **se
 | Players get kicked for flying inside mines | Set `allow-flight=true` in `server.properties`. |
 | Mining gives no money / enchants don't trigger | Update X-Prison to 2026.3.0.0 or newer; check `upc-enchants: allow` on the mine region and the world in X-Prison's `enabled-worlds`. |
 | Old ore blocks visible after switching modes | Restart once — the migration clear runs on the first boot after the toggle. |
+| Players get bedrock (or other schematic blocks) in their inventory / autosell | The mining region grew over real schematic blocks. Keep `clear-real-interior: true`, update to 2026.3.0.12 or newer, and run `/pmine fixblocks all` once. |
+| A mine briefly cannot be mined right after it expands | Expected: the mine waits for its real-block clear to finish before going live. Larger mines take a moment. |
 | Anti-cheat flags players mining | Exempt the private-mines world from fast-break / ghost-block checks. |

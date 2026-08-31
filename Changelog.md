@@ -4,6 +4,25 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.12] — 2026-08-31 — Packet Mine Block Fixes 🧱
+
+- **Packet mines: no more real blocks under the ore overlay after an expand.** A schematic whose plot floor is real bedrock — or that carves its mining pit out of a solid block, which is the usual way to build one — left those blocks in place when the mining region grew over them. The client was shown the tier's ore, but server-side the block was still bedrock, so anything resolving blocks from the world (X-Prison's area enchants and autosell among them) treated it as a real bedrock break and paid out for it — which is how bedrock ends up in a player's inventory. The interior air-clear that removes those blocks already ran on every region change, but it is FAWE volume work on a throttled queue while the packet repaint was instant, so for the moments in between the mine was live over blocks that were still really there. A mine's virtual store now stays hidden until its real-world prep has actually finished: the region is not repainted, digs are not accepted, and other plugins asking whether a position is virtual are told no. Non-packet mines were never affected — their refill pastes the tier over the whole region. See [Packet Mines](Packet-Mines).
+- **Packet mines: the mine no longer blinks out until the next reset after an expand or upgrade.** Same cause, other symptom: the region was repainted around a store whose world had not been prepared yet, so the ore could vanish and only come back on the following refill. A tier upgrade also no longer rebuilds the mining region at all — a tier change does not move a single boundary, only the block composition — so upgrading is now a repaint and nothing else.
+- **New command: `/pmine fixblocks [player|all]`** (permission `xprivatemines.command.fixblocks`, OP by default) — removes real blocks left inside a mine's mining area and refills it. The interior clear normally runs once per region change and never again, so a mine that kept real blocks from an earlier build had no way back short of recreating it. Run it once after updating if players have been getting the schematic's blocks out of their mines. See [Commands & Permissions](Commands-&-Permissions).
+- **New: bedrock walls can leave a walkable gap.** `wall-gap` in [schematic-settings.yml](schematic-settings.yml) leaves N air blocks between the ore and the bedrock wall — `1` gives a one-block shaft down every side, so players drop to the bottom and mine upward instead of tunnelling down through the ore. `0` (default) keeps flush walls. Works the same on real-block and packet mines.
+
+---
+
+## [2026.3.0.11] — 2026-08-31 — Auto Expand & Auto Upgrade Fixes 🔧
+
+- **Tier upgrades are saved again.** Upgrading a mine — through Auto Upgrade, the upgrade button, `/pmine upgrade` or `/pmine forceupgrade` — changed the tier in memory but never marked the mine as modified, so the auto-save task skipped it and `mines.yml` kept the old tier. The mine dropped back to its previous tier on the next restart or reload. Expand levels were always saved, which is why expanding looked like it worked and upgrading did not.
+- **Auto Expand / Auto Upgrade now run on their own repeating task** instead of on mine reset. An owner who has the currency gets the next expand level / tier on the next check, rather than waiting for their mine to hit the reset threshold. The interval is the new `auto-progress-check-interval-seconds` in [config.yml](config.yml#auto-expand--auto-upgrade) (default `10`).
+- **Each check now buys everything the owner can afford at once** — every affordable expand level and every affordable tier, instead of a single step per check. Expand is charged first and the upgrade is then priced against the remaining balance, so an owner who can only pay for the expand still gets it.
+- **Fixed the TPS drop caused by Auto Expand / Auto Upgrade.** Each individual step used to rebuild the mine's WorldGuard region and repaint the whole mine, so a rich owner triggered a full region rebuild plus a full refill over and over — with packet mines that also meant tearing down the virtual store, clearing the old footprint on the client and resending the entire region every time. The whole jump is now applied as one region rebuild and one refill; a tier upgrade recreates nothing at all; and mines already at max expand and max tier are skipped before any economy or scheduler work happens.
+- Debug logging (`enable-debug: true`) now reports what each check bought, or why it bought nothing — max expand level, max tier, or not enough currency including the cost that was missed.
+
+---
+
 ## [2026.3.0.10] — 2026-08-31 — Auto Expand & Auto Upgrade ⚙️
 
 - **Auto Expand.** A new per-mine setting in the mine settings menu. When it is on, the mine buys its next expand level automatically every time it resets — as soon as the owner can afford it, at the normal expand cost, exactly as if they had clicked the Expand button. No more sitting in the menu clicking expand between resets.

@@ -24,6 +24,11 @@ schematic-settings:
     # When true, places a 1-block-thick bedrock floor and four side walls
     # around the mine region on every reset. No top cover is placed.
 
+    wall-gap: 0
+    # Air blocks left between the ore and the wall. 1 gives a walkable shaft
+    # down every side, so a player can drop to the bottom of the mine and work
+    # upward instead of tunnelling down through the ore. 0 = flush walls.
+
     max-expand: 10
     # Maximum number of times a player can expand this mine type.
 
@@ -116,6 +121,7 @@ World Z = paste_Z + config_Z
 | `permission` | String | Permission node required to create mines of this type |
 | `mine-size` | Integer | Starting mine width/length in blocks (NxN). Must match the actual pos1/pos2 dimensions. |
 | `bedrock-walls` | Boolean | Place bedrock floor and 4 side walls around the mine region on each reset |
+| `wall-gap` | Integer | Air blocks left between the ore and the bedrock wall (`0` = flush). `1` gives a walkable shaft down every side. |
 | `max-expand` | Integer | Maximum number of expansion levels allowed |
 | `expand-cost` | Number | Cost per expansion level |
 | `spawn` | `x;y;z;yaw;pitch` | Player teleport destination for `/pmine tp` |
@@ -149,7 +155,11 @@ Any valid WorldGuard flag name can be used with `ALLOW` or `DENY` as the value.
 
 When `bedrock-walls: true`, the plugin automatically places bedrock on the floor and all four sides of the mine region on every reset. This creates a hard visible boundary that prevents players from digging through mine walls. There is intentionally no bedrock ceiling — the top is left open so players can enter and mine freely.
 
-Bedrock walls are rebuilt from scratch on each reset, so they always match the current mine size (including after expansions).
+Bedrock walls are rebuilt from scratch on each reset, so they always match the current mine size (including after expansions). On [packet mines](Packet-Mines) they are placed whenever the mining region changes rather than on every reset — a packet reset touches no real blocks at all.
+
+### wall-gap
+
+`wall-gap` leaves N blocks of air between the ore and the wall. With `wall-gap: 1` every side of the mine has a one-block shaft running from the top of the ore down to the floor, so a player can drop straight to the bottom and mine upward instead of having to tunnel down through the ore. The shaft is cleared on each wall placement, so nothing left standing in it survives. `0` keeps the old flush-wall behaviour.
 
 ---
 
