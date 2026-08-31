@@ -320,6 +320,24 @@ Players toggle them with the two buttons in the mine settings menu (`toggle-auto
 
 > 💡 Turning `default-for-new-mines` on for both is a quick way to give an OP-prison server a hands-off feel: mines simply keep growing as players earn. On a slower economy leave them off and let players opt in.
 
+## Mine Lighting
+
+*Added in 2026.3.0.13.*
+
+```yaml
+relight-after-region-change: true
+```
+
+| Option | Default | Description |
+|---|---|---|
+| `relight-after-region-change` | `true` | Recompute lighting for a mine's mining area after it is created, expanded or shrunk. |
+
+Carving a mine out of solid terrain turns blocks into air without moving the stored light, so the area keeps the darkness it had while it was solid. On [packet mines](Packet-Mines) — whose ore is a client-side overlay with no light of its own — that shows up as a pitch-black patch of mine until the chunk happens to be reloaded.
+
+The relight runs **once per region change, never per reset** (a reset swaps one solid block for another; light does not move), off the main thread, over the mining area only, in FAWE's `OPTIMAL` mode. With `enable-debug: true` the log reports how long each one took, so you can measure it against your own mine sizes.
+
+Set it to `false` if you would rather have the dark patches than the relight cost. Schematics whose mining area is already hollow do not need it either way — nothing there was ever solid, so the light was right to begin with.
+
 ## Mine Reset Hotkey
 
 Lets players reset their mine by pressing the **drop key (Q)** while holding a pickaxe, instead of running `/pmine reset` or opening the menu. **Disabled by default.**

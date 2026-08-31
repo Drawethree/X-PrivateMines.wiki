@@ -6,7 +6,7 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ## [2026.3.0.13] — 2026-09-01 — Mine Lighting Fix 💡
 
-- **Packet mines: no more pitch-black patches after a mine grows.** Carving a mine out of solid schematic terrain turns those blocks into air, but nothing recomputed the light for them — FAWE does not relight unless it is asked to — so the section kept the zero skylight it had while it was solid. Packet ore is a client-side overlay with no light of its own, so it was drawn black over that stale darkness; reloading the chunk fixed it by accident, which is why it came and went. The mining cuboid (plus its wall gap) is now relit right after the real-block clear, and after any expand/shrink clear in real-block mode too. `/pmine fixblocks` relights as well, so it repairs mines that are already dark.
+- **Packet mines: no more pitch-black patches after a mine grows.** Carving a mine out of solid schematic terrain turns those blocks into air, but nothing recomputed the light for them — FAWE does not relight unless it is asked to — so the section kept the zero skylight it had while it was solid. Packet ore is a client-side overlay with no light of its own, so it was drawn black over that stale darkness; reloading the chunk fixed it by accident, which is why it came and went. The mining cuboid (plus its wall gap) is now relit right after the real-block clear, and after any expand/shrink clear in real-block mode too. `/pmine fixblocks` relights as well, so it repairs mines that are already dark. The relight runs once per region change (never per reset), off the main thread, over the mining area only, in FAWE's `OPTIMAL` mode, and can be turned off with the new `relight-after-region-change` option in [config.yml](config.yml).
 
 ---
 
