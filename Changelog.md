@@ -4,6 +4,16 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.10] — 2026-08-31 — Auto Expand & Auto Upgrade ⚙️
+
+- **Auto Expand.** A new per-mine setting in the mine settings menu. When it is on, the mine buys its next expand level automatically every time it resets — as soon as the owner can afford it, at the normal expand cost, exactly as if they had clicked the Expand button. No more sitting in the menu clicking expand between resets.
+- **Auto Upgrade.** The same thing for tiers: the mine moves itself to the next tier on reset the moment the owner can pay the upgrade cost.
+- Both are saved per mine in `mines.yml` and survive restarts. **At most one step is bought per reset** — one expand level *or* one tier, expand first — so a wealthy player levels up gradually across resets rather than jumping straight to max in one tick. The owner has to be online for either to fire, and they get the usual expand/upgrade title, sound and message when it does. When they cannot afford the next step, nothing happens — no error, no spam.
+- Server owners control both from [config.yml](config.yml): `auto-expand.enabled` / `auto-upgrade.enabled` turn the feature on server-wide (`false` hides the menu button and leaves already-saved mines dormant), and `default-for-new-mines` decides whether freshly created mines start with it on. Full reference on the **[config.yml](config.yml#auto-expand--auto-upgrade)** page.
+- The two menu buttons live in [guis.yml](guis.yml) as `private-mine-settings-gui.items.toggle-auto-expand` and `toggle-auto-upgrade` (slots 12 and 14) and can be restyled or disabled like any other menu item. Four new messages were added to [messages.yml](messages.yml), plus two new placeholders — `%xprivatemines_auto_expand%` and `%xprivatemines_auto_upgrade%` (see [Placeholders](Placeholders)).
+
+---
+
 ## [2026.3.0.9] — 2026-08-07 — Menu & Reset Hotkey Fixes 🧰
 
 - **Menu names and lore are no longer italic.** On servers with `use-minimessage: true` every item in every menu rendered in italics. Minecraft italicises item text unless explicitly told not to, and unlike the older `&`-code format, MiniMessage text does not imply it. Text in [guis.yml](guis.yml) now renders upright — write `<i>` (or `<italic>`) around anything you *do* want italic.

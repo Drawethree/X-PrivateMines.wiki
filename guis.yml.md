@@ -43,17 +43,21 @@ Opened by `/pmine`. Contains 7 action buttons in a 3-row inventory.
 
 ## private-mine-settings-gui
 
-5 controls in a 3-row inventory.
+7 controls in a 3-row inventory.
 
 | Slot | Key | Material | Action |
 |---|---|---|---|
 | 10 | `toggle-open` | IRON_DOOR | Toggle public/private access |
 | 11 | `manage-bans` | PLAYER_HEAD | Open banned players GUI |
+| 12 | `toggle-auto-expand` | PISTON | Toggle [Auto Expand](config.yml#auto-expand--auto-upgrade) |
 | 13 | `set-reset-percentage` | CLOCK | Set auto-reset threshold |
+| 14 | `toggle-auto-upgrade` | NETHER_STAR | Toggle [Auto Upgrade](config.yml#auto-expand--auto-upgrade) |
 | 15 | `set-tax` | GOLD_INGOT | Set tax percentage |
 | 16 | `set-entry-fee` | EMERALD | Set entry fee |
 
-**Lore placeholders:** `%status%`, `%tax%`, `%fee%`, `%reset%`
+**Lore placeholders:** `%status%`, `%tax%`, `%fee%`, `%reset%`, `%expand_level%`, `%expand_cost%`, `%tier%`, `%upgrade_cost%`, `%auto_expand%`, `%auto_upgrade%`
+
+`%auto_expand%` and `%auto_upgrade%` render as `ENABLED` / `DISABLED`. The two toggle buttons are hidden automatically when the matching feature is switched off server-wide in [config.yml](config.yml) — setting `enabled: false` on the item here hides it regardless.
 
 ---
 
@@ -194,6 +198,36 @@ private-mine-settings-gui:
         - "<gray>from your private mine.</gray>"
         - ''
         - "<yellow><italic>Click to manage bans.</italic></yellow>"
+    toggle-auto-expand:
+      enabled: true
+      slot: 12
+      material: PISTON
+      name: "<gradient:#FF77FF:#DA70D6>⬛ <bold>Auto Expand:</bold> %auto_expand%</gradient>"
+      lore:
+        - ''
+        - "<gray>Automatically buy the next</gray>"
+        - "<gray>expand level whenever your mine</gray>"
+        - "<gray>resets and you can afford it.</gray>"
+        - ''
+        - "<white>Current Level:</white> <green>%expand_level%</green>"
+        - "<white>Next Level Cost:</white> <gold>%expand_cost%</gold>"
+        - ''
+        - "<yellow><italic>Click to toggle.</italic></yellow>"
+    toggle-auto-upgrade:
+      enabled: true
+      slot: 14
+      material: NETHER_STAR
+      name: "<gradient:#FF77FF:#DA70D6>⬛ <bold>Auto Upgrade:</bold> %auto_upgrade%</gradient>"
+      lore:
+        - ''
+        - "<gray>Automatically buy the next</gray>"
+        - "<gray>tier whenever your mine</gray>"
+        - "<gray>resets and you can afford it.</gray>"
+        - ''
+        - "<white>Current Tier:</white> <green>%tier%</green>"
+        - "<white>Next Tier Cost:</white> <gold>%upgrade_cost%</gold>"
+        - ''
+        - "<yellow><italic>Click to toggle.</italic></yellow>"
     set-tax:
       enabled: true
       slot: 15

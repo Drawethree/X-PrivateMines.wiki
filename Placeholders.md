@@ -18,6 +18,8 @@ All placeholders use the identifier `xprivatemines_`.
 | `%xprivatemines_is_max_tier%` | `true` / `false` | Whether the mine is at the highest configured tier |
 | `%xprivatemines_is_max_expand%` | `true` / `false` | Whether the mine is at maximum expansion |
 | `%xprivatemines_is_open%` | `true` / `false` | Whether the mine is publicly accessible |
+| `%xprivatemines_auto_expand%` | `true` / `false` | Whether the mine has Auto Expand switched on |
+| `%xprivatemines_auto_upgrade%` | `true` / `false` | Whether the mine has Auto Upgrade switched on |
 | `%xprivatemines_open%` | `✔ Open` or `✖ Closed` | Human-readable open/closed status (configurable in `config.yml`) |
 | `%xprivatemines_size%` | e.g. `18x18` | Current mine dimensions (width × length) |
 | `%xprivatemines_expand_level%` | Number | Current expansion level |

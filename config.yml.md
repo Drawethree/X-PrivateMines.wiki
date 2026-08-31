@@ -62,6 +62,23 @@ max-reset-percentage: 90
 reset-check-interval-seconds: 2
 # How often (in seconds) the plugin checks whether mines need to auto-reset.
 
+# Auto Expand / Auto Upgrade.
+# Each mine owner toggles these per mine in the mine settings menu. When on, the mine buys the
+# next expand level / the next tier every time it resets, as soon as the owner can afford it -
+# charged at the normal expand/upgrade cost, exactly as if they had clicked the button.
+# At most one step is bought per reset (expand is tried first, then upgrade), and the owner has
+# to be online for it to fire.
+# 'enabled' turns the feature on server-wide; when false the menu toggle is hidden and mines that
+# already have it saved stay dormant. 'default-for-new-mines' is the starting value for a
+# freshly created mine.
+auto-expand:
+  enabled: true
+  default-for-new-mines: false
+
+auto-upgrade:
+  enabled: true
+  default-for-new-mines: false
+
 packet-mines: false
 # Packet-based (virtual) mines: ore blocks inside the mining region exist only on players'
 # clients and in an in-memory store — resets are instant with zero world lag, and remaining-block
@@ -262,6 +279,41 @@ Requires `allow-flight=true` in `server.properties`, supports Spigot/Paper 1.20+
 | `X-Prison` | X-Prison | Uses the `currency` field for token type |
 | `ExcellentEconomy` | CoinsEngine | Uses the `currency` field for coin type |
 | `PlayerPoints` | PlayerPoints | Uses points as currency |
+
+## Auto Expand & Auto Upgrade
+
+*Added in 2026.3.0.10.*
+
+Two per-mine settings that let a mine grow itself. When a mine owner switches one on from the **mine settings menu**, the mine buys its next expand level (or its next tier) every time it resets, as soon as the owner can afford it — at the normal expand/upgrade cost, exactly as if they had clicked the button themselves.
+
+```yaml
+auto-expand:
+  enabled: true
+  default-for-new-mines: false
+
+auto-upgrade:
+  enabled: true
+  default-for-new-mines: false
+```
+
+| Option | Default | Description |
+|---|---|---|
+| `auto-expand.enabled` | `true` | Turns Auto Expand on server-wide. When `false` the menu button is hidden and any mine that already has it saved stays dormant. |
+| `auto-expand.default-for-new-mines` | `false` | Whether a freshly created mine starts with Auto Expand already on. |
+| `auto-upgrade.enabled` | `true` | Same, for Auto Upgrade. |
+| `auto-upgrade.default-for-new-mines` | `false` | Whether a freshly created mine starts with Auto Upgrade already on. |
+
+How it behaves:
+
+- **It fires on reset** — both the automatic reset that triggers at the mine's reset percentage and a manual reset (`/pmine reset`, the menu button, the Q hotkey).
+- **One step per reset.** At most one expand level *or* one tier is bought each time, so a wealthy player levels up gradually across resets instead of jumping straight to max in a single tick. Expand is tried first: `max-expand` is a small per-schematic cap, so it tops out quickly and Auto Upgrade takes over from there.
+- **The owner must be online.** The purchase goes through the normal player economy path, and the owner gets the usual expand/upgrade title, sound and message when it happens.
+- **Nothing is free.** The mine is charged the same `expand-cost` from [schematic-settings.yml](schematic-settings.yml) and the same `upgrade-cost` from [mine-tiers.yml](mine-tiers.yml) a manual click would cost. When the owner cannot afford the next step, nothing happens — no error, no spam.
+- **The toggles are saved per mine** in `mines.yml`, so they survive restarts.
+
+Players toggle them with the two buttons in the mine settings menu (`toggle-auto-expand` and `toggle-auto-upgrade` in [guis.yml](guis.yml)), and the current state is readable through `%xprivatemines_auto_expand%` and `%xprivatemines_auto_upgrade%` — see [Placeholders](Placeholders).
+
+> 💡 Turning `default-for-new-mines` on for both is a quick way to give an OP-prison server a hands-off feel: mines simply keep growing as players earn. On a slower economy leave them off and let players opt in.
 
 ## Mine Reset Hotkey
 

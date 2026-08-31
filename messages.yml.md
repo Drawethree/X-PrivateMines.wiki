@@ -41,6 +41,10 @@ Falls back to `money` if the economy is not set up. Servers upgrading from an ea
 | `mine-expand-failed-max-level` | Mine is at max expansion | — |
 | `mine-upgrade-success` | Mine upgraded | `%tier%` |
 | `mine-upgrade-failed-max-tier` | Mine is at highest tier | — |
+| `auto-expand-enabled` | Owner switched Auto Expand on | — |
+| `auto-expand-disabled` | Owner switched Auto Expand off | — |
+| `auto-upgrade-enabled` | Owner switched Auto Upgrade on | — |
+| `auto-upgrade-disabled` | Owner switched Auto Upgrade off | — |
 | `mine-full` | Mine has no room for more players | — |
 | `mine-close` | Mine closed | — |
 | `mine-open` | Mine opened | — |
@@ -127,6 +131,10 @@ messages:
   mine-expand-failed-max-level: "<red>⛔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Your mine is already at the maximum expand!"
   mine-upgrade-success: "<green>✅ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Successfully upgraded your mine to <yellow>%tier%</yellow>!"
   mine-upgrade-failed-max-tier: "<red>❌ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Your mine is already at the highest tier!"
+  auto-expand-enabled: "<green>✔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Auto Expand is now <green>ENABLED</green>. Your mine will expand itself on reset."
+  auto-expand-disabled: "<red>⛔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Auto Expand is now <red>DISABLED</red>."
+  auto-upgrade-enabled: "<green>✔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Auto Upgrade is now <green>ENABLED</green>. Your mine will upgrade itself on reset."
+  auto-upgrade-disabled: "<red>⛔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Auto Upgrade is now <red>DISABLED</red>."
   mine-full: "<gold>📦 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>That mine is currently full!"
   mine-close: "<red>🔒 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You have closed your private mine."
   mine-open: "<green>🔓 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You have opened your private mine."
