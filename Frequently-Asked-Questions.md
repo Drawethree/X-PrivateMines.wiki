@@ -162,6 +162,26 @@ Each expansion increases the mine's NxN dimensions by one level. The cost and ma
 
 ---
 
+**Q: Can mines expand and upgrade themselves?**
+
+Yes — Auto Expand and Auto Upgrade, two per-mine toggles in the mine settings menu. A repeating task checks every mine on the `auto-progress-check-interval-seconds` interval and buys everything the owner can afford: every affordable expand level and every affordable tier, in one pass. The owner has to be online, and the normal costs apply. Server owners can disable either one, or default them on for new mines — see [config.yml](config.yml#auto-expand--auto-upgrade).
+
+---
+
+**Q: Players are getting bedrock (or other schematic blocks) in their inventory / autosell. Why?**
+
+The mining region grew over real blocks from the schematic. Most mine schematics carve the pit out of a solid block, so every expand level swallows another ring of terrain that was never meant to be mineable. On [packet mines](Packet-Mines) the ore is a client-side overlay — the real block underneath is what anything reading the world sees and pays out for.
+
+Keep `packet-mines-settings.clear-real-interior: true` (the default), update to 2026.3.0.12 or newer, and run `/pmine fixblocks all` once to clean mines that already picked blocks up. If you want to avoid the work entirely, hollow out the mine's maximum footprint in the schematic itself.
+
+---
+
+**Q: Part of my mine is pitch black.**
+
+Carving a mine out of solid terrain turns blocks into air without moving the stored light, so the area keeps the darkness it had while it was solid — and packet ore, having no light of its own, is drawn black over it. Fixed in 2026.3.0.13: the mining area is relit after every region change. Run `/pmine fixblocks` on a mine that is already dark, and see `relight-after-region-change` in [config.yml](config.yml#mine-lighting).
+
+---
+
 **Q: Can I pre-generate mines so players get them instantly?**
 
 Yes:
