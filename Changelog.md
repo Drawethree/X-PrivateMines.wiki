@@ -4,6 +4,16 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.3.0.14] — 2026-09-01 — Schematic Clipboard Cleanup 🧹
+
+- **Pasted schematics are released again — no more clipboard files piling up.** Creating a mine reads its schematic into a FastAsyncWorldEdit clipboard, and that clipboard was never closed. With FAWE's default `clipboard-on-disk` every one of them owns a memory-mapped file in `plugins/FastAsyncWorldEdit/clipboard/`, so each new mine left an open file handle behind and an orphaned `<uuid>.bd` file on disk — for a large schematic that is tens of megabytes per mine, and FAWE only clears them at startup once `clipboard.delete-after-days` has passed. Clipboards are now closed and their backing file removed as soon as the paste finishes, including when it fails. The in-game schematic creator (`/pmine schematic`, see [Custom Schematic Setup](Custom-Schematic-Setup)) did the same thing when saving and is fixed too. Files left behind by earlier versions are safe to delete from `plugins/FastAsyncWorldEdit/clipboard/` while the server is stopped.
+- **`/pmine pregen` reads the schematic once per run instead of once per mine.** Pre-generating 500 mines decoded the same schematic file 500 times and built a fresh clipboard each round. The schematic is now loaded once when the run starts, reused for every mine in it, and released when the run ends or is stopped. The pacing between mines and between batches is unchanged, so a large pregen still takes its time — this removes the repeated file work, not the deliberate throttling. See [Commands & Permissions](Commands-&-Permissions).
+- **Pre-generation no longer stalls silently when a mine fails.** If any mine in a `/pmine pregen` run failed, the run stopped scheduling work but stayed marked as running, so `/pmine pregen` refused to start again and the only way out was `/pmine pregenstop`. The failure is now reported and the run ends cleanly.
+
+No configuration changes.
+
+---
+
 ## [2026.3.0.13] — 2026-09-01 — Mine Lighting Fix 💡
 
 - **Packet mines: no more pitch-black patches after a mine grows.** Carving a mine out of solid schematic terrain turns those blocks into air, but nothing recomputed the light for them — FAWE does not relight unless it is asked to — so the section kept the zero skylight it had while it was solid. Packet ore is a client-side overlay with no light of its own, so it was drawn black over that stale darkness; reloading the chunk fixed it by accident, which is why it came and went. The mining cuboid (plus its wall gap) is now relit right after the real-block clear, and after any expand/shrink clear in real-block mode too. `/pmine fixblocks` relights as well, so it repairs mines that are already dark. The relight runs once per region change (never per reset), off the main thread, over the mining area only, in FAWE's `OPTIMAL` mode, and can be turned off with the new `relight-after-region-change` option in [config.yml](config.yml).
