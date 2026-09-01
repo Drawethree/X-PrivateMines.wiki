@@ -128,7 +128,7 @@ It places a 1-block-thick bedrock floor and four side walls around the mine's in
 
 **Q: `plugins/FastAsyncWorldEdit/clipboard/` is filling up with large `.bd` files.**
 
-Those are FAWE clipboards. Up to 2026.3.0.13 the plugin did not close the clipboard it used to paste a mine's schematic, so every mine created left one behind — one file per mine, each roughly the size of your schematic's block volume. Fixed in 2026.3.0.14: clipboards are closed and their file deleted as soon as the paste finishes.
+Those are FAWE clipboards. Up to 2026.3.0.12 the plugin did not close the clipboard it used to paste a mine's schematic, so every mine created left one behind — one file per mine, each roughly the size of your schematic's block volume. Fixed in 2026.3.0.13: clipboards are closed and their file deleted as soon as the paste finishes.
 
 To clear the ones already there, stop the server and delete the contents of `plugins/FastAsyncWorldEdit/clipboard/`. Nothing in X-PrivateMines reads that folder — mines are stored in `mines.yml` and your schematics live in `plugins/XPrivateMines/schematics/`.
 
