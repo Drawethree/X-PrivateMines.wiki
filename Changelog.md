@@ -4,6 +4,30 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [Dashboard 1.1.0] — 2026-09-03 — Core Parity & MiniMessage 🖥️
+
+Requires **X-PrivateMines 2026.4.0.0**. See [Dashboard](Dashboard) for the full page reference.
+
+- **The panel caught up with the plugin.** Everything added across 2026.3.x lived on internal classes
+  an addon could not legally reach, which is how the dashboard fell two months behind. With the
+  API 1.4 surface in 2026.4.0.0 it can finally see custom blocks, packet mines, auto expand/upgrade
+  and exact currency.
+- **Colours render instead of printing their tags.** Mine display names and tier names are shown the
+  way the server renders them in-game rather than as raw `<gradient:…>` text. Fields you can *edit*
+  still show the raw tags, now with a live preview beside them — a config editor has to let you
+  change the tags. The broadcast box in Danger Zone previews real MiniMessage too.
+- **The mines list is paged, and searched on the server.** The panel used to serialise every mine on
+  the server into one response, which is the heaviest thing it did. It now pages 25 at a time, and
+  the search box, the open/closed filter and the sort all run server-side — paging a list the browser
+  then filtered would only ever have filtered the page you were looking at. The count in the header
+  is the whole result set. Schematics are paged too.
+- **Fixed: the settings toggles were drawn wrong.** The knob had no horizontal anchor, so it fell
+  back to its static position at the right of the track: an *off* toggle looked on, and an *on*
+  toggle pushed its knob outside the track entirely.
+- A **Discord link** in the sidebar footer.
+
+---
+
 ## [2026.4.0.0] — 2026-09-02 — API 1.4 for Addons 🔌
 
 An addon-facing release. **Nothing changes for players, and no config key changes** — this opens up parts of the plugin that addons previously could not reach, so companion tools such as the web dashboard can see the features added across 2026.3.x.

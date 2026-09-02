@@ -5,6 +5,7 @@
 * [Packet Mines](https://github.com/Drawethree/X-PrivateMines/wiki/Packet-Mines)
 * [Commands & Permissions](https://github.com/Drawethree/X-PrivateMines/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-PrivateMines/wiki/Placeholders)
+* [Dashboard](https://github.com/Drawethree/X-PrivateMines/wiki/Dashboard)
 
 ### Configuration Files
 * [config.yml](https://github.com/Drawethree/X-PrivateMines/wiki/config.yml)
