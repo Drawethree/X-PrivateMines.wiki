@@ -4,6 +4,33 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.0.0] — 2026-09-02 — API 1.4 for Addons 🔌
+
+An addon-facing release. **Nothing changes for players, and no config key changes** — this opens up parts of the plugin that addons previously could not reach, so companion tools such as the web dashboard can see the features added across 2026.3.x.
+
+Addons built against API 1.3 keep working. Nothing was removed and no signature changed.
+
+### What addons can now do
+
+- **Read and set custom blocks.** A new `MineBlockRef` describes any mine block — vanilla, ItemsAdder, Nexo or Oraxen — with its id, display name, provider, icon and underlying material. `MineBlockCatalogue` lists the selectable [gui.blocks](config.yml) list, all vanilla blocks and everything a loaded provider registers, and validates an id before it is used.
+- **Read and toggle Auto Expand and Auto Upgrade** on a mine.
+- **Inspect packet mines** — whether the engine is running, how many mines it tracks, whether the X-Prison bridge is connected, and per mine the exact remaining block count and whether it has finished preparing. See [Packet Mines](Packet-Mines).
+- **Handle large balances exactly.** Every economy operation gained a `BigDecimal` form. Prison balances exceed what a `double` can hold, and the old accessors silently rounded them.
+- **Run `/pmine fixblocks`**, clear a mine's block override, reload schematics, and look one up by name.
+- **Detect what they are running against.** `getApiRevision()` returns `14` on this build, so an addon on an older server can disable itself with a clear message instead of failing part-way through an operation.
+
+### Deprecated — these never worked from an addon
+
+The plugin bundles the API and relocates two libraries inside it, so a handful of methods resolve to different types at runtime than an addon compiles against. Calling them from a jar in the `addons/` folder has always failed. They still work inside the plugin, and each now names its replacement: `Mine#getRegion()`, `SchematicSettings#getRegionFlags()`, `MineTier#getBlockWeights()` and `PrivateMinesManager#setBlock(mine, XMaterial)`.
+
+`Mine#getSelectedMaterial()` is deprecated too: it returns nothing for a custom-block mine, which cannot be told apart from a mine using its tier's composition. Use `getSelectedBlock()` instead.
+
+### Note for tier configs
+
+`MineTier#getBlockComposition()` reports the **complete** composition. The older `getBlockWeights()` omits custom blocks, so a tier that is half `nexo:ruby_ore` reported weights accounting for only half the mine. Tier files themselves are unchanged — see [mine-tiers.yml](mine-tiers.yml).
+
+---
+
 ## [2026.3.0.13] — 2026-09-01 — Mine Lighting & Clipboard Fixes 💡
 
 - **Pasted schematics are released again — no more clipboard files piling up.** Creating a mine reads its schematic into a FastAsyncWorldEdit clipboard, and that clipboard was never closed. With FAWE's default `clipboard-on-disk` every one of them owns a memory-mapped file in `plugins/FastAsyncWorldEdit/clipboard/`, so each new mine left an open file handle behind and an orphaned `<uuid>.bd` file on disk — for a large schematic that is tens of megabytes per mine, and FAWE only clears them at startup once `clipboard.delete-after-days` has passed. Clipboards are now closed and their backing file removed as soon as the paste finishes, including when it fails. The in-game schematic creator (`/pmine schematic`, see [Custom Schematic Setup](Custom-Schematic-Setup)) did the same thing when saving and is fixed too. Files left behind by earlier versions are safe to delete from `plugins/FastAsyncWorldEdit/clipboard/` while the server is stopped.
