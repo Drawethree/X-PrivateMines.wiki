@@ -6,6 +6,31 @@ hosting, no reverse proxy, nothing else to install.
 
 ---
 
+## What changed in 1.2.0
+
+The X-Prison dashboard received an interface rebuild that this panel never got, so the two had
+drifted apart. This release closes the gap. No features were removed and nothing about accounts,
+permissions or settings changed.
+
+- **Every dialog is now a real dialog.** Add and edit tier, staff accounts, schematic upload, the
+  two-factor setup and recovery codes, change credentials, kick and message were all floating
+  panels: keyboard focus walked out of them into the page behind, Escape did not close them, the
+  page underneath still scrolled, and a screen reader was never told a dialog had opened.
+- **Number settings were being submitted as text** in every field that takes one.
+- **An expired session left the username, role and permissions in the browser** after clearing the
+  token. The whole session is dropped now, and the login page says the session expired.
+- **The panel now shows which version it is running**, alongside the plugin's, in the sidebar.
+- **Requests for the tab icon answered with an error.**
+- The panel is drawn with the same components as the X-Prison dashboard, so the two read as one
+  product. The colour is still green; that is the only intended difference.
+- Light mode was fixed in the many places where status colours were dark-mode shades, empty lists
+  say they are empty, long block and flag lists are searchable menus, and the panel honours the
+  system "reduce motion" setting.
+- Each page names itself in the tab, a mistyped address gets a real not-found page, and a page that
+  fails to load offers a retry.
+
+---
+
 ## Requirements
 
 | Requirement | Notes |

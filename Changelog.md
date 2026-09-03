@@ -4,6 +4,26 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [Dashboard 1.2.0] — 2026-09-03 — One Product, Two Panels 🎨
+
+Requires **X-PrivateMines 2026.4.0.0**. See [Dashboard](Dashboard) for the full page reference.
+
+- **Every dialog is a real dialog now.** All eleven were floating panels — focus walked out of them
+  into the page behind, Escape did nothing, the page underneath still scrolled, and a screen reader
+  was never told one had opened.
+- **Number settings were being sent as text**, in every field that takes one.
+- **An expired session left your username, role and permissions in the browser** after clearing the
+  token. The session is dropped whole now, and the login page explains why you are back there.
+- **The panel says which version it is**, next to the plugin's, in the sidebar.
+- The interface is drawn with the same components as the X-Prison dashboard, so the two read as one
+  product — same spacing, same dialogs, same behaviour. Green is still green.
+- Light mode was fixed where status colours had been dark-mode shades; empty lists say so; block and
+  flag pickers are searchable; the panel honours "reduce motion".
+- Pages name themselves in the tab, a mistyped address gets a real not-found page, and a page that
+  fails to load offers a retry rather than a placeholder that never resolves.
+
+---
+
 ## [Dashboard 1.1.0] — 2026-09-03 — Core Parity & MiniMessage 🖥️
 
 Requires **X-PrivateMines 2026.4.0.0**. See [Dashboard](Dashboard) for the full page reference.
