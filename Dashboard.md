@@ -20,6 +20,8 @@ permissions or settings changed.
 - **An expired session left the username, role and permissions in the browser** after clearing the
   token. The whole session is dropped now, and the login page says the session expired.
 - **The panel now shows which version it is running**, alongside the plugin's, in the sidebar.
+- **Demo mode fills in both credentials** on the login page, not just the username. They are only
+  sent while demo mode is on; `config.yml` warns that the demo password becomes public.
 - **Requests for the tab icon answered with an error.**
 - The panel is drawn with the same components as the X-Prison dashboard, so the two read as one
   product. The colour is still green; that is the only intended difference.
@@ -81,7 +83,9 @@ cors:
   # Set this to your panel's own domain in production.
   allowed-origins: "*"
 
-# A read-only account with no password, for showing the panel to someone safely.
+# Read-only account for letting people try the panel. While this is on, its username and
+# password are shown on the login page and filled in for the visitor - that is the point of it,
+# so do not reuse a password here that means anything anywhere else.
 demo:
   enabled: false
   username: demo

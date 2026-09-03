@@ -15,6 +15,7 @@ Requires **X-PrivateMines 2026.4.0.0**. See [Dashboard](Dashboard) for the full 
 - **An expired session left your username, role and permissions in the browser** after clearing the
   token. The session is dropped whole now, and the login page explains why you are back there.
 - **The panel says which version it is**, next to the plugin's, in the sidebar.
+- **Demo mode fills in both credentials** on the login page, not just the username.
 - The interface is drawn with the same components as the X-Prison dashboard, so the two read as one
   product — same spacing, same dialogs, same behaviour. Green is still green.
 - Light mode was fixed where status colours had been dark-mode shades; empty lists say so; block and
