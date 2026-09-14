@@ -16,7 +16,7 @@ The tier upgrade is charged first now. The mine only widens on a pass that actua
 
 ### Menu clicks no longer trip X-Prison addons
 
-X-PrivateMines and X-Prison both tracked "which menu is open" under the same key on the player, so with X-Prison's Crystals or Attachments installed every click inside a `/pmine` menu printed a `ClassCastException` to the console. The keys are namespaced now. The fix is on both sides — pair this with **X-Prison 2026.3.9.0** or newer.
+X-PrivateMines and X-Prison both tracked "which menu is open" under the same key on the player, so with X-Prison's Crystals or Attachments installed every click inside a `/pmine` menu printed a `ClassCastException` to the console. The keys are namespaced now. The fix is on both sides — pair this with **X-Prison 2026.3.9.1** or newer.
 
 ---
 
