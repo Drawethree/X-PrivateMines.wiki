@@ -4,6 +4,22 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.0.1] — 2026-09-14 — Auto-progress buys the tier first 🔧
+
+Two fixes, **no config changes**. Drop-in over 2026.4.0.0.
+
+### Auto Upgrade before Auto Expand
+
+Auto-progress charged the expand first and priced the upgrade against what was left, so an owner who could afford only one of the two always got the expand. On a long tier ladder that is the wrong way round: the mine grows into a large cuboid of the cheapest block and the owner's income never moves.
+
+The tier upgrade is charged first now. The mine only widens on a pass that actually gained a tier, or once it is already at max tier so it can still finish expanding. With Auto Upgrade off, Auto Expand behaves exactly as before. See [config.yml](config.yml#auto-expand--auto-upgrade).
+
+### Menu clicks no longer trip X-Prison addons
+
+X-PrivateMines and X-Prison both tracked "which menu is open" under the same key on the player, so with X-Prison's Crystals or Attachments installed every click inside a `/pmine` menu printed a `ClassCastException` to the console. The keys are namespaced now. The fix is on both sides — pair this with **X-Prison 2026.3.9.0** or newer.
+
+---
+
 ## [Dashboard 1.2.0] — 2026-09-03 — One Product, Two Panels 🎨
 
 Requires **X-PrivateMines 2026.4.0.0**. See [Dashboard](Dashboard) for the full page reference.

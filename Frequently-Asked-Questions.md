@@ -172,7 +172,7 @@ Each expansion increases the mine's NxN dimensions by one level. The cost and ma
 
 **Q: Can mines expand and upgrade themselves?**
 
-Yes — Auto Expand and Auto Upgrade, two per-mine toggles in the mine settings menu. A repeating task checks every mine on the `auto-progress-check-interval-seconds` interval and buys everything the owner can afford: every affordable expand level and every affordable tier, in one pass. The owner has to be online, and the normal costs apply. Server owners can disable either one, or default them on for new mines — see [config.yml](config.yml#auto-expand--auto-upgrade).
+Yes — Auto Expand and Auto Upgrade, two per-mine toggles in the mine settings menu. A repeating task checks every mine on the `auto-progress-check-interval-seconds` interval and buys everything the owner can afford: every affordable tier first, then every affordable expand level, in one pass — a mine never widens before it has upgraded unless it is already at max tier. The owner has to be online, and the normal costs apply. Server owners can disable either one, or default them on for new mines — see [config.yml](config.yml#auto-expand--auto-upgrade).
 
 ---
 
