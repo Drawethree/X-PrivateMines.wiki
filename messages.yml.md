@@ -35,6 +35,7 @@ Falls back to `money` if the economy is not set up. Servers upgrading from an ea
 | `no-mine` | Player has no private mine | — |
 | `no-money` | Player cannot afford the action | `%currency%` |
 | `mine-generation-started` | Mine paste has begun | — |
+| `mine-generation-in-progress` | Player re-ran create while their mine is still being pasted *(2026.4.0.2)* | — |
 | `mine-created` | Mine successfully created | — |
 | `mine-exists` | Player already has a mine | — |
 | `mine-expand-success` | Mine successfully expanded | — |
@@ -125,6 +126,7 @@ messages:
   no-mine: "<yellow>⚠ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You are not a member of any private mine!"
   no-money: "<red>💸 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You do not have enough %currency%!"
   mine-generation-started: "<gold>📦 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <gray>Generating Private Mine..."
+  mine-generation-in-progress: "<gold>📦 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <gray>Your private mine is still being generated, please wait..."
   mine-created: "<gold>📦 <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <green>Your private mine was created! Use <white>/pmine</white>"
   mine-exists: "<red>⛔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>You already have a private mine!"
   mine-expand-success: "<green>✔ <bold><gradient:#FFD700:#FFA500>PRIVATE MINES</gradient></bold> » <white>Your mine has been successfully expanded!"

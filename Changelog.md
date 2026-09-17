@@ -4,6 +4,22 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.0.2] — 2026-09-17 — One click, one mine 🔒
+
+One fix, no config changes. Drop-in over 2026.4.0.1.
+
+- **Spamming create no longer produces several mines.** When no pre-generated mine was waiting, a
+  new mine only became the player's once its schematic finished pasting. Until then the plugin still
+  thought they had no mine, so re-running `/pmine create` (or clicking a menu button) in that window
+  started one more paste per click and left the player owning a row of mines, only the last one
+  reachable. The plugin now claims the player the moment the first paste starts; repeated
+  `/pmine create` and `/pmine forcecreate` get a "still being generated, please wait" reply, and the
+  same guard sits behind the API so addon menus are covered. The claim is released when the paste
+  finishes *or fails*, so a broken paste never blocks a retry. Pre-generated mines are unaffected.
+- New message key `mine-generation-in-progress` (added automatically on first start).
+
+---
+
 ## [2026.4.0.1] — 2026-09-14 — Auto-progress buys the tier first 🔧
 
 Two fixes, **no config changes**. Drop-in over 2026.4.0.0.
