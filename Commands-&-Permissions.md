@@ -51,6 +51,7 @@ Main command aliases: `/pmine`, `/mine`, `/privatemine` (configurable in `config
 | `/pmine forceexpand [player] {level}` | Expands mine by 1, or to a specific level | `xprivatemines.command.forceexpand` |
 | `/pmine forcesetblock [player] [MATERIAL]` | Sets the block type of a player's mine (vanilla material, or an ItemsAdder / `nexo:` / `oraxen:` custom-block id; omit to revert to tier composition) | `xprivatemines.admin` |
 | `/pmine fixblocks [player\|all]` | Removes real blocks left inside a mine's mining area and refills it — the recovery path when a mining region grew over solid schematic blocks (see [Packet Mines](Packet-Mines)) | `xprivatemines.command.fixblocks` |
+| `/pmine repair [player\|unowned\|all]` | Re-pastes mines from their schematic and refills them — restores bedrock walls, floor, decoration and island that an expanded mining region grew over. Use `unowned` once after updating from a build before 2026.4.0.3 to clean the recycle pool. Mines are repaired one at a time; players inside are sent to spawn | `xprivatemines.command.repair` |
 | `/pmine schematic {action}` | Opens the in-game schematic creator GUI, or runs a setup action: `wand`, `build`, `mine`, `region`, `spawn`, `reset`, `flags`, `status`, `create <name>`, `cancel` | `xprivatemines.command.schematic` |
 | `/pmine migrate confirm` | Migrates old per-file mine data to `mines.yml` | `xprivatemines.admin` |
 | `/pmine addons` | Opens the addon manager GUI | `xprivatemines.admin` |
@@ -101,6 +102,7 @@ Main command aliases: `/pmine`, `/mine`, `/privatemine` (configurable in `config
 | `xprivatemines.command.forceupgrade` | `/pmine forceupgrade` | OP |
 | `xprivatemines.command.forceexpand` | `/pmine forceexpand` | OP |
 | `xprivatemines.command.fixblocks` | `/pmine fixblocks` | OP |
+| `xprivatemines.command.repair` | `/pmine repair` | OP |
 | `xprivatemines.command.schematic` | `/pmine schematic` | OP |
 
 ### Block Permissions

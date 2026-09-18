@@ -4,6 +4,47 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.0.3] — 2026-09-19 — Deleted mines come back whole 🧱
+
+One fix and one new admin command, no config changes. Drop-in over 2026.4.0.2.
+
+### Bug Fixes
+
+**Deleting an expanded mine now restores it from its schematic.** A deleted mine is not pasted
+again - it goes back into the pool and the next player is handed the one that is already standing
+there. Delete only shrank the mining region back to size and refilled it, and a refill fills the
+mining cuboid and nothing else. So every block the schematic itself supplied that an expanded mine
+had grown over - the bedrock walls and floor built into the `.schem`, decoration, anything on the
+island - was gone for good, and the next owner got a mine with air where its walls used to be.
+
+Delete now clears the mine at its current, expanded size and re-pastes the schematic over it before
+refilling, so a recycled mine is identical to a freshly generated one. Anything the previous owner
+built on the island is reverted with it.
+
+**Delete no longer races itself into an empty mine.** The clear that delete ran was asynchronous and
+nothing waited for it. The refill started at the same moment, on a second thread, and because the
+clear covered the larger (expanded) volume it usually finished last - wiping the ore and the bedrock
+walls the refill had just placed, and leaving a mine that was entirely air until someone reset it by
+hand. Every step of a delete is sequenced now: evacuate, clear, paste, rebuild the region, refill.
+
+**Bedrock walls are cleared correctly on schematics with a wall gap.** With `wall-gap` above 0 the
+shell sits `wall-gap + 1` blocks outside the mining area, but the clear only ever reached 1 block
+out, so expanding or deleting such a mine left the old walls standing inside the new one. The clear
+now reaches exactly as far as the walls are placed.
+
+### New Command
+
+**`/pmine repair [player|unowned|all]`** re-pastes mines from their schematic and refills them -
+the recovery path for mines already damaged by the delete bug above, which are sitting in the pool
+where the fixed delete cannot reach them. Run `/pmine repair unowned` once after updating to clean
+the pool, or `/pmine repair all` to also reset owned mines' islands to pristine. Mines are repaired
+one at a time; players inside are sent to spawn first. Permission: `xprivatemines.command.repair`.
+
+Not the same as `/pmine fixblocks`, which only clears real blocks left inside the mining area -
+it cannot restore anything the schematic supplied.
+
+---
+
 ## [2026.4.0.2] — 2026-09-17 — One click, one mine 🔒
 
 One fix, no config changes. Drop-in over 2026.4.0.1.

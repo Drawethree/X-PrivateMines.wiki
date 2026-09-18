@@ -184,6 +184,14 @@ Keep `packet-mines-settings.clear-real-interior: true` (the default), update to 
 
 ---
 
+**Q: A recycled mine has no bedrock walls or floor — just air where they used to be.**
+
+The previous owner had expanded it. Expanding widens the mining cuboid, and the refill fills that wider cuboid with ore, overwriting whatever the schematic had built there — for most setups the bedrock shell around the pit. Players then mine that ore away. Before 2026.4.0.3, deleting the mine only shrank the region back and refilled it, so the ring it had grown into stayed as air, and the next player was handed the mine in that state: a deleted mine is recycled, never pasted again.
+
+Fixed in 2026.4.0.3 — deleting a mine now re-pastes its schematic first, so a recycled mine is identical to a fresh one. Mines that are already damaged are sitting in the pool where the fixed delete cannot reach them; run `/pmine repair unowned` once after updating to restore them (or `/pmine repair all` to also revert owned mines' islands to pristine).
+
+---
+
 **Q: Part of my mine is pitch black.**
 
 Carving a mine out of solid terrain turns blocks into air without moving the stored light, so the area keeps the darkness it had while it was solid — and packet ore, having no light of its own, is drawn black over it. Fixed in 2026.3.0.13: the mining area is relit after every region change. Run `/pmine fixblocks` on a mine that is already dark, and see `relight-after-region-change` in [config.yml](config.yml#mine-lighting).
