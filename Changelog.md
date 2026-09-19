@@ -6,7 +6,8 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ## [2026.4.0.3] — 2026-09-19 — Deleted mines come back whole 🧱
 
-One fix and one new admin command, no config changes. Drop-in over 2026.4.0.2.
+Delete/recycle fixes, a WorldGuard data-safety fix, one new admin command and a tidier startup
+banner. No config changes. Drop-in over 2026.4.0.2.
 
 ### Bug Fixes
 
@@ -32,6 +33,26 @@ shell sits `wall-gap + 1` blocks outside the mining area, but the clear only eve
 out, so expanding or deleting such a mine left the old walls standing inside the new one. The clear
 now reaches exactly as far as the walls are placed.
 
+**A boot without X-Prison no longer corrupts the mines world's WorldGuard regions.** The
+`upc-enchants` and `mine-bombs` flags belong to X-Prison. When X-Prison is missing at startup,
+WorldGuard still loads them from `regions.yml`, as nameless placeholders, and the wrapper library
+hands those placeholders back as if they were real state flags. Applying the schematic's flags
+then wrote a raw Java enum through the placeholder, WorldGuard saved it as a YAML tag
+(`!!com.sk89q...StateFlag$State 'ALLOW'`), and SnakeYAML 2 refuses to read that tag back: from
+the next boot on, WorldGuard silently kept **no** region data for the mines world. Every mine then
+loaded with "no mining region", flags NPE'd at startup, and every reset, expand or delete failed
+with `Failed to create region`.
+
+The plugin now only writes a state flag when WorldGuard knows it as a real state flag, and reports
+a placeholder once (`Skipping region flag 'mine-bombs': ... X-Prison is probably not loaded`).
+
+If you already hit this, open `plugins/WorldGuard/worlds/<mines-world>/regions.yml` with the
+server stopped and replace every `!!com.sk89q.worldguard.protection.flags.StateFlag$State
+'ALLOW'` with `allow` (and `'DENY'` with `deny`). Nothing else in the file is affected.
+
+**Mine-region flags were re-applied to the wrong region.** Re-creating an inner region that
+already existed applied the *mine* flags to the *outer* island region.
+
 ### New Command
 
 **`/pmine repair [player|unowned|all]`** re-pastes mines from their schematic and refills them -
@@ -42,6 +63,18 @@ one at a time; players inside are sent to spawn first. Permission: `xprivatemine
 
 Not the same as `/pmine fixblocks`, which only clears real blocks left inside the mining area -
 it cannot restore anything the schematic supplied.
+
+### Diagnostics
+
+**WorldGuard region loss is reported once, at startup.** When WorldGuard has no region data for
+the mines world the plugin now logs one error right after the world loads, naming the file to
+look at, instead of a warning per mine plus a stack trace per reset. `Failed to create region`
+and the per-mine "no region" warning also say so when that is the cause, and a mine whose regions
+could not be found no longer NPEs while its flags are applied.
+
+**Startup banner.** The console banner is drawn in the same block font and style as X-Prison's,
+with the version, author, website and Discord on their own lines - and without the raw
+`<white>`/`<yellow>` tags the old one printed on Paper.
 
 ---
 

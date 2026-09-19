@@ -192,6 +192,16 @@ Fixed in 2026.4.0.3 — deleting a mine now re-pastes its schematic first, so a 
 
 ---
 
+**Q: Every mine says "no mining region", resets fail with `Failed to create region`, and the console shows a WorldGuard error at startup.**
+
+Look at the WorldGuard error under `WorldLoadEvent` in the startup log. If it reads `Global tag is not allowed: tag:yaml.org,2002:com.sk89q.worldguard.protection.flags.StateFlag$State`, WorldGuard could not read `plugins/WorldGuard/worlds/<mines-world>/regions.yml` and is keeping **no** region data for the mines world at all — every region lookup and creation in that world comes back empty, which is what every later symptom is.
+
+The file got that way on a boot where X-Prison was not loaded: its `upc-enchants` and `mine-bombs` flags were then unknown to WorldGuard, and before 2026.4.0.3 X-PrivateMines wrote the flag values through WorldGuard's unknown-flag placeholder, which serialises them as a Java enum tag that newer servers refuse to read back.
+
+To repair: stop the server, open that `regions.yml`, replace every `!!com.sk89q.worldguard.protection.flags.StateFlag$State 'ALLOW'` with `allow` (and `'DENY'` with `deny`), and start again. Nothing else in the file is affected. 2026.4.0.3 no longer writes through placeholder flags, and reports the missing region data once at startup, right after the mines world loads.
+
+---
+
 **Q: Part of my mine is pitch black.**
 
 Carving a mine out of solid terrain turns blocks into air without moving the stored light, so the area keeps the darkness it had while it was solid — and packet ore, having no light of its own, is drawn black over it. Fixed in 2026.3.0.13: the mining area is relit after every region change. Run `/pmine fixblocks` on a mine that is already dark, and see `relight-after-region-change` in [config.yml](config.yml#mine-lighting).
