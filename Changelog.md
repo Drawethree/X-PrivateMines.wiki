@@ -4,6 +4,29 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.0.4] — 2026-10-03 — Minecraft 26.3 support 🆕
+
+Compatibility release for Paper 26.3. No config changes. Drop-in over 2026.4.0.3.
+
+### Bug Fixes
+
+**X-PrivateMines starts on Minecraft 26.3.** On a 26.3 server the plugin failed to load at all
+(`NMS_ITEM_STACK_CLASS is null`): Paper 26.3 removed the internal item-copy method that the
+bundled packet library looked up. The bundled packetevents is updated to 2.14.0, which supports
+26.3. Packet mines, the X-Prison virtual-blocks bridge and every mine tier load as before.
+
+**Custom heads work on Minecraft 26.3.** Mojang renamed parts of its login library in 26.3, and the
+bundled head library still asked for the old names, so any menu item with a custom head texture
+(such as the "Need more help?" head in the addon manager) failed to build. Heads now work on 26.3
+and on every older version.
+
+### Updated
+
+- Bundled packetevents 2.13.0 → 2.14.0.
+- Bundled XSeries updated for Minecraft 26.3.
+
+---
+
 ## [2026.4.0.3] — 2026-09-19 — Deleted mines come back whole 🧱
 
 Delete/recycle fixes, a WorldGuard data-safety fix, one new admin command and a tidier startup
