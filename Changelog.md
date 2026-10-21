@@ -4,6 +4,20 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.0.5] — 2026-10-21 — Per-pickaxe mine-reset hotkey 🎯
+
+Drop-in over 2026.4.0.4. No config changes are required.
+
+### New
+
+- **Players can turn the drop-key mine reset off for their pickaxe.** X-Prison 2026.3.11.1 adds a **Reset Mine on Pickaxe Drop** toggle to its Pickaxe Settings menu. With it off, pressing Q with that pickaxe inside the player's mine drops it normally instead of resetting the mine. `mine-reset-hotkey.enabled`, the sneak requirement, the `xprivatemines.command.reset` permission and the cooldown all work as before. With an older X-Prison, or without X-Prison, the hotkey behaves exactly as in 2026.4.0.4. See [config.yml](config.yml#mine-reset-hotkey).
+
+### Updated
+
+- Built against X-PrisonAPI 1.10.
+
+---
+
 ## [2026.4.0.4] — 2026-10-03 — Minecraft 26.3 support 🆕
 
 Compatibility release for Paper 26.3. No config changes. Drop-in over 2026.4.0.3.
