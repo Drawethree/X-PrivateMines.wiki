@@ -4,6 +4,21 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.1.0] — 2026-11-01 — Every player's language 🌍
+
+Drop-in over 2026.4.0.5. `guis.yml` gains two sections; your existing file is updated automatically.
+
+- **Private Mines speaks each player's own X-Prison language** (needs X-Prison 2026.3.15.1). Every
+  message, title, menu, the visit list, the leaderboards and the tier names follow the language the
+  player picked with `/xprison language`. German, Spanish, French and Brazilian Portuguese are
+  included. See [Setup](Setup#languages).
+- Your own edits always win. Override any line in
+  `plugins/X-Prison/lang/addons/X-PrivateMines/<language>/<file>.yml`.
+- **New in `guis.yml`:** `labels:` (OPEN / CLOSED / MAX / ENABLED / DISABLED, page buttons, Unknown,
+  N/A) and `visit-gui:` for the `/pmine visit` list - both were hard-coded before. See
+  [guis.yml](guis.yml#labels-and-the-visit-list).
+- Admin tools (admin panel, delete confirmation, admin command usage) stay in English.
+
 ## [2026.4.0.5] — 2026-10-21 — Per-pickaxe mine-reset hotkey 🎯
 
 Drop-in over 2026.4.0.4. No config changes are required.

@@ -81,6 +81,36 @@ Opened by `/pmine`. Contains 7 action buttons in a 3-row inventory.
 
 ---
 
+## Labels and the visit list
+
+`labels:` holds the words the menus fill in themselves, and `visit-gui:` the `/pmine visit` list
+(2026.4.1.0+). Both are translated for each player like the rest of the file.
+
+```yaml
+labels:
+  open: "&a&lOPEN"            # %status% in the settings menu
+  closed: "&c&lCLOSED"
+  max: "&c&lMAX"              # a maxed expand level or tier cost
+  enabled: "&a&lENABLED"      # %auto_expand% / %auto_upgrade%
+  disabled: "&c&lDISABLED"
+  next-page: "&aNext Page"    # visit list and leaderboards
+  previous-page: "&cPrevious Page"
+  unknown-player: "Unknown"   # a leaderboard owner without a name
+  no-tier: "N/A"
+
+visit-gui:
+  title: "&2&lPrivate Mines &7- &a&lVisit"
+  item-name: "&e&l%mine_name%"
+  item-lore:                  # %miners%, %fee% and %tax% (with its % sign)
+    - " "
+    - "&7* Miners: &c%miners%"
+    - " "
+    - "&7* Entry Fee: &c%fee%"
+    - "&7* Miner Tax: &c%tax%"
+    - " "
+    - "&e> Click to teleport"
+```
+
 ## Full Default File
 
 ```yaml
