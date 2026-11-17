@@ -4,6 +4,18 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.1.1] — 2026-11-17 — Colours on 26.x 🎨
+
+Drop-in over 2026.4.1.0. No config changes.
+
+### Bug Fixes
+
+**Colours work again on Minecraft 26.x.** Private Mines misread calendar versions such as `26.2` as
+an ancient 1.x release. Because of that, `&` colour codes and `#rrggbb` hex colours were never
+translated (menu item names showed raw codes like `&c&l`), and with `use-minimessage: true`
+messages sent to players did not show at all. Version detection now understands both the classic
+`1.x` scheme and the newer `26.x` versions.
+
 ## [2026.4.1.0] — 2026-11-01 — Every player's language 🌍
 
 Drop-in over 2026.4.0.5. `guis.yml` gains two sections; your existing file is updated automatically.
