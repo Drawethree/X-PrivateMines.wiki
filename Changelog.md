@@ -4,6 +4,18 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.1.3] — 2026-11-23 — Legacy colours in menus 🎨
+
+Drop-in over 2026.4.1.2. No config changes.
+
+### Bug Fixes
+
+**`&` colour codes now work in menus with `use-minimessage: false`.** Chat and titles already
+showed them, but menu item names and lore printed the codes as plain text (`&aClaim`). Menus now
+colour text exactly like chat does in that mode, hex colours included.
+
+---
+
 ## [2026.4.1.2] — 2026-11-23 — Chat messages on 26.x 💬
 
 Drop-in over 2026.4.1.1. No config changes.
