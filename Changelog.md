@@ -4,6 +4,20 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.1.2] — 2026-11-23 — Chat messages on 26.x 💬
+
+Drop-in over 2026.4.1.1. No config changes.
+
+### Bug Fixes
+
+**Chat messages show again with `use-minimessage: true` on Minecraft 26.x.** Menus were fixed in
+2026.4.1.1, but every chat message (`/pmine help`, `tax`, `claim`, …), title and console output
+from Private Mines was still silently dropped - the actions themselves worked. Messages now go
+through Paper's built-in text support, the same path the menus already used.
+
+**`/pmine help` no longer lists commands twice or three times.** Commands with aliases (`create` /
+`new`, `tp` / `teleport` / `go`) were listed once per alias. Tab completion had the same duplicates.
+
 ## [2026.4.1.1] — 2026-11-17 — Colours on 26.x 🎨
 
 Drop-in over 2026.4.1.0. No config changes.
