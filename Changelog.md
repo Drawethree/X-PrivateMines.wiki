@@ -30,6 +30,8 @@ and blocks broken.
 - **Placeholders:** `%xprivatemines_afk_tier%`, `_max_tier`, `_is_max_tier`, `_bps`, `_next_bps`,
   `_next_cost`, `_active` and `_session_blocks`.
 - `/afkblock settier <player> <tier>` for admins.
+- AFK Block messages, title and menu come translated into German, Spanish, French and Brazilian
+  Portuguese and follow each player's X-Prison language (X-Prison 2026.3.15.1+).
 
 See the [AFK Block](AFK-Block) wiki page.
 

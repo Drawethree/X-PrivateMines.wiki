@@ -149,6 +149,10 @@ These work for players without a mine too.
 - Menu: `afk-block-gui` in [guis.yml](guis.yml#afk-block-gui).
 - Hologram text: `hologram.lines` in [afk-block.yml](afk-block.yml#hologram).
 
+The messages, title and menu follow each player's language: German, Spanish, French and
+Brazilian Portuguese are included (see [Languages](Setup#languages)). The hologram is shared
+by everyone, so its text stays as written in `afk-block.yml`.
+
 ---
 
 ## Good to know
