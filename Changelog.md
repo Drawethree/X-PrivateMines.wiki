@@ -4,6 +4,47 @@ All notable changes to X-PrivateMines are listed here, newest first.
 
 ---
 
+## [2026.4.2.0] — 2026-12-16 — AFK Block ⛏
+
+Drop-in over 2026.4.1.3. Adds `afk-block.yml`; `messages.yml` and `guis.yml` gain new entries and
+are updated automatically. Needs X-Prison 2026.3.0.0 or newer for the AFK Block (2026.3.1.0+ for
+Nuke and other whole-mine enchants).
+
+### New Features
+
+**AFK Block.** Every private mine can have an AFK Block: a spot with a hologram where players stand
+with their pickaxe to keep mining while AFK. Each block is a real mining event for X-Prison, so
+autosell, enchants (including Explosive, Layer and Nuke), pickaxe exp, quests and the owner's tax
+all work like mining by hand. The blocks come from an invisible copy of the mine (same size, same
+blocks) below the plot, so the real mine and its resets are never touched. A title shows the speed
+and blocks broken.
+
+- **`/afkblock`** opens a menu to teleport to your AFK Block and buy faster tiers (blocks per
+  second). Tiers belong to the player; six are included, from 1.0 to 4.0 BPS.
+- **Permission bonuses** add extra speed for ranks (`xprivatemines.afkblock.bonus.vip` /
+  `.mvp` by default).
+- **Visitors** can use the AFK Block of an open mine; the owner's tax applies.
+- **Placing it:** `afk-block: x;y;z` on a schematic covers all its mines, old and new.
+  `/pmine setafk` lets owners move theirs, `/pmine forcesetafk <player>` does it for admins, and the
+  in-game schematic creator has a new optional **AFK Block** step (`/pmine schematic afk`).
+- **Placeholders:** `%xprivatemines_afk_tier%`, `_max_tier`, `_is_max_tier`, `_bps`, `_next_bps`,
+  `_next_cost`, `_active` and `_session_blocks`.
+- `/afkblock settier <player> <tier>` for admins.
+
+See the [AFK Block](AFK-Block) wiki page.
+
+### Configuration Changes
+
+- New **`afk-block.yml`**: activation radius, speed limits, tiers and their costs (each tier can use
+  its own currency), permission bonuses, hologram text and the title / action bar.
+- `schematic-settings.yml`: optional `afk-block: x;y;z` per schematic.
+- `messages.yml`: new `afk-block-*` messages and the `titles.afk-block` title.
+- `guis.yml`: new `afk-block-gui` menu.
+- New permissions: `xprivatemines.afkblock.use` (default true), `xprivatemines.afkblock.admin` (OP),
+  `xprivatemines.command.setafk` (true), `xprivatemines.command.forcesetafk` (OP).
+
+---
+
 ## [2026.4.1.3] — 2026-11-23 — Legacy colours in menus 🎨
 
 Drop-in over 2026.4.1.2. No config changes.

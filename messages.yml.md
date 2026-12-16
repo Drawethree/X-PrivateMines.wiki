@@ -93,6 +93,87 @@ Falls back to `money` if the economy is not set up. Servers upgrading from an ea
 
 ---
 
+## AFK Block
+
+Messages of the [AFK Block](AFK-Block) (2026.4.2.0+).
+
+| Key | Description | Placeholders |
+|---|---|---|
+| `afk-block-start` | Player started AFK-mining | `%bps%` |
+| `afk-block-stop` | Player left the AFK Block | `%blocks%` |
+| `afk-block-no-pickaxe` | Action bar: player at the AFK Block without a pickaxe | — |
+| `afk-block-preparing` | Action bar: the mine's invisible copy is being prepared | — |
+| `afk-block-unavailable` | Action bar: the AFK Block cannot be used (e.g. no empty space below the plot) | — |
+| `afk-block-blocked` | Another plugin cancelled 20 AFK breaks in a row | — |
+| `afk-block-actionbar` | Action bar while AFK-mining (only with `display.actionbar: true`) | `%bps%`, `%blocks%`, `%tier%` |
+| `afk-block-not-set` | `/afkblock tp`, but the player's mine has no AFK Block | — |
+| `afk-block-teleported` | Teleported to the AFK Block | — |
+| `afk-block-upgraded` | Bought the next tier | `%tier%`, `%bps%` |
+| `afk-block-max-tier` | Already at the highest tier | — |
+| `afk-block-not-enough` | Cannot afford the next tier | `%cost%` |
+| `afk-block-economy-unavailable` | The upgrade economy is not installed | — |
+| `afk-block-disabled` | `/afkblock` while the feature is off | — |
+| `afk-block-usage` | Unknown `/afkblock` argument | `%command%` |
+| `afk-block-player-not-found` | `/afkblock settier` with an unknown player | `%player%` |
+| `afk-block-tier-set` | `/afkblock settier` done | `%player%`, `%tier%` |
+| `afk-block-location-set` | `/pmine setafk` / `forcesetafk` done | — |
+| `afk-block-location-cleared` | `/pmine setafk clear` / `forcesetafk <player> clear` done | — |
+| `afk-block-not-in-plot` | `setafk` / `forcesetafk` used outside the mine's plot | — |
+
+The title shown while AFK-mining is `titles.afk-block` (placeholders `%bps%`, `%blocks%`, `%tier%`).
+Set `display.title: false` in [afk-block.yml](afk-block.yml#display) to turn it off.
+
+```yaml
+messages:
+  afk-block-start: <green>⛏ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>You started mining while AFK at <red>%bps% BPS</red>.
+  afk-block-stop: '<gray>⛏ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>You stopped AFK mining. Blocks broken: <red>%blocks%</red>.'
+  afk-block-no-pickaxe: <red>Hold your pickaxe to mine while AFK!
+  afk-block-preparing: <gray>Preparing your AFK Block...
+  afk-block-unavailable: <red>This AFK Block is unavailable right now.
+  afk-block-blocked: <red>⛔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Your AFK mining is being blocked by the server. Please tell a staff member.
+  afk-block-actionbar: <red>AFK Block</red> <gray>|</gray> <white>%bps% BPS</white> <gray>|</gray> <white>%blocks% blocks</white>
+  afk-block-not-set: <yellow>⚠ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Your mine has no AFK Block yet.
+  afk-block-teleported: <green>⛏ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Teleported to your AFK Block.
+  afk-block-upgraded: <green>⬆ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Upgraded to tier <yellow>%tier%</yellow> (<red>%bps% BPS</red>).
+  afk-block-max-tier: <yellow>⚠ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Your AFK Block is already maxed.
+  afk-block-not-enough: <red>💸 <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>You need <yellow>%cost%</yellow> to upgrade your AFK Block.
+  afk-block-economy-unavailable: <red>⛔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>AFK Block upgrades are not available right now (economy not found).
+  afk-block-disabled: <red>⛔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>The AFK Block is disabled on this server.
+  afk-block-usage: <yellow>⚠ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>/%command% <gray>[upgrade|tp]</gray>
+  afk-block-player-not-found: <red>⛔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Player <yellow>%player%</yellow> was not found.
+  afk-block-tier-set: <green>✔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Set <yellow>%player%</yellow>'s AFK Block to tier <yellow>%tier%</yellow>.
+  afk-block-location-set: <green>✔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>The AFK Block is now where you are standing.
+  afk-block-location-cleared: <green>✔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>The AFK Block location was reset to the schematic's default.
+  afk-block-not-in-plot: <red>⛔ <bold><gradient:#FF5555:#AA0000>AFK BLOCK</gradient></bold>
+    » <white>Stand inside the mine's plot to place its AFK Block.
+
+titles:
+  afk-block:
+    enabled: true
+    title: <bold><gradient:#FF5555:#AA0000>AFK Block</gradient></bold> <gray>(</gray><red>%bps% BPS</red><gray>)</gray>
+    subtitle: '<gray>Blocks Broken: <red>%blocks%</red>'
+    fade-in: 0
+    stay: 30
+    fade-out: 10
+```
+
+---
+
 ## Title Configuration
 
 Titles appear as fullscreen messages when players perform certain actions. Each entry under `titles:` has:
@@ -115,6 +196,7 @@ Titles appear as fullscreen messages when players perform certain actions. Each 
 | `entry-fee` | When setting entry fee in chat | — |
 | `tax-percentage` | When setting tax % in chat | — |
 | `ban-player` | When banning a player via chat input | — |
+| `afk-block` | While AFK-mining at an [AFK Block](AFK-Block), refreshed every second | `%bps%`, `%blocks%`, `%tier%` |
 
 ---
 

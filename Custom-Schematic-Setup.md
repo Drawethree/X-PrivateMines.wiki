@@ -87,6 +87,8 @@ Stand exactly where you want players to appear, facing the direction they should
 
 Optionally set a **Reset point** the same way — where players are moved during a reset. If you skip it, the spawn point is used.
 
+Also optional: stand on the spot for the mine's [AFK Block](AFK-Block) and click **AFK Block** (or `/pmine schematic afk`). Every mine made from this schematic gets its AFK Block there.
+
 ### Step 6 — Region flags (optional)
 
 Click **Region Flags** to open the flag editor. It's pre-filled from your **default schematic**, so your server's conventions carry over automatically. Click any flag to cycle it:
@@ -135,6 +137,7 @@ Every button has a command equivalent (alias: `/pmine sch`):
 | `/pmine schematic region` | Save the current selection as the **protection** region |
 | `/pmine schematic spawn` | Capture your position as the spawn point |
 | `/pmine schematic reset` | Capture your position as the reset point |
+| `/pmine schematic afk` | Capture your position as the AFK Block (optional) |
 | `/pmine schematic flags` | Open the region flags editor |
 | `/pmine schematic status` | Show a chat checklist of what's captured / missing |
 | `/pmine schematic create <name>` | Save the schematic and register it |

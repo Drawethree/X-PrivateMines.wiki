@@ -126,6 +126,7 @@ World Z = paste_Z + config_Z
 | `expand-cost` | Number | Cost per expansion level |
 | `spawn` | `x;y;z;yaw;pitch` | Player teleport destination for `/pmine tp` |
 | `reset-teleport` | `x;y;z;yaw;pitch` | Where players are evacuated during a mine reset |
+| `afk-block` | `x;y;z` | *Optional (2026.4.2.0+).* The mine's [AFK Block](AFK-Block): the block a player stands in to mine while AFK. Applies to every mine of this schematic, old and new; `/pmine setafk` overrides it per mine |
 | `mine.pos1` / `mine.pos2` | `x;y;z` | Diagonal corners of the hollow inner mineable region |
 | `mine.priority` | Integer | WorldGuard region priority for the mine region (should be higher than `region.priority`) |
 | `mine.wg-flags` | Map | WorldGuard flags for the mine region |
@@ -133,7 +134,7 @@ World Z = paste_Z + config_Z
 | `region.priority` | Integer | WorldGuard region priority for the outer region |
 | `region.wg-flags` | Map | WorldGuard flags for the outer protected region |
 
-> **Coordinate note:** For `spawn` and `reset-teleport`, X and Z are offsets from the paste origin; Y is absolute. For all `pos1`/`pos2` fields, same rule applies.
+> **Coordinate note:** For `spawn`, `reset-teleport` and `afk-block`, X and Z are offsets from the paste origin; Y is absolute. For all `pos1`/`pos2` fields, same rule applies.
 
 ---
 

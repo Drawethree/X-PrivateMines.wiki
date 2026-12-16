@@ -16,6 +16,7 @@ All text supports MiniMessage formatting. After editing, run `/pmine reload`.
 | `private-mine-settings-gui` | Settings button in main GUI | Access, tax, fee, and reset controls |
 | `block-change-gui` | Change Block button in main GUI | Block type selector |
 | `private-mine-banned-players-gui` | Manage Bans in settings GUI | View and unban players |
+| `afk-block-gui` | `/afkblock` | [AFK Block](AFK-Block) teleport and upgrades |
 
 ---
 
@@ -110,6 +111,63 @@ visit-gui:
     - " "
     - "&e> Click to teleport"
 ```
+
+## afk-block-gui
+
+The `/afkblock` menu of the [AFK Block](AFK-Block) (2026.4.2.0+). `upgrade` is shown until the
+player reaches the highest tier, then `upgrade-maxed` takes its place (both use slot 15).
+
+Placeholders in names and lore: `%tier%`, `%max_tier%`, `%bps%` (bonuses included), `%tier_bps%`,
+`%bonus_bps%`, `%next_tier%`, `%next_bps%`, `%cost%`, `%session_blocks%`.
+
+```yaml
+afk-block-gui:
+  title: <dark_gray>» <gradient:#FF5555:#AA0000><bold>AFK Block</bold></gradient> <dark_gray>«
+  rows: 3
+  items:
+    teleport:
+      enabled: true
+      slot: 11
+      material: ENDER_PEARL
+      name: <gradient:#FFD700:#FFA500><bold>Go to AFK Block</bold></gradient>
+      lore:
+        - ''
+        - <gray>Teleport to the AFK Block area.</gray>
+        - ''
+        - <yellow><italic>Click to teleport.</italic></yellow>
+    upgrade:
+      enabled: true
+      slot: 15
+      material: NETHERITE_BLOCK
+      name: <gradient:#FFD700:#FFA500><bold>AFK Block</bold></gradient> <gray>(</gray><yellow>Tier %tier%</yellow><gray>)</gray>
+      lore:
+        - ''
+        - '<gold><bold>Information:</bold></gold>'
+        - '<yellow>+</yellow> <white>Current Tier: <gold>%tier%</gold>'
+        - '<yellow>+</yellow> <white>Current BPS: <gold>%bps%</gold>'
+        - ''
+        - '<gold><bold>Next Upgrade:</bold></gold>'
+        - '<yellow>+</yellow> <white>Tier: <gold>%next_tier%</gold>'
+        - '<yellow>+</yellow> <white>BPS: <gold>%next_bps%</gold>'
+        - '<yellow>+</yellow> <white>Cost: <gold>%cost%</gold>'
+        - ''
+        - <yellow><italic>Click to upgrade.</italic></yellow>
+    upgrade-maxed:
+      enabled: true
+      slot: 15
+      material: NETHERITE_BLOCK
+      name: <gradient:#FFD700:#FFA500><bold>AFK Block</bold></gradient> <gray>(</gray><green><bold>MAXED</bold></green><gray>)</gray>
+      lore:
+        - <gray>Maxed Upgrade</gray>
+        - ''
+        - '<gold><bold>Information:</bold></gold>'
+        - '<yellow>+</yellow> <white>Current Tier: <gold>%tier%</gold>'
+        - '<yellow>+</yellow> <white>Current BPS: <gold>%bps%</gold>'
+        - ''
+        - <green><bold>UPGRADE MAXED</bold></green>
+```
+
+---
 
 ## Full Default File
 

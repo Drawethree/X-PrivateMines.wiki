@@ -21,6 +21,7 @@
 | **Block Customization** | Choose what block fills your mine from a configurable list |
 | **Custom Block Support** | Use ItemsAdder, Nexo or Oraxen custom blocks in tiers, block selection, and GUI icons |
 | **Auto-Reset** | Mine auto-resets when a configurable percentage of blocks are mined |
+| **AFK Block** | Stand at your mine's AFK Block to keep mining while AFK, with X-Prison enchants, autosell and upgradable speed |
 | **Player Ban/Kick** | Ban or kick players from your mine |
 | **PlaceholderAPI** | Full PAPI support with 20 placeholders |
 | **Multiple Economies** | Vault, X-Prison, ExcellentEconomy, PlayerPoints |
@@ -42,7 +43,7 @@
 | [WorldGuard](https://dev.bukkit.org/projects/worldguard) | **Required** | Region protection per mine |
 | [helper](https://github.com/lucko/helper) | **Required** | Internal utility library (lucko/helper) |
 | [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) | Optional | Enables PAPI placeholders |
-| [X-Prison](https://www.spigotmc.org/resources/x-prison.90490/) | Optional | X-Prison token economy support |
+| [X-Prison](https://www.spigotmc.org/resources/x-prison.90490/) | Optional | X-Prison token economy support; required for the [AFK Block](AFK-Block) (2026.3.0.0+) |
 | [ExcellentEconomy / CoinsEngine](https://www.spigotmc.org/resources/) | Optional | CoinsEngine currency support |
 | [PlayerPoints](https://www.spigotmc.org/resources/playerpoints.80745/) | Optional | PlayerPoints support |
 | [Multiverse-Core](https://www.spigotmc.org/resources/multiverse-core.390/) | Optional | Recommended for world management |
@@ -60,6 +61,7 @@
 * [Custom Schematic Setup](https://github.com/Drawethree/X-PrivateMines/wiki/Custom-Schematic-Setup) — Step-by-step guide to adding a custom mine schematic
 * [Commands & Permissions](https://github.com/Drawethree/X-PrivateMines/wiki/Commands-&-Permissions) — Full command and permission reference
 * [Placeholders](https://github.com/Drawethree/X-PrivateMines/wiki/Placeholders) — PlaceholderAPI variables
+* [AFK Block](https://github.com/Drawethree/X-PrivateMines/wiki/AFK-Block) — Mine while AFK at your mine's AFK Block
 
 ### Configuration Files
 * [config.yml](https://github.com/Drawethree/X-PrivateMines/wiki/config.yml) — Main plugin settings
@@ -67,6 +69,7 @@
 * [mine-tiers.yml](https://github.com/Drawethree/X-PrivateMines/wiki/mine-tiers.yml) — Mine tier definitions & block compositions
 * [schematic-settings.yml](https://github.com/Drawethree/X-PrivateMines/wiki/schematic-settings.yml) — Schematic templates & region settings
 * [guis.yml](https://github.com/Drawethree/X-PrivateMines/wiki/guis.yml) — GUI layout & item customization
+* [afk-block.yml](https://github.com/Drawethree/X-PrivateMines/wiki/afk-block.yml) — AFK Block settings, tiers & hologram
 
 ### Support
 * [FAQ](https://github.com/Drawethree/X-PrivateMines/wiki/Frequently-Asked-Questions) — Frequently asked questions

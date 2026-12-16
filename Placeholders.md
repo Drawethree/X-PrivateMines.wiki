@@ -37,6 +37,21 @@ All placeholders use the identifier `xprivatemines_`.
 | `%xprivatemines_name%` | e.g. `Jan's Mine` | Mine display name — custom name if set, otherwise "OwnerName's Mine" |
 | `%xprivatemines_motd%` | Any text | Mine MOTD (empty string if none is set) |
 
+### AFK Block
+
+The player's own [AFK Block](AFK-Block) progress. These work for players without a mine too.
+
+| Placeholder | Returns | Notes |
+|---|---|---|
+| `%xprivatemines_afk_tier%` | Number | The player's AFK Block tier |
+| `%xprivatemines_afk_max_tier%` | Number | The highest tier in `afk-block.yml` |
+| `%xprivatemines_afk_is_max_tier%` | `true` / `false` | Whether the player has the highest tier |
+| `%xprivatemines_afk_bps%` | e.g. `2.5` | Blocks per second, permission bonuses included |
+| `%xprivatemines_afk_next_bps%` | e.g. `3.0` | Blocks per second after the next upgrade (empty at max tier) |
+| `%xprivatemines_afk_next_cost%` | Formatted currency | Cost of the next upgrade (empty at max tier) |
+| `%xprivatemines_afk_active%` | `true` / `false` | Whether the player is AFK-mining right now |
+| `%xprivatemines_afk_session_blocks%` | Number | Blocks broken since the player started at the AFK Block (`0` when not at one) |
+
 ---
 
 ## Leaderboard Placeholders
@@ -67,7 +82,7 @@ Returns an empty string if rank is out of range or the category is unknown.
 
 ## Notes
 
-- Placeholders that return mine data (e.g. `%xprivatemines_tier%`) return an **empty string** if the player has no mine.
+- Placeholders that return mine data (e.g. `%xprivatemines_tier%`) return an **empty string** if the player has no mine. The `afk_` placeholders are the exception: they belong to the player.
 - `%xprivatemines_has%` always returns `true` or `false` and is safe to use on any player regardless of whether they have a mine.
 - `%xprivatemines_rankup_progress%` and `%xprivatemines_rankup_progress_percentage%` return `MAX` (styled) when the mine is already at the maximum tier.
 - `%xprivatemines_expand_cost%` and `%xprivatemines_rankup_cost%` are formatted according to your active economy provider (e.g. `$1,000,000.00` for Vault).
